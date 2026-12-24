@@ -57,6 +57,7 @@ const request = {
 describe("supportsVision", () => {
   it("recognises Omni, vision and VL models, and leaves text models alone", () => {
     expect(supportsVision("nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", {})).toBe(true);
+    expect(supportsVision("nvidia/nemotron-3.5-super-vl-120b-a12b", {})).toBe(true);
     expect(supportsVision("meta/llama-3.2-90b-vision-instruct", {})).toBe(true);
     expect(supportsVision("nvidia/nemotron-3-ultra-550b-a55b", {})).toBe(false);
   });
@@ -643,6 +644,42 @@ describe("NVIDIA provider", () => {
     expect(sent.stream).toBe(false);
     expect(sent.chat_template_kwargs).toEqual({ enable_thinking: false });
     expect(visionOptions.signal.aborted).toBe(false);
+  });
+
+  it("asks the Nemotron 3.5 Super VL reader for observations with thinking off", async () => {
+    const images: AiImage[] = [
+      { dataUrl: "data:image/png;base64,AAAA", mime: "image/png", width: 800, height: 600 },
+    ];
+    const create = vi.fn(async () => ({
+      choices: [{ message: { content: "A red octagon sign reading STOP." } }],
+    }));
+    const fakeClient = { chat: { completions: { create } } } as unknown as OpenAI;
+    const createStream = vi.fn(async () => {
+      return (async function* () {
+        yield chunk({ content: "The sign says STOP and is red." });
+      })();
+    });
+    const provider = createNvidiaProvider({
+      client: fakeClient,
+      createStream: createStream as never,
+      settings: {
+        apiKey: "nvapi-test",
+        model: "nvidia/nemotron-3-ultra-550b-a55b",
+        visionModel: "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        maxTokens: 2048,
+        enableThinking: true,
+        firstTokenTimeoutMs: 1000,
+      },
+    });
+
+    await collect(provider.stream!({ ...request, images }));
+
+    expect(create).toHaveBeenCalledOnce();
+    const [sent] = create.mock.calls[0] as unknown as [Record<string, unknown>, unknown];
+    expect(sent.model).toBe("nvidia/nemotron-3.5-super-vl-120b-a12b");
+    // Without this, Super VL can spend the reader's whole 2048-token budget
+    // reasoning and return no content ("Vision model returned no description").
+    expect(sent.chat_template_kwargs).toEqual({ enable_thinking: false });
   });
 
   it("fails clearly when no key is configured", async () => {

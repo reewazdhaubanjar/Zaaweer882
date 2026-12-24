@@ -68,6 +68,32 @@ curl -sS https://integrate.api.nvidia.com/v1/chat/completions \
 
 A `401` means the key is wrong; a `404` means the model name is wrong.
 
+### Python quick test — Nemotron 3.5 Super VL (picture reader)
+
+`scripts/nvidia-vision-example.py` is a runnable version of the snippet on
+the <https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b> page:
+
+```bash
+pip install openai
+export NVIDIA_API_KEY="nvapi-…"   # PowerShell: $env:NVIDIA_API_KEY="nvapi-…"
+python scripts/nvidia-vision-example.py
+```
+
+Two mistakes in copied snippets cause most failures here:
+
+- `os.environ[""]` — an empty variable name raises `KeyError: ''` before any
+  request is sent. The name must be `NVIDIA_API_KEY`, set in the same
+  terminal (a key set in another terminal or IDE run config is not visible).
+- `parallel_tool_calls=True` with no `tools` defined does nothing; drop it.
+  For image input the model card also recommends `temperature=0.6`
+  (temperature 1 is its text setting).
+
+A `401` means the key is missing/wrong, `403`/`404` means this key/account
+has no access to the model (open the model page with the same account and
+enable the free endpoint), and `429` means the free-endpoint quota — wait
+and retry. Inside this app the same model is only the picture reader: if it
+is unavailable, the chat says so honestly and normal text answers continue.
+
 ## 3. Settings
 
 | Variable                 | Default                                    | What it does                                                |
@@ -77,7 +103,7 @@ A `401` means the key is wrong; a `404` means the model name is wrong.
 | `OPENROUTER_API_KEY`     | —                                          | Enables OpenRouter for Coding mode. Server only.            |
 | `NVIDIA_VISION_API_KEY`  | —                                          | Optional: the picture reader's key on a second account.     |
 | `NVIDIA_MODEL`           | `nvidia/nemotron-3-ultra-550b-a55b`        | Which model answers                                         |
-| `NVIDIA_VISION_MODEL`    | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | Reads attached pictures (OCR, screenshots, charts) for a text-only main model. `off` disables |
+| `NVIDIA_VISION_MODEL`    | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Reads attached pictures (OCR, screenshots, charts) for a text-only main model. `off` disables |
 | `NVIDIA_MAX_TOKENS`      | `16384`                                    | Ceiling for one answer, including reasoning                 |
 | `NVIDIA_ENABLE_THINKING` | `true`                                     | Let the model reason privately (`chat_template_kwargs`)     |
 | `NVIDIA_TIMEOUT_MS`      | `45000`                                    | Switch to Render if NVIDIA produces no first token in time; a live answer may run on |
@@ -147,9 +173,9 @@ Proxima uses two NVIDIA models, automatically:
 | Role | Default model | Setting |
 | --- | --- | --- |
 | Normal answers (text, analysis, code without OpenRouter) | `nvidia/nemotron-3-ultra-550b-a55b` | `NVIDIA_MODEL` |
-| Reading attached pictures (OCR, screenshots, charts) | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | `NVIDIA_VISION_MODEL` |
+| Reading attached pictures (OCR, screenshots, charts) | `nvidia/nemotron-3.5-super-vl-120b-a12b` | `NVIDIA_VISION_MODEL` |
 
-A message with a picture calls the Omni reader first (thinking off,
+A message with a picture calls the Super VL reader first (thinking off,
 2048-token observation), then the normal model answers with that observation.
 For follow-ups, the latest image-bearing user turn within the recent history
 window is also sent to the reader, even when the new message has no attachment.

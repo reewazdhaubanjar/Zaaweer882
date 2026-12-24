@@ -32,7 +32,7 @@
     "nvidia": {
       "baseUrl": "https://integrate.api.nvidia.com/v1",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "visionModel": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "visionModel": "nvidia/nemotron-3.5-super-vl-120b-a12b",
       "maxTokens": 16384,
       "enableThinking": true,
       "firstTokenTimeoutMs": 45000

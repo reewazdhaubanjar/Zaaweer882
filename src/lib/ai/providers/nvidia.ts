@@ -526,11 +526,12 @@ async function describeImagesWithModel(
         },
       ],
       temperature: 0.2,
-      // The reader's job is observation, not private reasoning. Omni can
-      // otherwise spend this whole budget thinking and return no content.
+      // The reader's job is observation, not private reasoning. Omni and
+      // Nemotron VL models (e.g. Nemotron 3.5 Super VL) can otherwise spend
+      // this whole budget thinking and return no content at all.
       max_tokens: 2048,
       stream: false,
-      ...(/omni/i.test(model)
+      ...(/omni|nemotron.*vl/i.test(model)
         ? ({ chat_template_kwargs: { enable_thinking: false } } satisfies ChatTemplateKwargs)
         : {}),
     } as never,

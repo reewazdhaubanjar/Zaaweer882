@@ -105,7 +105,7 @@ describe("pictureReaderStatus", () => {
       NVIDIA_API_KEY: "nvapi-test",
     });
     expect(check.ok).toBe(true);
-    expect(check.detail).toContain("nvidia/nemotron-3-nano-omni-30b-a3b-reasoning");
+    expect(check.detail).toContain("nvidia/nemotron-3.5-super-vl-120b-a12b");
     expect(check.detail).toContain("nvidia/nemotron-3-ultra-550b-a55b");
     expect(check.detail).toContain("thinking off");
     expect(check.detail).toContain("NVIDIA_API_KEY");
