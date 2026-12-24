@@ -45,7 +45,7 @@ personal, non-commercial projects; switch to Pro if you start making money from 
    | `AUTH_SECRET`        | a **new** random string. Run the command below and paste the result. |
    | `AUTH_GOOGLE_ID`     | copy from `.env.local`                                               |
    | `AUTH_GOOGLE_SECRET` | copy from `.env.local`                                               |
-   | `AI_PROVIDER`        | `nvidia` (the engine; Render stays as automatic fallback)            |
+   | `AI_PROVIDER`        | `nvidia` (the engine; no fallback — Render was discontinued)         |
    | `NVIDIA_API_KEY`     | your key from https://build.nvidia.com (server only)                 |
    | `NVIDIA_VISION_API_KEY` | optional: the picture reader's key if it is a second NVIDIA account |
    | `IMAGE_GENERATION`   | FLUX.1 dev key for creating pictures (server only)                   |

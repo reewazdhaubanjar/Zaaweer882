@@ -1,13 +1,13 @@
-# AI providers: NVIDIA + Render fallback
+# AI providers: NVIDIA NIM
 
-PROXIMA can answer with **NVIDIA NIM** (default) and quietly falls back to the
-old **Render** API if NVIDIA fails. Everything happens on the server: the
-browser never sees a key, a URL or a model name.
+PROXIMA answers with **NVIDIA NIM** (default). There is no automatic
+fallback anymore — the old Render service was discontinued — so an NVIDIA
+error surfaces directly (with its HTTP status) instead of being masked by
+a second failure. Everything happens on the server: the browser never
+sees a key, a URL or a model name.
 
 ```
-browser ──POST /api/chat──▶ Next.js route ──▶ NVIDIA (primary)
-                                   └──────▶ Render (fallback, only if NVIDIA fails
-                                             before it has written anything)
+browser ──POST /api/chat──▶ Next.js route ──▶ NVIDIA
 ```
 
 ## 1. Add your key (2 minutes)
@@ -107,7 +107,7 @@ is unavailable, the chat says so honestly and normal text answers continue.
 | `NVIDIA_MAX_TOKENS`      | `16384`                                    | Ceiling for one answer, including reasoning                 |
 | `NVIDIA_ENABLE_THINKING` | `true`                                     | Let the model reason privately (`chat_template_kwargs`)     |
 | `NVIDIA_TIMEOUT_MS`      | `45000`                                    | Switch to Render if NVIDIA produces no first token in time; a live answer may run on |
-| `AI_API_URL`             | `https://sujancoreapi.onrender.com/chat`   | Render fallback address                                     |
+| `AI_API_URL`             | `https://sujancoreapi.onrender.com/chat`   | Only used when `AI_PROVIDER=render` (legacy explicit choice) |
 | `AI_TIMEOUT_MS`          | `110000`                                   | Total budget for non-coding replies                          |
 | `AI_CODING_TIMEOUT_MS`   | `290000`                                   | Per-request Coding deadline in ms (capped at 295000)         |
 | `AI_CODING_IDLE_TIMEOUT_MS` | `180000`                                | No-output coding timeout in ms (capped at 275000)            |
@@ -212,9 +212,12 @@ answers — reasoning is not counted as an answer.
 4. `http://localhost:3000/api/status?setup=1` runs one real test message and
    reports which engine answered — without showing any key.
 
-If NVIDIA is down you will see the reply arrive slightly later (from Render) and
-a single line in the server log:
+If NVIDIA fails, chat shows its HTTP status (e.g. `HTTP 401`) and the
+server log shows the same, e.g.:
 
 ```
-[ai] nvidia failed (unavailable); switching to render
+[chat] nvidia failed (upstream, HTTP 401)
 ```
+
+`401` = check `NVIDIA_API_KEY` on Vercel; `404` = the model is not
+found/enabled for that key; `429` = free-endpoint quota.

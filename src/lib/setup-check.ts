@@ -210,14 +210,15 @@ export function pictureReaderStatus(env: Record<string, string | undefined> = pr
     return {
       name,
       ok: true,
-      detail: `Not used: AI_PROVIDER is "${provider.id}", so the text-only Render fallback answers.`,
+      detail: `Not used: AI_PROVIDER is "${provider.id}", not "nvidia".`,
     };
   }
   if (!nvidia.apiKey) {
     return {
       name,
       ok: true,
-      detail: "NVIDIA_API_KEY is not set, so the Render fallback answers and attached pictures are not read.",
+      detail:
+        "NVIDIA_API_KEY is not set, so chat cannot answer and attached pictures are not read. Add it in Vercel → Settings → Environment Variables, then Redeploy.",
     };
   }
   if (!nvidia.visionModel) {
@@ -312,10 +313,9 @@ function describeEngineFailure(
 /**
  * Sends one tiny real message to the AI and checks that a reply comes back.
  *
- * The primary engine is tested directly — not through the fallback chain —
- * so a broken NVIDIA key is named as such instead of being masked by (or
- * blamed on) the Render fallback. When NVIDIA fails, the Render fallback is
- * probed too and both results are reported.
+ * NVIDIA is tested directly: there is no automatic fallback anymore (the old
+ * Render service was discontinued), so its real HTTP status is the answer.
+ * Only an explicit AI_PROVIDER="render" probes that legacy endpoint.
  */
 async function checkAi(): Promise<SetupCheck> {
   const name = "AI engine";
@@ -328,12 +328,21 @@ async function checkAi(): Promise<SetupCheck> {
 
   const tip = settings.warning ? ` Tip: ${settings.warning}` : "";
   const nvidia = resolveNvidiaSettings();
-  const isNvidiaPrimary = settings.id === "nvidia" && Boolean(nvidia.apiKey);
-  // No NVIDIA key means chat uses Render alone (see providers in lib/ai/index.ts).
+  if (settings.id === "nvidia" && !nvidia.apiKey) {
+    return {
+      name,
+      ok: false,
+      detail:
+        "NVIDIA_API_KEY is not set on the server, so NVIDIA cannot answer. Add it in Vercel → Settings → Environment Variables (a fresh key from build.nvidia.com, pasted without quotes), then Redeploy." +
+        tip,
+    };
+  }
+
+  const isNvidiaPrimary = settings.id === "nvidia";
   const primary: AiProvider = isNvidiaPrimary
     ? createNvidiaProvider()
     : createSujanCoreProvider({ url: settings.url });
-  const primaryName = isNvidiaPrimary ? `NVIDIA ${nvidia.model}` : "Render fallback";
+  const primaryName = isNvidiaPrimary ? `NVIDIA ${nvidia.model}` : "Render";
   const context = { isNvidia: isNvidiaPrimary, model: nvidia.model, url: settings.url };
 
   const result = await probeEngine(primary);
@@ -344,22 +353,5 @@ async function checkAi(): Promise<SetupCheck> {
       detail: `Using ${primary.label}. Replied in ${(result.ms / 1000).toFixed(1)} s.${tip}`,
     };
   }
-
-  const failure = describeEngineFailure(primaryName, result.error, context);
-  if (!isNvidiaPrimary) return { name, ok: false, detail: failure + tip };
-
-  // NVIDIA failed: say whether the automatic Render fallback rescued chat.
-  const fallback = await probeEngine(createSujanCoreProvider({ url: settings.url }));
-  if (fallback.ok) {
-    return {
-      name,
-      ok: true,
-      detail: `${failure} The Render fallback replied in ${(fallback.ms / 1000).toFixed(1)} s, so chat still works through the fallback — fix NVIDIA above so the primary engine answers again.${tip}`,
-    };
-  }
-  const fallbackFailure = describeEngineFailure("Render fallback", fallback.error, {
-    ...context,
-    isNvidia: false,
-  });
-  return { name, ok: false, detail: `${failure} ${fallbackFailure}${tip}` };
+  return { name, ok: false, detail: describeEngineFailure(primaryName, result.error, context) + tip };
 }

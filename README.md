@@ -386,7 +386,7 @@ This was a prior simulated-device snapshot, not a repeatable local Chrome measur
 ### Upgrade pass (November 2026)
 
 - [x] **NVIDIA provider:** `openai` client pointed at `https://integrate.api.nvidia.com/v1`, chosen by
-      `AI_PROVIDER=nvidia`; Render stays as an automatic fallback. Check it with `npm run ai:check`.
+      `AI_PROVIDER=nvidia` (no automatic fallback — Render was discontinued). Check it with `npm run ai:check`.
 - [x] **Silent reasoning:** `reasoning_content` is dropped server-side unless you switch it on for
       display, and it is never stored.
 - [x] **Copy cleanup:** generic AI phrasing and emoji removed across landing, chat, errors and share

@@ -13,18 +13,32 @@ const GOOD = {
   AUTH_GOOGLE_ID: "123-abc.apps.googleusercontent.com",
   AUTH_GOOGLE_SECRET: "GOCSPX-test",
   DATABASE_URL: "postgresql://u:p@ep-x-pooler.neon.tech/db",
+  NVIDIA_API_KEY: "nvapi-test",
 };
 
-/** Fake network: Google answers with `error`, the AI answers with `ai` (a reply or a status code). */
+/**
+ * Fake network: Google answers with `error`. NVIDIA (streamed) answers with
+ * one SSE token, or `ai` as an HTTP status. Any other URL (the explicit
+ * Render provider) answers `{ reply: ai }` or the status.
+ */
 function googleReplies(error: string, ai: string | number = "ok") {
   return vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
-    if (String(input).includes("oauth2.googleapis.com")) return Response.json({ error }, { status: 400 });
+    const url = input instanceof Request ? input.url : String(input);
+    if (url.includes("oauth2.googleapis.com")) return Response.json({ error }, { status: 400 });
+    if (url.includes("integrate.api.nvidia.com")) {
+      return typeof ai === "number"
+        ? Response.json({ detail: "down" }, { status: ai })
+        : new Response(
+            'data: {"choices":[{"index":0,"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n',
+            { headers: { "content-type": "text/event-stream" } },
+          );
+    }
     return typeof ai === "number" ? new Response("down", { status: ai }) : Response.json({ reply: ai });
   });
 }
 /**
  * Fake network where the NVIDIA endpoint answers `nvidiaStatus` (200 streams
- * one token) and the Render fallback answers `render` (a reply or a status).
+ * one token) and any other URL answers `render` (a reply or a status).
  */
 function nvidiaAndRender(nvidiaStatus: number, render: string | number = "ok") {
   const urlOf = (input: unknown) => (input instanceof Request ? input.url : String(input));
@@ -122,20 +136,20 @@ describe("runSetupCheck", () => {
     expect(mock.detail).toContain("FAKE");
   });
 
-  it("names a broken NVIDIA key even when the Render fallback rescues the reply", async () => {
+  it("names a broken NVIDIA key and never calls the discontinued Render fallback", async () => {
     vi.stubEnv("AI_PROVIDER", "nvidia");
     vi.stubEnv("NVIDIA_API_KEY", "nvapi-test");
-    nvidiaAndRender(401, "ok");
+    const fetchSpy = nvidiaAndRender(401, "ok");
     const ai = byName((await runSetupCheck("https://a.b")).checks, "AI engine");
-    // Chat still works via the fallback, but the doctor must not hide the 401.
-    expect(ai.ok).toBe(true);
+    expect(ai.ok).toBe(false);
     expect(ai.detail).toContain("HTTP 401");
     expect(ai.detail).toContain("NVIDIA_API_KEY");
-    expect(ai.detail).toContain("Render fallback replied");
     expect(ai.detail).not.toContain("nvapi-test");
+    const urlOf = (input: unknown) => (input instanceof Request ? input.url : String(input));
+    expect(fetchSpy.mock.calls.some(([url]) => urlOf(url).includes("sujancoreapi"))).toBe(false);
   });
 
-  it("reports both failures when NVIDIA and the Render fallback are down", async () => {
+  it("reports the NVIDIA failure (404) with its fix hint", async () => {
     vi.stubEnv("AI_PROVIDER", "nvidia");
     vi.stubEnv("NVIDIA_API_KEY", "nvapi-test");
     nvidiaAndRender(404, 500);
@@ -143,8 +157,18 @@ describe("runSetupCheck", () => {
     expect(ai.ok).toBe(false);
     expect(ai.detail).toContain("HTTP 404");
     expect(ai.detail).toContain("NVIDIA_MODEL");
-    expect(ai.detail).toContain("Render fallback failed");
-    expect(ai.detail).toContain("HTTP 500");
+    expect(ai.detail).not.toContain("HTTP 500");
+  });
+
+  it("explains a missing NVIDIA key without calling any engine", async () => {
+    vi.stubEnv("AI_PROVIDER", "nvidia");
+    vi.stubEnv("NVIDIA_API_KEY", "");
+    const fetchSpy = nvidiaAndRender(200, "ok");
+    const ai = byName((await runSetupCheck("https://a.b")).checks, "AI engine");
+    expect(ai.ok).toBe(false);
+    expect(ai.detail).toContain("NVIDIA_API_KEY is not set");
+    const urlOf = (input: unknown) => (input instanceof Request ? input.url : String(input));
+    expect(fetchSpy.mock.calls.some(([url]) => urlOf(url).includes("integrate.api.nvidia.com"))).toBe(false);
   });
 });
 
