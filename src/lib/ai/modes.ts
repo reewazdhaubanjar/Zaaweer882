@@ -46,25 +46,25 @@ export const MODE_CONFIG: Record<ChatMode, ModeConfig> = {
   thinking: {
     id: "thinking",
     label: "Thinking",
-    summary: "Reasons it through",
+    summary: "Deep private reasoning",
     waiting: "Thinking",
     thinking: true,
     temperature: 0.7,
     topP: 0.95,
-    maxTokens: 4096,
+    maxTokens: 8192,
     historyLimit: 20,
   },
 
   fast: {
     id: "fast",
     label: "Fast",
-    summary: "Shortest useful answer",
-    waiting: "Thinking",
+    summary: "Instant short answer",
+    waiting: "Fast",
     thinking: false,
-    temperature: 0.4,
+    temperature: 0.3,
     topP: 0.9,
-    maxTokens: 1024,
-    historyLimit: 12,
+    maxTokens: 512,
+    historyLimit: 8,
   },
 
   coding: {

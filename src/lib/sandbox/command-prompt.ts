@@ -337,7 +337,7 @@ function globToRegex(pattern: string): RegExp {
 }
 
 const HELP_TEXT = [
-  "Proxima Command Prompt (proxima-sh v1.0)",
+  "Jigu Ai Command Prompt (jigu-sh v1.0)",
   "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
   "Files & Directories:",
   "  ls [-la] [dir]       List files and folders",
@@ -472,8 +472,8 @@ async function executePipelineSegment(
 
     case "uname":
       stdout = args.includes("-a")
-        ? "ProximaOS 1.0.2VBETA sandbox-x86_64 GNU/Proxima"
-        : "ProximaOS";
+        ? "JiguAiOS 1.0.2VBETA sandbox-x86_64 GNU/JiguAi"
+        : "JiguAiOS";
       break;
 
     case "date":
@@ -901,7 +901,7 @@ async function executePipelineSegment(
 
     case "node": {
       if (args[0] === "-v" || args[0] === "--version") {
-        stdout = "v22.14.0 (Proxima Sandbox JS Runtime)";
+        stdout = "v22.14.0 (Jigu Ai Sandbox JS Runtime)";
         break;
       }
       let code = "";
@@ -973,7 +973,7 @@ async function executePipelineSegment(
       }
       const normalizedUrl = /^https?:\/\//i.test(targetUrl) ? targetUrl : `https://${targetUrl}`;
       if (!runtime.fetchUrl) {
-        stderr = `${cmd}: live web fetching is only available inside Proxima server chat commands.`;
+        stderr = `${cmd}: live web fetching is only available inside Jigu Ai server chat commands.`;
         exitCode = 1;
         break;
       }
@@ -1099,7 +1099,7 @@ async function executePipelineSegment(
     case "python":
     case "python3": {
       if (args[0] === "--version" || args[0] === "-v" || args[0] === "-V") {
-        stdout = "Python 3.12.7 (Proxima Sandbox)";
+        stdout = "Python 3.12.7 (Jigu Ai Sandbox)";
         break;
       }
       let pyCode = "";
@@ -1167,7 +1167,7 @@ async function executePipelineSegment(
     case "npm": {
       const sub = args[0]?.toLowerCase() ?? "";
       if (sub === "-v" || sub === "--version") {
-        stdout = "10.9.2 (Proxima Sandbox)";
+        stdout = "10.9.2 (Jigu Ai Sandbox)";
         break;
       }
       if (sub === "start" || sub === "dev") {
@@ -1218,7 +1218,7 @@ async function executePipelineSegment(
         exitCode = 1;
         break;
       }
-      stdout = "Proxima npm helper: try `npm start`, `npm test`, or `npm run <script>`.";
+      stdout = "Jigu Ai npm helper: try `npm start`, `npm test`, or `npm run <script>`.";
       break;
     }
 

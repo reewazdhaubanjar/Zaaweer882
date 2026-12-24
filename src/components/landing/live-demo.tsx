@@ -16,7 +16,7 @@ import { cn } from "@/lib/cn";
 import { LIMITS } from "@/lib/limits";
 
 /**
- * The landing-page demo: a real conversation with Proxima, no account needed.
+ * The landing-page demo: a real conversation with Jigu Ai, no account needed.
  *  - Nothing is saved (the server treats it as a guest: 500 characters,
  *    5 messages per minute). Refreshing the page starts fresh.
  *  - Replies stream in live. The markdown/code renderer is downloaded only
@@ -29,7 +29,7 @@ type DemoMessage = {
   role: "user" | "assistant";
   content: string;
   status?: "streaming" | "error" | "stopped";
-  phase?: "thinking" | "waking";
+  phase?: "thinking";
   error?: { code: string; message: string; retryText?: string };
 };
 
@@ -171,7 +171,7 @@ export function LiveDemo() {
       );
       setInput("");
       setBusy(true);
-      setAnnouncement("Proxima is replying…");
+      setAnnouncement("Jigu Ai is replying…");
       stickRef.current = true;
 
       const patch = (fn: (m: DemoMessage) => Partial<DemoMessage>) =>
@@ -242,7 +242,7 @@ export function LiveDemo() {
   const reset = () => {
     abortRef.current?.abort();
     setMessages([]);
-    sessionRef.current = null; // Proxima forgets the demo conversation
+    sessionRef.current = null; // Jigu Ai forgets the demo conversation
     inputRef.current?.focus();
   };
 
@@ -260,7 +260,7 @@ export function LiveDemo() {
               <span className="relative size-2 rounded-full bg-emerald-500" />
             </span>
             <p className="truncate text-sm font-extrabold">
-              Proxima <span className="text-subtle">· live demo</span>
+              Jigu Ai <span className="text-subtle">· live demo</span>
             </p>
           </div>
           <button
@@ -339,7 +339,7 @@ export function LiveDemo() {
             )}
           >
             <label htmlFor="demo-input" className="sr-only">
-              Message Proxima (demo)
+              Message Jigu Ai (demo)
             </label>
             <input
               ref={inputRef}
@@ -347,7 +347,7 @@ export function LiveDemo() {
               value={input}
               onChange={(e) => handleInputChange(e.target.value)}
               onFocus={loadMarkdown}
-              placeholder="Message Proxima… (try typing bruh or wasted)"
+              placeholder="Message Jigu Ai… (try typing bruh or wasted)"
               autoComplete="off"
               enterKeyHint="send"
               aria-invalid={tooLong || undefined}
@@ -449,7 +449,7 @@ function DemoReply({
         <Planet weight="fill" className="size-4" aria-hidden />
       </span>
       <div className="min-w-0 flex-1">
-        <span className="sr-only">Proxima replied: </span>
+        <span className="sr-only">Jigu Ai replied: </span>
         {m.content ? (
           Markdown ? (
             <Markdown content={m.content} streaming={streaming} />
@@ -463,9 +463,7 @@ function DemoReply({
               <span />
               <span />
             </span>
-            {m.phase === "waking"
-              ? "Waking up the engine… the first reply can take up to a minute."
-              : "Thinking…"}
+            Thinking…
           </p>
         ) : null}
 

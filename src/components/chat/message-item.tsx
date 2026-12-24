@@ -202,7 +202,7 @@ function AssistantMessage({
       </div>
       <div className="min-w-0 flex-1">
         <p className="mb-1 flex min-w-0 items-center gap-2 text-[11px] font-black tracking-[0.22em] text-subtle uppercase">
-          <span className="shrink-0 font-black">Proxima</span>
+          <span className="shrink-0 font-black">Jigu Ai</span>
           <span className="sr-only">{message.status === "error" ? " error:" : " replied:"}</span>
           {message.mode && message.mode !== "thinking" && message.status !== "error" && (
             // Nowrap + shrink-0: on a narrow phone a squeezed badge used to
@@ -214,7 +214,7 @@ function AssistantMessage({
         </p>
 
         {waiting ? (
-          <Thinking phase={message.phase} message={message.statusMessage} mode={message.mode} />
+          <Thinking message={message.statusMessage} mode={message.mode} />
         ) : (
           <>
             {message.thoughtMs ? <ThoughtFor ms={message.thoughtMs} /> : null}
@@ -502,21 +502,12 @@ function MemoryUsed({ memories }: { memories: { id: string; text: string }[] }) 
  * and a live seconds counter. Screen readers hear one calm sentence instead of
  * the decoration. Once the reply starts it collapses to "Thought for 4s".
  */
-function Thinking({
-  phase,
-  message,
-  mode,
-}: {
-  phase?: UiMessage["phase"];
-  message?: string;
-  mode?: UiMessage["mode"];
-}) {
+function Thinking({ message, mode }: { message?: string; mode?: UiMessage["mode"] }) {
   const reduced = useReducedMotion();
-  const waking = phase === "waking";
   const label = mode ? MODE_CONFIG[mode].waiting : "Thinking";
   const [seconds, setSeconds] = useState(0);
 
-  // A live counter, so a slow cold start feels like progress instead of a hang.
+  // A live counter, so a slow reply feels like progress instead of a hang.
   useEffect(() => {
     if (reduced) return;
     const started = performance.now();
@@ -531,17 +522,11 @@ function Thinking({
   return (
     <div className="flex flex-col gap-2 py-1.5" role="status" aria-live="polite">
       <span className="sr-only">
-        {isLiveCommand
-          ? `Running command ${message?.slice(2)}`
-          : waking
-            ? "Waking up the engine"
-            : `Proxima is ${label.toLowerCase()}`}
+        {isLiveCommand ? `Running command ${message?.slice(2)}` : `Jigu Ai is ${label.toLowerCase()}`}
       </span>
       <div className="flex items-center gap-2.5" aria-hidden>
         <span className="thinking-orb" />
-        <span className="thinking-label text-sm">
-          {isLiveCommand ? "Running command" : waking ? "Waking up" : label}
-        </span>
+        <span className="thinking-label text-sm">{isLiveCommand ? "Running command" : label}</span>
         <span className="thinking-dots">
           <span />
           <span />
@@ -551,10 +536,6 @@ function Thinking({
       </div>
       {isLiveCommand && message ? (
         <LiveCommandTicker command={message.slice(2)} />
-      ) : waking ? (
-        <p className="max-w-md text-xs text-subtle">
-          {message ?? "The engine was asleep. The first reply can take up to a minute."}
-        </p>
       ) : message ? (
         <p className="max-w-md text-xs text-subtle">{message}</p>
       ) : null}
@@ -627,7 +608,7 @@ function LiveCodeDraftCard({ path, text }: { path: string; text: string }) {
 }
 
 /**
- * Animated frosted command ticker showing each command Proxima executes live
+ * Animated frosted command ticker showing each command Jigu Ai executes live
  * with a smooth blur + fade transition between consecutive commands.
  */
 function LiveCommandTicker({ command }: { command: string }) {

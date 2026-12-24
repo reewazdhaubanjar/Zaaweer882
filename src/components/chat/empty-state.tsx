@@ -5,7 +5,7 @@ import { m } from "motion/react";
 import { Headline } from "@/components/motion/primitives";
 import { EASE } from "@/lib/motion/tokens";
 
-/** The first thing in a new chat: our Proxima planet emblem and a clear prompt to begin. */
+/** The first thing in a new chat: our Jigu Ai planet emblem and a clear prompt to begin. */
 export function EmptyState({ name: _name }: { name?: string }) {
   void _name;
   return (

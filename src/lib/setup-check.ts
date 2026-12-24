@@ -285,8 +285,8 @@ function describeEngineFailure(
   let hint: string;
   if (code === "timeout" || code === "aborted") {
     hint = context.isNvidia
-      ? `No reply within ${AI_TEST_TIMEOUT_MS / 1000} s — NVIDIA may be cold or rate-limited; wait a minute and reload.`
-      : "No reply in time — the free Render server is probably waking up: reload this page in a minute.";
+      ? `No reply within ${AI_TEST_TIMEOUT_MS / 1000} s — NVIDIA may be rate-limited; wait a minute and reload.`
+      : "No reply in time — check that the AI server is running, then try again.";
   } else if (status === 401 || status === 403) {
     hint = context.isNvidia
       ? "Check NVIDIA_API_KEY on Vercel: paste a fresh key from build.nvidia.com (no quotes), open the model page with the same account and accept its terms/enable the endpoint, then Redeploy."

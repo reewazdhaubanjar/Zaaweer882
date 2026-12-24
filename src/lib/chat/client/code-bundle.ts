@@ -260,12 +260,12 @@ export const STARTER_SANDBOX_FILES: GeneratedFile[] = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Proxima Sandbox</title>
+  <title>Jigu Ai Sandbox</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="card">
-    <span class="badge">PROXIMA SANDBOX</span>
+    <span class="badge">JIGU AI SANDBOX</span>
     <h1>Live Interactive Preview</h1>
     <p>Edit HTML, CSS, or JavaScript on the left and watch changes run safely in real time.</p>
     <button id="counter-btn" type="button">Clicks: 0</button>
@@ -329,7 +329,7 @@ btn?.addEventListener("click", () => {
   btn.textContent = "Clicks: " + count;
   console.log("Button clicked:", count);
 });
-console.log("Proxima Sandbox ready!");`,
+console.log("Jigu Ai Sandbox ready!");`,
   },
 ];
 

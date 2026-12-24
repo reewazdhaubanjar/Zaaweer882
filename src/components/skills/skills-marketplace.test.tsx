@@ -18,7 +18,7 @@ describe("Skills marketplace", () => {
   it("keeps account navigation compact and accessible on narrow screens", () => {
     renderMarketplace();
 
-    const logo = screen.getByRole("link", { name: "PROXIMA home" });
+    const logo = screen.getByRole("link", { name: "Jigu Ai home" });
     const settingsLink = screen.getByRole("link", { name: "Choose skills in Settings" });
     const chatLink = screen.getByRole("link", { name: "Back to chat" });
     expect(logo.querySelector("span")).toHaveClass("hidden", "min-[480px]:inline");

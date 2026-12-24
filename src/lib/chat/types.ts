@@ -68,4 +68,4 @@ export type Profile = {
   onboarded: boolean;
 };
 
-export type EngineStatus = "checking" | "online" | "waking" | "offline";
+export type EngineStatus = "checking" | "online" | "offline";

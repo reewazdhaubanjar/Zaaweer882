@@ -219,7 +219,7 @@ export const THEME_FONT_STACKS: Record<ThemeDisplay, string> = {
 export const THEME_PALETTES: readonly ThemePalette[] = [
   theme(
     "proxima",
-    "Proxima",
+    "Jigu Ai",
     "Quiet charcoal with a soft violet accent.",
     "dark",
     {

@@ -135,21 +135,21 @@ describe("NVIDIA provider", () => {
     expect(close).toHaveBeenCalledOnce();
   });
 
-  it("can switch thinking off", async () => {
+  it("can switch thinking off explicitly", async () => {
     const { provider, body } = setup([chunk({ content: "ok" })], { enableThinking: false });
     await collect(provider.stream!(request));
-    expect(body()!.chat_template_kwargs).toBeUndefined();
+    expect(body()!.chat_template_kwargs).toEqual({ enable_thinking: false });
   });
 
-  it("fast mode turns private thinking off and shortens the answer", async () => {
+  it("fast mode explicitly disables private thinking and shortens the answer", async () => {
     const { provider, body } = setup([chunk({ content: "ok" })]);
     await collect(provider.stream!({ ...request, mode: "fast" }));
     const sent = body()!;
-    expect(sent.chat_template_kwargs).toBeUndefined();
-    expect(sent.temperature).toBe(0.4);
-    expect(sent.max_tokens).toBe(1024);
-    // 12 turns of context instead of 20.
-    expect((sent.messages as unknown[]).length).toBeLessThanOrEqual(1 + 12 + 1);
+    expect(sent.chat_template_kwargs).toEqual({ enable_thinking: false });
+    expect(sent.temperature).toBe(0.3);
+    expect(sent.max_tokens).toBe(512);
+    // 8 turns of context instead of 20.
+    expect((sent.messages as unknown[]).length).toBeLessThanOrEqual(1 + 8 + 1);
   });
 
   it("coding reserves its output budget while analyze mode still uses private thinking", async () => {
@@ -160,7 +160,7 @@ describe("NVIDIA provider", () => {
       const { provider, body } = setup([chunk({ content: "ok" })]);
       await collect(provider.stream!({ ...request, mode }));
       const sent = body()!;
-      expect(sent.chat_template_kwargs).toEqual(expectedThinking ? { enable_thinking: true } : undefined);
+      expect(sent.chat_template_kwargs).toEqual({ enable_thinking: expectedThinking });
       // Never above NVIDIA_MAX_TOKENS (2048 in these tests).
       expect(sent.max_tokens).toBe(2048);
     }
@@ -197,7 +197,7 @@ describe("NVIDIA provider", () => {
     expect(deltas.map((delta) => delta.text).join("")).toBe("```ts\nexport function f() {\n}\n```");
     expect(bodies).toHaveLength(2);
     // The follow-up does not think again; its whole budget goes to the rest.
-    expect(bodies[1].chat_template_kwargs).toBeUndefined();
+    expect(bodies[1].chat_template_kwargs).toEqual({ enable_thinking: false });
     const messages = bodies[1].messages as { role: string; content: string }[];
     expect(messages.at(-2)).toEqual({ role: "assistant", content: "```ts\nexport function f() {" });
     expect(messages.at(-1)?.content).toContain("Continue with only the missing suffix");

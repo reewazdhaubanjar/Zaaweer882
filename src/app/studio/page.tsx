@@ -4,7 +4,7 @@ import { requireUser } from "@/lib/auth/session";
 
 export const metadata: Metadata = {
   title: "Image Studio",
-  description: "Generate and edit AI pictures in your private PROXIMA gallery.",
+  description: "Generate and edit AI pictures in your private JIGU AI gallery.",
   robots: { index: false, follow: false },
 };
 
