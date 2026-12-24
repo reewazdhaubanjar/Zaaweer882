@@ -34,7 +34,7 @@ signed in. You can also browse tables in the Neon dashboard → **Tables**.
 
 | Table                                     | What's in it                                                                                        |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `User`                                    | One row per person: Google name/email/photo + PROXIMA profile (display name, age, theme, particles) |
+| `User`                                    | One row per person: Google name/email/photo + Jigu Ai profile (display name, age, theme, particles) |
 | `Conversation`                            | Chat sessions shown in the sidebar (title, owner)                                                   |
 | `Message`                                 | Every message (user or assistant), attachments info, AI response time                               |
 | `ImageAsset`                              | Pictures you uploaded or made with AI (bytes, size, prompt, which picture it was edited from)       |
@@ -73,12 +73,12 @@ Vercel build does it for you).
 
 ## Optional: a database on your own computer
 
-Neon is the easy path. If you'd rather work offline, any normal Postgres works too — PROXIMA
+Neon is the easy path. If you'd rather work offline, any normal Postgres works too — Jigu Ai
 automatically uses the standard driver when the address is `localhost`. With
 [Docker](https://www.docker.com/products/docker-desktop/) installed:
 
 ```bash
-docker run --name proxima-db -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:17
+docker run --name jiguai-db -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:17
 ```
 
 Then in `.env.local` set **both** lines to:

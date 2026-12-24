@@ -1,15 +1,17 @@
 "use client";
 
-import { ArrowRight, Check, Planet, WarningCircle } from "@phosphor-icons/react";
+import { ArrowRight, CaretLeft, Check, Planet, WarningCircle } from "@phosphor-icons/react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/chat/client/api";
 import type { Profile } from "@/lib/chat/types";
 import { NAME_MAX } from "@/components/settings/fields";
 
-const WORD = "Proxima";
+const WORD = "Jigu Ai";
 const TYPE_MS = 90;
+const TOTAL_STEPS = 3;
 const LOADING_LINES = [
   "Syncing Core System…",
   "Initializing Brain…",
@@ -18,7 +20,7 @@ const LOADING_LINES = [
 ];
 const LOADING_MS = 3000;
 
-type Step = "intro" | "name" | "age" | "loading";
+type Step = "intro" | "name" | "age" | "terms" | "loading";
 
 const stepMotion = {
   initial: { opacity: 0, y: 16, filter: "blur(10px)" },
@@ -28,7 +30,8 @@ const stepMotion = {
 };
 
 /**
- * First-visit welcome: typed logo → your name → your age → system boot.
+ * First-visit welcome: typed logo → your name → your age → Terms & Conditions →
+ * system boot. Meta-style step flow with a back button and progress bar.
  * Your answers are saved to your account (not the browser).
  */
 export function Onboarding({ profile, onDone }: { profile: Profile; onDone: (profile: Profile) => void }) {
@@ -42,7 +45,7 @@ export function Onboarding({ profile, onDone }: { profile: Profile; onDone: (pro
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Welcome to Proxima"
+      aria-label="Welcome to Jigu Ai"
       className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-bg px-6 pt-safe pb-safe"
     >
       <AnimatePresence mode="wait">
@@ -53,9 +56,10 @@ export function Onboarding({ profile, onDone }: { profile: Profile; onDone: (pro
         )}
         {step === "name" && (
           <m.div key="name" {...stepMotion} className="w-full max-w-sm">
+            <StepHeader step={1} onBack={() => setStep("intro")} />
             <Question
-              label="What should I call you?"
-              hint="This is how Proxima will greet you."
+              label="What's your name?"
+              hint="This is how Jigu Ai will greet you."
               value={name}
               onChange={(v) => setName(v.slice(0, NAME_MAX))}
               onNext={() => name.trim() && setStep("age")}
@@ -67,16 +71,22 @@ export function Onboarding({ profile, onDone }: { profile: Profile; onDone: (pro
         )}
         {step === "age" && (
           <m.div key="age" {...stepMotion} className="w-full max-w-sm">
+            <StepHeader step={2} onBack={() => setStep("name")} />
             <Question
               label="How old are you?"
-              hint="Helps Proxima explain things at the right level."
+              hint="Helps Jigu Ai explain things at the right level."
               value={age}
               onChange={(v) => setAge(v.replace(/\D/g, "").slice(0, 3))}
-              onNext={() => validAge(age) && setStep("loading")}
+              onNext={() => validAge(age) && setStep("terms")}
               valid={validAge(age)}
               inputMode="numeric"
               error={age && !validAge(age) ? "Enter an age from 1 to 120." : undefined}
             />
+          </m.div>
+        )}
+        {step === "terms" && (
+          <m.div key="terms" {...stepMotion} className="w-full max-w-sm">
+            <TermsStep onBack={() => setStep("age")} onNext={() => setStep("loading")} />
           </m.div>
         )}
         {step === "loading" && (
@@ -93,6 +103,42 @@ const validAge = (v: string) => {
   const n = Number(v);
   return Number.isInteger(n) && n >= 1 && n <= 120;
 };
+
+/** Meta-style step bar: back arrow · "Step N of 3" · progress. */
+function StepHeader({ step, onBack }: { step: number; onBack: () => void }) {
+  return (
+    <div className="mb-7">
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          onClick={onBack}
+          aria-label="Go back"
+          className="-ml-2.5 flex size-11 items-center justify-center rounded-xl text-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-fg"
+        >
+          <CaretLeft weight="bold" className="size-5" aria-hidden />
+        </button>
+        <span className="font-mono text-[11px] font-bold tracking-[0.3em] text-subtle uppercase">
+          Step {step} of {TOTAL_STEPS}
+        </span>
+        {/* Invisible spacer keeps the step label optically centered. */}
+        <span className="size-11" aria-hidden />
+      </div>
+      <div
+        className="mt-4 h-1 overflow-hidden rounded-full bg-surface-hover"
+        role="progressbar"
+        aria-label={`Step ${step} of ${TOTAL_STEPS}`}
+        aria-valuenow={step}
+        aria-valuemin={1}
+        aria-valuemax={TOTAL_STEPS}
+      >
+        <div
+          className="h-full rounded-full bg-fg transition-[width] duration-500 ease-premium"
+          style={{ width: `${(step / TOTAL_STEPS) * 100}%` }}
+        />
+      </div>
+    </div>
+  );
+}
 
 function Intro({ onNext }: { onNext: () => void }) {
   const reduced = useReducedMotion();
@@ -188,6 +234,98 @@ function Question({
   );
 }
 
+/** Step 3 of 3: review a short summary and accept the Terms & Privacy Policy. */
+function TermsStep({ onBack, onNext }: { onBack: () => void; onNext: () => void }) {
+  const [agreed, setAgreed] = useState(false);
+
+  return (
+    <form
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (agreed) onNext();
+      }}
+      className="flex flex-col"
+    >
+      <StepHeader step={3} onBack={onBack} />
+      <h2 className="text-3xl font-black tracking-tight sm:text-4xl">Terms &amp; Conditions</h2>
+      <p className="mt-2 text-sm text-muted">
+        One last step — please accept the terms to continue.
+      </p>
+
+      <div className="glass mt-5 max-h-40 overflow-y-auto rounded-2xl p-4 text-xs leading-relaxed text-muted">
+        <ul className="flex flex-col gap-2">
+          <li>• Jigu Ai is provided as-is. Replies are generated by AI and may not always be accurate.</li>
+          <li>
+            • Your chats belong to you and stay private to your account. Memory is off by default.
+          </li>
+          <li>• Use Jigu Ai kindly and legally, and don&apos;t try to break or overload it.</li>
+          <li>• You confirm you are old enough to use this service where you live.</li>
+        </ul>
+        <p className="mt-3">
+          Read the full{" "}
+          <Link
+            href="/terms"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-fg underline underline-offset-2"
+          >
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-fg underline underline-offset-2"
+          >
+            Privacy Policy
+          </Link>
+          .
+        </p>
+      </div>
+
+      <label
+        htmlFor="onboarding-terms"
+        className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-surface-hover p-4 transition-colors hover:border-line-strong"
+      >
+        <input
+          id="onboarding-terms"
+          type="checkbox"
+          checked={agreed}
+          onChange={(e) => setAgreed(e.target.checked)}
+          className="mt-0.5 size-5 shrink-0 accent-fg"
+        />
+        <span className="text-sm font-semibold leading-snug">
+          I have read and agree to the{" "}
+          <Link
+            href="/terms"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            Privacy Policy
+          </Link>
+          .
+        </span>
+      </label>
+
+      <Button type="submit" size="lg" className="mt-4" disabled={!agreed}>
+        Agree &amp; Continue <ArrowRight weight="bold" className="size-4" aria-hidden />
+      </Button>
+    </form>
+  );
+}
+
 /** Boot lines for ~3s while your profile is saved. */
 function Boot({ name, age, onDone }: { name: string; age: number; onDone: (profile: Profile) => void }) {
   const reduced = useReducedMotion();
@@ -200,7 +338,12 @@ function Boot({ name, age, onDone }: { name: string; age: number; onDone: (profi
     const step = (reduced ? 600 : LOADING_MS) / LOADING_LINES.length;
     const timers = LOADING_LINES.map((_, i) => setTimeout(() => !cancelled && setLine(i), i * step));
     const minWait = new Promise((r) => setTimeout(r, reduced ? 600 : LOADING_MS));
-    const save = api.updateProfile({ displayName: name, age, completeOnboarding: true });
+    const save = api.updateProfile({
+      displayName: name,
+      age,
+      completeOnboarding: true,
+      termsAccepted: true,
+    });
 
     Promise.all([save, minWait])
       .then(([{ profile }]) => !cancelled && onDone(profile))

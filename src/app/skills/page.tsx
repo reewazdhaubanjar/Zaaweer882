@@ -6,7 +6,7 @@ import { buildSkillState } from "@/lib/skills/catalog";
 
 export const metadata: Metadata = {
   title: "Skills",
-  description: "Discover and manage PROXIMA's built-in AI skills.",
+  description: "Discover and manage Jigu Ai's built-in AI skills.",
   robots: { index: false, follow: false },
 };
 

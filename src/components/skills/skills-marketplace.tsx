@@ -137,7 +137,7 @@ function SkillsScreen({ initialSkills }: { initialSkills: SkillState[] }) {
             <div className="max-w-2xl">
               <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-extrabold tracking-[0.2em] text-[var(--accent-text)] uppercase">
                 <Sparkle weight="fill" className="size-4" aria-hidden />
-                PROXIMA · SKILLS
+                Jigu Ai · SKILLS
               </p>
               <h1 id="skills-heading" className="text-3xl font-black tracking-tight sm:text-4xl">
                 A little more focused.
@@ -287,7 +287,7 @@ function SkillsScreen({ initialSkills }: { initialSkills: SkillState[] }) {
         </aside>
 
         <footer className="mt-8 border-t border-line pt-5 text-center text-[11px] text-subtle">
-          Skill instructions stay in PROXIMA&apos;s app-owned catalog. No external skill links or unverified
+          Skill instructions stay in Jigu Ai&apos;s app-owned catalog. No external skill links or unverified
           sources are loaded.
         </footer>
       </main>

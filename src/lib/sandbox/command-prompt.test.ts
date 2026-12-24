@@ -6,7 +6,7 @@ import { identitySystemSection } from "@/lib/identity";
 import {
   createCommandTagStreamFilter,
   executeChatCommands,
-  extractProximaCommands,
+  extractJiguAiCommands,
   extractWorkspaceFilesFromHistory,
   formatTerminalToolBlock,
   formatTerminalTranscript,
@@ -15,13 +15,13 @@ import {
 } from "./chat-command-bridge";
 import { extractGeneratedFiles } from "@/lib/chat/client/code-bundle";
 import { createCommandPromptState, executeCommandLine } from "./command-prompt";
-import { runProximaCommand } from "./server-command";
+import { runJiguAiCommand } from "./server-command";
 import { assertSafePublicUrl, extractTextFromHtml, formatScrapedPage } from "./web-scrape";
 
-describe("Proxima Command Prompt engine", () => {
+describe("Jigu Ai Command Prompt engine", () => {
   it("supports directory navigation, file CRUD, redirects, pipes, and chaining", async () => {
     let state = createCommandPromptState([
-      { path: "index.html", language: "html", content: "<h1>Hello Proxima</h1>" },
+      { path: "index.html", language: "html", content: "<h1>Hello Jigu Ai</h1>" },
     ]);
 
     let res = await executeCommandLine(
@@ -51,7 +51,7 @@ describe("Proxima Command Prompt engine", () => {
   });
 
   it("executes JavaScript safely via node -e and node <file> in server VM with zero host access", async () => {
-    const res = await runProximaCommand({
+    const res = await runJiguAiCommand({
       command: 'node -e "console.log(6 * 7)" && node calc.js',
       files: [{ path: "calc.js", language: "js", content: "console.log('sum=' + [1,2,3].reduce((a,b)=>a+b,0));" }],
     });
@@ -59,14 +59,14 @@ describe("Proxima Command Prompt engine", () => {
     expect(res.stdout).toBe("42\nsum=6");
 
     // Host process / require are NOT exposed inside the isolated sandbox VM
-    const isolated = await runProximaCommand({
+    const isolated = await runJiguAiCommand({
       command: 'node -e "console.log(typeof process, typeof require)"',
     });
     expect(isolated.exitCode).toBe(0);
     expect(isolated.stdout).toBe("undefined undefined");
   });
 
-  it("exposes run_command directly to Proxima's Agent Tool Registry", async () => {
+  it("exposes run_command directly to Jigu Ai's Agent Tool Registry", async () => {
     const registry = createDefaultToolRegistry();
     expect(registry.get("run_command")).toBeDefined();
 
@@ -101,11 +101,11 @@ describe("Proxima Command Prompt engine", () => {
     expect(doc).toContain("<!DOCTYPE html>");
   });
 
-  it("wires Proxima self-awareness and natural chat command-prompt bridge cleanly", async () => {
+  it("wires Jigu Ai self-awareness and natural chat command-prompt bridge cleanly", async () => {
     const sys = identitySystemSection();
     expect(sys).toContain("Command Prompt");
-    expect(sys).toContain("proxima-sh");
-    expect(sys).toContain("<proxima_cmd>");
+    expect(sys).toContain("jiguai-sh");
+    expect(sys).toContain("<jiguai_cmd>");
 
     expect(parseSlashCommand("/cmd ls -la")).toBe("ls -la");
     expect(parseSlashCommand("/sh node -e 'console.log(1)'")).toBe("node -e 'console.log(1)'");
@@ -115,8 +115,8 @@ describe("Proxima Command Prompt engine", () => {
     expect(hasCommandPromptIntent("execute `node -e 'console.log(2+2)'`")).toBe(true);
     expect(hasCommandPromptIntent("tell me a bedtime story")).toBe(false);
 
-    const extracted = extractProximaCommands(
-      'Sure! <proxima_cmd>uname && node -e "console.log(99 + 1)"</proxima_cmd>',
+    const extracted = extractJiguAiCommands(
+      'Sure! <jiguai_cmd>uname && node -e "console.log(99 + 1)"</jiguai_cmd>',
     );
     expect(extracted).toEqual(['uname && node -e "console.log(99 + 1)"']);
 
@@ -128,7 +128,7 @@ describe("Proxima Command Prompt engine", () => {
     const { runs } = await executeChatCommands(["node src/hi.js"], historyFiles);
     expect(runs[0]!.exitCode).toBe(0);
     expect(runs[0]!.stdout).toBe("from-history");
-    expect(formatTerminalTranscript(runs)).toContain("proxima@sandbox:/workspace$ node src/hi.js");
+    expect(formatTerminalTranscript(runs)).toContain("jiguai@sandbox:/workspace$ node src/hi.js");
   });
 
   it("supports pip install bs4, live HTML text scraping, SSRF blocking, and fast OpenRouter failover", async () => {
@@ -146,19 +146,19 @@ describe("Proxima Command Prompt engine", () => {
     await expect(assertSafePublicUrl("file:///etc/passwd")).rejects.toThrow(/Only http/i);
 
     // HTML extraction strips scripts/styles and extracts title, headings, and readable text
-    const html = `<!doctype html><html><head><title>Proxima Docs</title><meta name="description" content="Fast AI workspace"><style>body{color:red}</style></head><body><script>alert(1)</script><h1>Welcome to Proxima</h1><p>Build &amp; run code safely.</p><h2>Key Features</h2><p>Sandbox + Command Prompt.</p></body></html>`;
-    const scraped = extractTextFromHtml(html, "https://docs.proxima.ai", 200);
-    expect(scraped.title).toBe("Proxima Docs");
+    const html = `<!doctype html><html><head><title>Jigu Ai Docs</title><meta name="description" content="Fast AI workspace"><style>body{color:red}</style></head><body><script>alert(1)</script><h1>Welcome to Jigu Ai</h1><p>Build &amp; run code safely.</p><h2>Key Features</h2><p>Sandbox + Command Prompt.</p></body></html>`;
+    const scraped = extractTextFromHtml(html, "https://docs.jiguai.ai", 200);
+    expect(scraped.title).toBe("Jigu Ai Docs");
     expect(scraped.description).toBe("Fast AI workspace");
-    expect(scraped.headings).toEqual(["Welcome to Proxima", "Key Features"]);
+    expect(scraped.headings).toEqual(["Welcome to Jigu Ai", "Key Features"]);
     expect(scraped.text).toContain("Build & run code safely.");
     expect(scraped.text).not.toContain("alert(1)");
     expect(scraped.text).not.toContain("color:red");
 
-    // pip install bs4 + python3 scraper workflow inside proxima-sh
+    // pip install bs4 + python3 scraper workflow inside jiguai-sh
     const state = createCommandPromptState([]);
     const res = await executeCommandLine(
-      'pip install beautifulsoup4 requests && python3 -c "import requests; from bs4 import BeautifulSoup; r = requests.get(\'https://docs.proxima.ai\'); print(BeautifulSoup(r.text, \'html.parser\').get_text())"',
+      'pip install beautifulsoup4 requests && python3 -c "import requests; from bs4 import BeautifulSoup; r = requests.get(\'https://docs.jiguai.ai\'); print(BeautifulSoup(r.text, \'html.parser\').get_text())"',
       state,
       {
         fetchUrl: async (url) => ({ ok: true, text: formatScrapedPage(extractTextFromHtml(html, url, 200)) }),
@@ -166,20 +166,20 @@ describe("Proxima Command Prompt engine", () => {
     );
     expect(res.exitCode).toBe(0);
     expect(res.stdout).toContain("Successfully installed beautifulsoup4-4.12.3 requests-2.32.3");
-    expect(res.stdout).toContain("Title: Proxima Docs");
+    expect(res.stdout).toContain("Title: Jigu Ai Docs");
     expect(res.stdout).toContain("Build & run code safely.");
 
     // Coding failover timeout is fast (20s default instead of 2.5 minutes)
     expect(openRouterFirstTokenTimeoutMs({})).toBe(20_000);
   });
 
-  it("intercepts chunked <proxima_cmd> tags without leaking, supports ||/2>&1/curl -o, and renders reload-safe terminal cards", async () => {
+  it("intercepts chunked <jiguai_cmd> tags without leaking, supports ||/2>&1/curl -o, and renders reload-safe terminal cards", async () => {
     const filter = createCommandTagStreamFilter();
     const chunks = [
       "Let me check ",
-      "that for you. <pro",
-      "xima_cmd>echo hi && ",
-      "ls -la</proxima_",
+      "that for you. <jigu",
+      "ai_cmd>echo hi && ",
+      "ls -la</jiguai_",
       "cmd> Almost done!",
     ];
     let visible = "";
@@ -188,7 +188,7 @@ describe("Proxima Command Prompt engine", () => {
     visible += flushed.text;
 
     expect(visible).toBe("Let me check that for you.  Almost done!");
-    expect(visible).not.toContain("proxima_cmd");
+    expect(visible).not.toContain("jiguai_cmd");
     expect(flushed.commands).toEqual(["echo hi && ls -la"]);
 
     // Supports || fallback chaining, 2>&1 stderr merge, and /dev/null sink
@@ -214,7 +214,7 @@ describe("Proxima Command Prompt engine", () => {
       exitCode: 0,
       durationMs: 12,
     });
-    expect(card).toContain("```proxima-terminal");
+    expect(card).toContain("```jiguai-terminal");
     expect(extractGeneratedFiles(card)).toEqual([]);
   });
 });

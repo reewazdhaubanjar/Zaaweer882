@@ -180,7 +180,7 @@ function AssistantMessage({
       const { downloadFilesAsZip } = await import("@/lib/chat/client/zip");
       downloadFilesAsZip(
         generatedFiles.map((f) => ({ path: f.path, content: f.content })),
-        "proxima-code-project.zip",
+        "jiguai-code-project.zip",
       );
     } finally {
       setZipping(false);
@@ -202,7 +202,7 @@ function AssistantMessage({
       </div>
       <div className="min-w-0 flex-1">
         <p className="mb-1 flex min-w-0 items-center gap-2 text-[11px] font-black tracking-[0.22em] text-subtle uppercase">
-          <span className="shrink-0 font-black">Proxima</span>
+          <span className="shrink-0 font-black">Jigu Ai</span>
           <span className="sr-only">{message.status === "error" ? " error:" : " replied:"}</span>
           {message.mode && message.mode !== "thinking" && message.status !== "error" && (
             // Nowrap + shrink-0: on a narrow phone a squeezed badge used to
@@ -535,7 +535,7 @@ function Thinking({
           ? `Running command ${message?.slice(2)}`
           : waking
             ? "Waking up the engine"
-            : `Proxima is ${label.toLowerCase()}`}
+            : `Jigu Ai is ${label.toLowerCase()}`}
       </span>
       <div className="flex items-center gap-2.5" aria-hidden>
         <span className="thinking-orb" />
@@ -627,7 +627,7 @@ function LiveCodeDraftCard({ path, text }: { path: string; text: string }) {
 }
 
 /**
- * Animated frosted command ticker showing each command Proxima executes live
+ * Animated frosted command ticker showing each command Jigu Ai executes live
  * with a smooth blur + fade transition between consecutive commands.
  */
 function LiveCommandTicker({ command }: { command: string }) {

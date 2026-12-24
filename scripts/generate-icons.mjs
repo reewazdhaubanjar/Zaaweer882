@@ -9,7 +9,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 
-// The PROXIMA planet. `scale` shrinks it so it fits inside "safe zones".
+// The Jigu Ai planet. `scale` shrinks it so it fits inside "safe zones".
 const planet = (scale = 1) => `
   <g transform="translate(32 32) scale(${scale}) translate(-32 -32)">
     <circle cx="32" cy="32" r="13" fill="#ffffff"/>

@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <ul className="flex list-disc flex-col gap-1.5 pl-5 text-muted">
           <li>We store your Google name, email and picture, the profile you enter, and your chats.</li>
           <li>
-            Your messages are sent to the PROXIMA AI engine to get a reply. Your name and email are not.
+            Your messages are sent to the Jigu Ai AI engine to get a reply. Your name and email are not.
           </li>
           <li>No ads, no tracking or analytics cookies, and we never sell your data.</li>
           <li>Memory is off unless you turn it on after seeing a consent card; temporary chats are not saved.</li>
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
     >
       <h2>Who we are</h2>
       <p>
-        {site.name} (“Proxima”, “we”) is an AI assistant made by {site.developer}. Questions about this policy
+        {site.name} (“Jigu Ai”, “we”) is an AI assistant made by {site.developer}. Questions about this policy
         or your data? Contact the developer on{" "}
         <a href={site.links.facebook} target="_blank" rel="noopener noreferrer">
           Facebook
@@ -56,27 +56,27 @@ export default function PrivacyPage() {
           Your <strong>name, email address and profile picture</strong>, shared by Google. We never see your
           Google password.
         </li>
-        <li>A link between your Google account and your Proxima account, so you can sign in again.</li>
+        <li>A link between your Google account and your Jigu Ai account, so you can sign in again.</li>
       </ul>
       <h3>What you give us</h3>
       <ul>
         <li>
-          Your <strong>profile</strong>: the name Proxima calls you, your age, and your theme and background
+          Your <strong>profile</strong>: the name Jigu Ai calls you, your age, and your theme and background
           settings.
         </li>
         <li>
-          Your <strong>chats</strong>: your messages, Proxima&apos;s replies, chat titles, how long each reply
+          Your <strong>chats</strong>: your messages, Jigu Ai&apos;s replies, chat titles, how long each reply
           took, and the text of files you attach (up to {LIMITS.attachmentsMax} small text files per message).
         </li>
       </ul>
       <h3>Optional memory</h3>
       <p>
-        Memory is <strong>off by default</strong>. If you choose to turn it on, PROXIMA can save short notes
+        Memory is <strong>off by default</strong>. If you choose to turn it on, Jigu Ai can save short notes
         about durable facts, preferences, goals and routines, then retrieve a few relevant notes for a later
         reply. You can review, correct, export or delete every note at <Link href="/settings/memory">Settings → Memory</Link>,
         and turning memory off stops both reading and writing. Temporary chat does not save the chat or use
         memory. We do not store passwords, API keys, card or ID numbers, exact addresses, health diagnoses, or
-        details about other people unless you explicitly ask PROXIMA to remember that detail.
+        details about other people unless you explicitly ask Jigu Ai to remember that detail.
       </p>
       <h3>The demo on the home page</h3>
       <p>
@@ -105,7 +105,7 @@ export default function PrivacyPage() {
       <h2>How we use it</h2>
       <ul>
         <li>
-          To run Proxima: answer your messages, keep your chat history and settings, and sync them to your
+          To run Jigu Ai: answer your messages, keep your chat history and settings, and sync them to your
           devices.
         </li>
         <li>To keep the service safe and working: rate limits, security and fixing errors.</li>
@@ -117,12 +117,12 @@ export default function PrivacyPage() {
       <h2>The AI engine</h2>
       <p>
         To create a reply, our server sends your message (with the text of any attached files) and a random
-        chat ID to the PROXIMA Core AI engine. Your name, email and picture are <strong>not</strong> sent.
+        chat ID to the Jigu Ai Core AI engine. Your name, email and picture are <strong>not</strong> sent.
         Please don&apos;t put passwords or other highly sensitive information in your messages.
       </p>
 
       <h2>Services we use</h2>
-      <p>These companies process data for us, only to run Proxima:</p>
+      <p>These companies process data for us, only to run Jigu Ai:</p>
       <ul>
         <li>
           <strong>Google</strong>: signing in.
@@ -134,7 +134,7 @@ export default function PrivacyPage() {
           <strong>Neon</strong>: the database where accounts and chats are stored.
         </li>
         <li>
-          <strong>Render</strong>: hosting the PROXIMA Core AI engine.
+          <strong>Render</strong>: hosting the Jigu Ai Core AI engine.
         </li>
       </ul>
       <p>Their servers may be in a different country from you.</p>
@@ -174,7 +174,7 @@ export default function PrivacyPage() {
           <strong>Delete</strong> one chat, all chats, individual memory notes, all memories, or your whole account in Settings.
         </li>
         <li>
-          Remove Proxima&apos;s access in your Google account under <em>Security</em>, then{" "}
+          Remove Jigu Ai&apos;s access in your Google account under <em>Security</em>, then{" "}
           <em>Third-party connections</em>.
         </li>
       </ul>
@@ -182,7 +182,7 @@ export default function PrivacyPage() {
       <h2>Children</h2>
       <p>
         Signing in needs a Google account, which in most countries requires you to be at least 13. If you are
-        younger than the age of digital consent where you live, please use Proxima only with permission from a
+        younger than the age of digital consent where you live, please use Jigu Ai only with permission from a
         parent or guardian.
       </p>
 

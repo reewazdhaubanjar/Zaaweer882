@@ -41,8 +41,8 @@ export function parseSlashCommand(message: string): string | null {
 
 /**
  * Legacy helper kept for compatibility & tests — detects explicit shell/scraping intent.
- * Note: Proxima's Arena-style streaming tool loop now works on EVERY chat message so
- * Proxima has true autonomous free will to run commands whenever helpful.
+ * Note: Jigu Ai's Arena-style streaming tool loop now works on EVERY chat message so
+ * Jigu Ai has true autonomous free will to run commands whenever helpful.
  */
 export function hasCommandPromptIntent(message: string): boolean {
   const text = message.trim();
@@ -57,7 +57,7 @@ export function hasCommandPromptIntent(message: string): boolean {
   if (wantsWebScrape || hasUrl) return true;
 
   const mentionsShell =
-    /\b(?:command\s*prompt|terminal|shell|proxima-sh|cmd(?:\.exe)?|pip3?|curl|python3?)\b/i.test(text);
+    /\b(?:command\s*prompt|terminal|shell|jiguai-sh|cmd(?:\.exe)?|pip3?|curl|python3?)\b/i.test(text);
   const asksToRun =
     /\b(?:run|execute|exec|install|test|check|list|try|prove|show|open|use|eval|evaluate|scrape|scrap|fetch)\b/i.test(
       text,
@@ -75,11 +75,11 @@ export function hasCommandPromptIntent(message: string): boolean {
   return false;
 }
 
-/** Parses `<proxima_cmd>...</proxima_cmd>` tags AND fenced ```proxima_cmd blocks (up to 4). */
-export function extractProximaCommands(text: string): string[] {
+/** Parses `<jiguai_cmd>...</jiguai_cmd>` tags AND fenced ```jiguai_cmd blocks (up to 4). */
+export function extractJiguAiCommands(text: string): string[] {
   const commands: string[] = [];
   const re =
-    /<proxima_cmd\b[^>]*>([\s\S]*?)<\/proxima_cmd>|```proxima_cmd[ \t]*\r?\n([\s\S]*?)\r?\n?```/gi;
+    /<jiguai_cmd\b[^>]*>([\s\S]*?)<\/jiguai_cmd>|```jiguai_cmd[ \t]*\r?\n([\s\S]*?)\r?\n?```/gi;
   let match: RegExpExecArray | null;
   while ((match = re.exec(text)) !== null) {
     const raw = (match[1] ?? match[2] ?? "").trim();
@@ -90,25 +90,25 @@ export function extractProximaCommands(text: string): string[] {
   return commands;
 }
 
-/** Strips `<proxima_cmd>...</proxima_cmd>` tags and ```proxima_cmd blocks from visible prose. */
-export function stripProximaCommandTags(text: string): string {
+/** Strips `<jiguai_cmd>...</jiguai_cmd>` tags and ```jiguai_cmd blocks from visible prose. */
+export function stripJiguAiCommandTags(text: string): string {
   return text
-    .replace(/<proxima_cmd\b[^>]*>[\s\S]*?<\/proxima_cmd>/gi, "")
-    .replace(/```proxima_cmd[ \t]*\r?\n[\s\S]*?\r?\n?```/gi, "")
-    .replace(/<proxima_cmd\b[^>]*>[\s\S]*$/gi, "")
+    .replace(/<jiguai_cmd\b[^>]*>[\s\S]*?<\/jiguai_cmd>/gi, "")
+    .replace(/```jiguai_cmd[ \t]*\r?\n[\s\S]*?\r?\n?```/gi, "")
+    .replace(/<jiguai_cmd\b[^>]*>[\s\S]*$/gi, "")
     .trim();
 }
 
 /**
  * Streaming filter that lets regular prose flow to the browser immediately while
- * silently intercepting `<proxima_cmd>...</proxima_cmd>` tags (and ```proxima_cmd
+ * silently intercepting `<jiguai_cmd>...</jiguai_cmd>` tags (and ```jiguai_cmd
  * fences), even when a tag is split across arbitrary SSE token boundaries.
  * Zero raw command tags ever flash on the user's screen.
  */
 export function createCommandTagStreamFilter() {
-  const OPEN_TAG = "<proxima_cmd";
-  const CLOSE_TAG = "</proxima_cmd>";
-  const OPEN_FENCE = "```proxima_cmd";
+  const OPEN_TAG = "<jiguai_cmd";
+  const CLOSE_TAG = "</jiguai_cmd>";
+  const OPEN_FENCE = "```jiguai_cmd";
   const CLOSE_FENCE = "```";
 
   let buffer = "";
@@ -151,13 +151,13 @@ export function createCommandTagStreamFilter() {
           buffer = buffer.slice(nextIdx);
           if (nextKind === "tag") {
             const gt = buffer.indexOf(">");
-            if (gt < 0) break; // wait for end of opening <proxima_cmd ...>
+            if (gt < 0) break; // wait for end of opening <jiguai_cmd ...>
             buffer = buffer.slice(gt + 1);
             mode = "tag";
             cmdBuf = "";
           } else {
             const nl = buffer.indexOf("\n");
-            if (nl < 0) break; // wait for newline after ```proxima_cmd
+            if (nl < 0) break; // wait for newline after ```jiguai_cmd
             buffer = buffer.slice(nl + 1);
             mode = "fence";
             cmdBuf = "";
@@ -165,7 +165,7 @@ export function createCommandTagStreamFilter() {
           continue;
         }
 
-        // No full opening marker yet — hold back any partial prefix of `<proxima_cmd` or ```` ```proxima_cmd ````.
+        // No full opening marker yet — hold back any partial prefix of `<jiguai_cmd` or ```` ```jiguai_cmd ````.
         const hold = Math.max(
           findPartialSuffix(buffer, OPEN_TAG),
           findPartialSuffix(buffer, OPEN_FENCE),
@@ -248,7 +248,7 @@ export function createCommandTagStreamFilter() {
 
 /**
  * Pulls code files from the most recent code-bearing assistant or user message in
- * conversation history so Proxima's command prompt sees files just generated in chat.
+ * conversation history so Jigu Ai's command prompt sees files just generated in chat.
  */
 export function extractWorkspaceFilesFromHistory(
   history: readonly { content: string }[],
@@ -302,7 +302,7 @@ export async function executeChatCommandsWithState(
   return { runs, state };
 }
 
-/** Executes one or more commands sequentially in a fresh isolated Proxima workspace. */
+/** Executes one or more commands sequentially in a fresh isolated Jigu Ai workspace. */
 export async function executeChatCommands(
   commands: readonly string[],
   initialFiles: readonly GeneratedFile[] = [],
@@ -323,7 +323,7 @@ function truncateText(text: string, maxChars: number): string {
 
 /**
  * Formats an executed command into a reload-safe Arena-AI-style collapsible terminal card
- * fenced block (` ```proxima-terminal `) rendered natively by `<Markdown />`.
+ * fenced block (` ```jiguai-terminal `) rendered natively by `<Markdown />`.
  */
 export function formatTerminalToolBlock(
   run: ExecutedCommandRun,
@@ -340,10 +340,10 @@ export function formatTerminalToolBlock(
   };
   // Prevent accidental fence breakage if output contains triple backticks.
   const json = JSON.stringify(payload).replace(/```/g, "`\u200b``");
-  return `\`\`\`proxima-terminal\n${json}\n\`\`\``;
+  return `\`\`\`jiguai-terminal\n${json}\n\`\`\``;
 }
 
-/** Formats real command executions as a structured tool observation for Proxima's next round. */
+/** Formats real command executions as a structured tool observation for Jigu Ai's next round. */
 export function formatToolObservationForModel(runs: readonly ExecutedCommandRun[]): string {
   return runs
     .map((run) => {
@@ -361,7 +361,7 @@ export function formatToolObservationForModel(runs: readonly ExecutedCommandRun[
 /** Formats real command prompt executions as a clean Markdown terminal transcript. */
 export function formatTerminalTranscript(runs: readonly ExecutedCommandRun[]): string {
   const blocks = runs.map((run) => {
-    const lines = [`proxima@sandbox:${run.cwd}$ ${run.command}`];
+    const lines = [`jiguai@sandbox:${run.cwd}$ ${run.command}`];
     if (run.stdout) lines.push(run.stdout);
     if (run.stderr) lines.push(`[stderr] ${run.stderr}`);
     if (!run.stdout && !run.stderr) {

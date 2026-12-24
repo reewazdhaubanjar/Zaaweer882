@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { ProximaSplash } from "@/components/brand/proxima-splash";
+import { JiguAiSplash } from "@/components/brand/jiguai-splash";
 import { RegisterServiceWorker } from "@/components/pwa/register-sw";
 import { PerfGuards } from "@/components/system/perf-guards";
 import { ThemeBackdrop } from "@/components/theme/theme-backdrop";
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // Lets Next.js pause smooth scrolling during page changes.
       data-scroll-behavior="smooth"
       // The saved theme (see src/lib/theme.ts) replaces these defaults before paint.
-      data-theme="proxima"
+      data-theme="jiguai"
       className={`dark ${montserrat.variable} ${jetbrainsMono.variable}`}
     >
       <head>
@@ -80,8 +80,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <ThemeProvider>
-          {/* Original Proxima loading splash on load, refresh & tab return. */}
-          <ProximaSplash />
+          {/* Original Jigu Ai loading splash on load, refresh & tab return. */}
+          <JiguAiSplash />
           {/* Sky / Ocean / Nature paint a slow background behind every page. */}
           <ThemeBackdrop />
           {children}

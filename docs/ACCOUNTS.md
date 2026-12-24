@@ -29,7 +29,7 @@ wrap values in double quotes `"…"` if they contain special characters like `&`
 
 1. Go to **https://neon.tech** → click **Sign up** → choose **Continue with Google** (or GitHub).
 2. You'll land on **Create project** (if not, click **New Project**). Fill in:
-   - **Project name:** `proxima`
+   - **Project name:** `jiguai`
    - **Postgres version:** leave the default.
    - **Cloud provider:** **AWS**
    - **Region:** **Asia Pacific (Singapore)** — the closest to Nepal. (We'll put the Vercel servers
@@ -62,12 +62,12 @@ wrap values in double quotes `"…"` if they contain special characters like `&`
 1. Go to **https://console.cloud.google.com** and sign in with your Google account.
    Accept the terms if asked.
 2. **Create a project:** click the project picker at the top-left (next to "Google Cloud") →
-   **New project** → Project name: `Proxima` → **Create**. Wait for the notification, then
-   select **Proxima** in the project picker.
+   **New project** → Project name: `Jigu Ai` → **Create**. Wait for the notification, then
+   select **Jigu Ai** in the project picker.
 3. **Consent screen (what users see when they log in):**
    - Open the ☰ menu → **APIs & Services** → **OAuth consent screen**
      (this opens the **Google Auth Platform** page) → click **Get started**.
-   - **App information:** App name `PROXIMA`, User support email = your Gmail → **Next**.
+   - **App information:** App name `Jigu Ai`, User support email = your Gmail → **Next**.
    - **Audience:** choose **External** → **Next**.
    - **Contact information:** your Gmail → **Next**.
    - Tick **I agree…** → **Continue** → **Create**.
@@ -77,7 +77,7 @@ wrap values in double quotes `"…"` if they contain special characters like `&`
    **Publish app** so anyone can (docs/DEPLOY.md → Step 3). Basic login (name, email, photo) needs no Google review.)_
 5. **Create the login keys:** left menu → **Clients** → **+ Create client**:
    - **Application type:** **Web application**
-   - **Name:** `Proxima Web`
+   - **Name:** `Jigu Ai Web`
    - **Authorized JavaScript origins** → **+ Add URI** → `http://localhost:3000`
    - **Authorized redirect URIs** → **+ Add URI** →
      `http://localhost:3000/api/auth/callback/google`
@@ -89,7 +89,7 @@ wrap values in double quotes `"…"` if they contain special characters like `&`
    AUTH_GOOGLE_ID="1234567890-abc123.apps.googleusercontent.com"
    AUTH_GOOGLE_SECRET="GOCSPX-xxxxxxxxxxxxxxxxxxxx"
    ```
-   _(Lost the secret? Clients → Proxima Web → **Add secret**, then delete the old one.)_
+   _(Lost the secret? Clients → Jigu Ai Web → **Add secret**, then delete the old one.)_
 
 ### Auth secret (encrypts login cookies)
 
@@ -127,8 +127,8 @@ you land on `/app` and see your name and photo. 🎉
 | What you see                                                        | Fix                                                                                                                                                            |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Google page: **Error 400: redirect_uri_mismatch**                   | The redirect URI in Google Cloud must be exactly `http://localhost:3000/api/auth/callback/google`. Open the site at `http://localhost:3000` (not `127.0.0.1`). |
-| PROXIMA login page: _“Access was denied…”_                          | Add your Gmail under **Audience → Test users**.                                                                                                                |
-| PROXIMA login page: _“Sign-in isn't set up correctly…”_             | A value in `.env.local` is wrong/missing → run `npm run env:check`, then restart `npm run dev`. On the live site open `/api/status?setup=1`.                   |
+| Jigu Ai login page: _“Access was denied…”_                          | Add your Gmail under **Audience → Test users**.                                                                                                                |
+| Jigu Ai login page: _“Sign-in isn't set up correctly…”_             | A value in `.env.local` is wrong/missing → run `npm run env:check`, then restart `npm run dev`. On the live site open `/api/status?setup=1`.                   |
 | Google page: **Access blocked: app has not completed verification** | You're not a test user yet (see above), or publish the app (docs/DEPLOY.md → Step 3).                                                                          |
 
 ---
@@ -145,17 +145,17 @@ sign in, and your own domain.
 ## D. Email magic-link login (optional, later)
 
 The code is ready; it switches on automatically when both values below exist.
-You need a domain you own (e.g. `proxima.com`) to send email to everyone.
+You need a domain you own (e.g. `jiguai.com`) to send email to everyone.
 
 1. Go to **https://resend.com** → **Sign up**.
 2. **Domains** → **Add Domain** → type your domain → follow the DNS steps shown (copy the records
    into your domain provider's DNS settings) → wait until it says **Verified**.
-3. **API Keys** → **Create API Key** → Name `proxima`, Permission **Sending access** → **Add** →
+3. **API Keys** → **Create API Key** → Name `jiguai`, Permission **Sending access** → **Add** →
    copy the key (starts with `re_`).
 4. Add to `.env.local` (and later Vercel):
    ```env
    AUTH_RESEND_KEY="re_xxxxxxxxxxxx"
-   AUTH_EMAIL_FROM="PROXIMA <login@your-domain.com>"
+   AUTH_EMAIL_FROM="Jigu Ai <login@your-domain.com>"
    ```
 5. Restart `npm run dev`. The login page now shows **“Email me a sign-in link”** under the Google button.
 

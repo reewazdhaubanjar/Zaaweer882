@@ -6,7 +6,7 @@ const CAPABILITIES = [
   {
     icon: Bug,
     title: "Debugging",
-    text: "Paste the error and the file. Proxima finds the cause and patches it.",
+    text: "Paste the error and the file. Jigu Ai finds the cause and patches it.",
     tag: "Stack traces · edge cases",
   },
   {
@@ -48,7 +48,7 @@ export function Skills() {
         id="skills-title"
         eyebrow="Capabilities"
         title="Six things, done well."
-        text="No feature grid. These are the jobs PROXIMA is actually good at."
+        text="No feature grid. These are the jobs Jigu Ai is actually good at."
       />
       <Stagger className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {CAPABILITIES.map(({ icon: Icon, title, text, tag }) => (

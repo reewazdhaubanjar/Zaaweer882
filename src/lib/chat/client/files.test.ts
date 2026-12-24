@@ -36,6 +36,6 @@ describe("looksBinary", () => {
   it("spots NUL bytes and broken encodings but accepts normal text in any language", () => {
     expect(looksBinary("hello\u0000world")).toBe(true);
     expect(looksBinary("\uFFFD".repeat(50) + "abc")).toBe(true);
-    expect(looksBinary("नमस्ते, Proxima! 👋\nconst x = 1;")).toBe(false);
+    expect(looksBinary("नमस्ते, Jigu Ai! 👋\nconst x = 1;")).toBe(false);
   });
 });

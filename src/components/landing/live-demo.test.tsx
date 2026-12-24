@@ -26,7 +26,7 @@ describe("<LiveDemo />", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<LiveDemo />);
 
-    await userEvent.type(screen.getByLabelText("Message Proxima (demo)"), "Explain black holes{Enter}");
+    await userEvent.type(screen.getByLabelText("Message Jigu Ai (demo)"), "Explain black holes{Enter}");
     expect(await screen.findByText(/Black holes are very dense\./)).toBeInTheDocument();
 
     const [body] = bodies(fetchMock);
@@ -41,7 +41,7 @@ describe("<LiveDemo />", () => {
     const fetchMock = vi.fn(async () => okReply("ok"));
     vi.stubGlobal("fetch", fetchMock);
     render(<LiveDemo />);
-    const input = screen.getByLabelText("Message Proxima (demo)");
+    const input = screen.getByLabelText("Message Jigu Ai (demo)");
 
     await userEvent.type(input, "one{Enter}");
     await screen.findAllByText("ok");
@@ -72,7 +72,7 @@ describe("<LiveDemo />", () => {
       ),
     );
     render(<LiveDemo />);
-    await userEvent.type(screen.getByLabelText("Message Proxima (demo)"), "hi{Enter}");
+    await userEvent.type(screen.getByLabelText("Message Jigu Ai (demo)"), "hi{Enter}");
 
     expect(await screen.findByRole("alert")).toHaveTextContent(/too fast/);
     expect(screen.getByRole("link", { name: "Sign in for more" })).toHaveAttribute(
@@ -89,7 +89,7 @@ describe("<LiveDemo />", () => {
       .mockResolvedValueOnce(okReply("Second time lucky"));
     vi.stubGlobal("fetch", fetchMock);
     render(<LiveDemo />);
-    await userEvent.type(screen.getByLabelText("Message Proxima (demo)"), "hello{Enter}");
+    await userEvent.type(screen.getByLabelText("Message Jigu Ai (demo)"), "hello{Enter}");
     await userEvent.click(await screen.findByRole("button", { name: /try again/i }));
 
     expect(await screen.findByText("Second time lucky")).toBeInTheDocument();
@@ -98,7 +98,7 @@ describe("<LiveDemo />", () => {
 
   it("blocks messages over 500 characters", () => {
     render(<LiveDemo />);
-    const input = screen.getByLabelText("Message Proxima (demo)");
+    const input = screen.getByLabelText("Message Jigu Ai (demo)");
     fireEvent.change(input, { target: { value: "a".repeat(501) } });
     expect(screen.getByText("501/500")).toHaveClass("text-red-500");
     expect(screen.getByRole("button", { name: "Send message" })).toBeDisabled();
@@ -118,7 +118,7 @@ describe("<LiveDemo />", () => {
       ),
     );
     render(<LiveDemo />);
-    await userEvent.type(screen.getByLabelText("Message Proxima (demo)"), "long question{Enter}");
+    await userEvent.type(screen.getByLabelText("Message Jigu Ai (demo)"), "long question{Enter}");
     await act(async () => {
       fireEvent.click(await screen.findByRole("button", { name: "Stop reply" }));
     });
@@ -134,7 +134,7 @@ describe("<LiveDemo />", () => {
     );
     const { container } = render(<LiveDemo />);
     await userEvent.type(
-      screen.getByLabelText("Message Proxima (demo)"),
+      screen.getByLabelText("Message Jigu Ai (demo)"),
       "<img src=x onerror=alert(1)>{Enter}",
     );
     await screen.findAllByText("ok");

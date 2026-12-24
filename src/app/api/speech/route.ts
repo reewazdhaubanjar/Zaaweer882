@@ -19,7 +19,7 @@ import { speechRequestSchema } from "@/lib/validation";
  *
  * Signed in: 90 pieces/minute. Guest demo: 20/minute. The limit fails open
  * when the database is unavailable — voice is free and harmless, and a DB
- * outage should not silence Proxima.
+ * outage should not silence Jigu Ai.
  */
 export const runtime = "nodejs";
 export const maxDuration = 30;

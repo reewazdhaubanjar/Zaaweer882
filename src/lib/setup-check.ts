@@ -61,7 +61,7 @@ export async function runSetupCheck(origin: string): Promise<{ ok: boolean; chec
         headers: { "content-type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({
           grant_type: "authorization_code",
-          code: "proxima-setup-check",
+          code: "jiguai-setup-check",
           client_id: env.AUTH_GOOGLE_ID!,
           client_secret: env.AUTH_GOOGLE_SECRET!,
           redirect_uri: callbackUrl,
@@ -74,7 +74,7 @@ export async function runSetupCheck(origin: string): Promise<{ ok: boolean; chec
           "Google accepts the ID + secret",
           false,
           "",
-          "Google says the Client secret does not match this Client ID (wrong, old or deleted secret). Google Cloud → Clients → Proxima Web → copy the CURRENT secret (or Add secret) → paste into AUTH_GOOGLE_SECRET on Vercel, without quotes → Redeploy.",
+          "Google says the Client secret does not match this Client ID (wrong, old or deleted secret). Google Cloud → Clients → Jigu Ai Web → copy the CURRENT secret (or Add secret) → paste into AUTH_GOOGLE_SECRET on Vercel, without quotes → Redeploy.",
         );
       } else {
         add("Google accepts the ID + secret", true, "Yes.", "");
@@ -117,7 +117,7 @@ export async function runSetupCheck(origin: string): Promise<{ ok: boolean; chec
   checks.push({
     name: "Google redirect URI to add",
     ok: true,
-    detail: `Google Cloud → Clients → Proxima Web → Authorized redirect URIs must include exactly: ${callbackUrl}`,
+    detail: `Google Cloud → Clients → Jigu Ai Web → Authorized redirect URIs must include exactly: ${callbackUrl}`,
   });
 
   return { ok: checks.every((check) => check.ok), checks };
@@ -248,7 +248,7 @@ async function checkAi(): Promise<SetupCheck> {
   const provider = getAiProvider();
   const request = {
     message: "Reply with the single word: ok",
-    sessionId: "proxima-setup-check",
+    sessionId: "jiguai-setup-check",
     signal: AbortSignal.timeout(AI_TEST_TIMEOUT_MS),
   };
 

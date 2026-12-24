@@ -45,9 +45,9 @@ export function MessageList({
   speakingId?: string | null;
   /** Replay a finished reply with the browser voice. */
   onRead?: (id: string, text: string) => void;
-  /** Ask Proxima to explain or check-list its last answer. */
+  /** Ask Jigu Ai to explain or check-list its last answer. */
   onQuickAction?: (instruction: string) => void;
-  /** Open generated code files inside the live Proxima Sandbox. */
+  /** Open generated code files inside the live Jigu Ai Sandbox. */
   onOpenSandbox?: (files: GeneratedFile[]) => void;
 }) {
   const { messages } = conversation;

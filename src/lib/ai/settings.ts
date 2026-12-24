@@ -2,7 +2,7 @@
  * Works out which AI to use from the environment, forgiving common mistakes.
  *
  *   AI_PROVIDER="nvidia"       → NVIDIA NIM (default when a key is set)
- *   AI_PROVIDER="render"       → the old PROXIMA Core API on Render
+ *   AI_PROVIDER="render"       → the old Jigu Ai Core API on Render
  *   AI_PROVIDER="mock"         → fake offline AI for design work
  *   AI_PROVIDER="https://…"    → a web address in the wrong box: used as the
  *                                Render address, with a tip in the logs
@@ -12,7 +12,7 @@
  *   NVIDIA_API_KEY, NVIDIA_MODEL, NVIDIA_MAX_TOKENS, NVIDIA_ENABLE_THINKING,
  *   NVIDIA_VISION_MODEL, NVIDIA_VISION_API_KEY
  * Render settings:
- *   AI_API_URL (defaults to the PROXIMA Core API)
+ *   AI_API_URL (defaults to the Jigu Ai Core API)
  *
  * Nothing in this file touches the network or reads a secret into the browser:
  * it is only ever imported by server code.

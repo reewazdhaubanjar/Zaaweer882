@@ -110,6 +110,8 @@ export const api = {
         colors: { bg: string; fg: string; accent: string };
       }[];
       completeOnboarding?: true;
+      /** Sent by onboarding once the Terms & Privacy Policy box is ticked. */
+      termsAccepted?: true;
     },
   ) => request<{ profile: Profile }>(`/api/me`, { method: "PATCH", body: JSON.stringify(patch) }),
   status: () =>

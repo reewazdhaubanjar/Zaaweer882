@@ -28,7 +28,7 @@ export type AiRequest = {
   signal: AbortSignal;
   /** Earlier turns, oldest → newest (at most 20). */
   history?: AiHistoryMessage[];
-  /** Overrides PROXIMA's default system prompt. */
+  /** Overrides Jigu Ai's default system prompt. */
   system?: string;
   /** Let the provider emit its private reasoning (never shown by default). */
   showReasoning?: boolean;
@@ -51,7 +51,7 @@ export interface AiProvider {
   readonly id: string;
   /** Human-friendly name for logs/status. */
   readonly label: string;
-  /** Use this if the API returns the whole reply at once (like the PROXIMA Core API). */
+  /** Use this if the API returns the whole reply at once (like the Jigu Ai Core API). */
   complete?(request: AiRequest): Promise<string>;
   /** Use this if the API streams tokens. Yield pieces as they arrive. */
   stream?(request: AiRequest): AsyncIterable<AiDelta>;

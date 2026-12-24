@@ -3,7 +3,7 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
 
-/** PROXIMA planet + wordmark. Links home by default. */
+/** Jigu Ai planet + wordmark. Links home by default. */
 export function Logo({ className, href = "/" }: { className?: string; href?: string | null }) {
   const content = (
     <>

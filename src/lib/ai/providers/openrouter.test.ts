@@ -128,7 +128,7 @@ describe("OpenRouter coding provider", () => {
         bodies.push(body);
         const messages = body.messages as { role: string; content: string }[];
         const system = messages[0].content;
-        const marker = system.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1];
+        const marker = system.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1];
         const text = marker
           ? `export const value = 1;\n${marker}`
           : JSON.stringify({ files: [{ path: "src/value.ts", purpose: "Export a value." }] });

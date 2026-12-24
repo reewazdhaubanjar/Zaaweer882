@@ -11,7 +11,7 @@
  * 2. Smoothly muffles/covers background music (`~460 Hz` low-pass + dimmed gain)
  *    whenever Settings, dialogs, command palette, or drawers are open — on BOTH
  *    desktop video themes and mobile animated WebP loops.
- * 3. Smoothly ducks & softens theme music when Proxima's voice reads aloud.
+ * 3. Smoothly ducks & softens theme music when Jigu Ai's voice reads aloud.
  * 4. Guarantees instant, zero-tail hard mute when the user cuts sound or switches
  *    themes (`cancelScheduledValues` + `setValueAtTime(0)` + `el.muted = true`).
  */

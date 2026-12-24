@@ -98,7 +98,7 @@ export function MemoryView({ enabled, consented, memories }: { enabled: boolean;
         <div className="animate-fade-up pt-4 pb-2">
           <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Memory</h1>
           <p className="mt-2 text-sm text-muted">
-            Short notes PROXIMA keeps between chats — and every one of them is yours to change.
+            Short notes Jigu Ai keeps between chats — and every one of them is yours to change.
           </p>
         </div>
 
@@ -237,7 +237,7 @@ export function MemoryView({ enabled, consented, memories }: { enabled: boolean;
       <ConfirmDialog
         open={confirmEnable}
         title="Turn memory on?"
-        message="PROXIMA will keep short notes like goals, routines and preferences, and use them only when they make a reply better. Review, edit or delete any note at Settings → Memory. Passwords, keys, card or ID numbers, exact addresses, health diagnoses and details about other people are not stored unless you explicitly ask PROXIMA to remember them. You can turn memory off at any time."
+        message="Jigu Ai will keep short notes like goals, routines and preferences, and use them only when they make a reply better. Review, edit or delete any note at Settings → Memory. Passwords, keys, card or ID numbers, exact addresses, health diagnoses and details about other people are not stored unless you explicitly ask Jigu Ai to remember them. You can turn memory off at any time."
         confirmLabel="Turn on memory"
         busy={busy}
         onCancel={() => setConfirmEnable(false)}
@@ -249,7 +249,7 @@ export function MemoryView({ enabled, consented, memories }: { enabled: boolean;
       <ConfirmDialog
         open={confirmAll}
         title="Delete every memory?"
-        message="PROXIMA will forget everything above. Your chats are not deleted. This can't be undone."
+        message="Jigu Ai will forget everything above. Your chats are not deleted. This can't be undone."
         confirmLabel="Delete all"
         busy={busy}
         onCancel={() => setConfirmAll(false)}

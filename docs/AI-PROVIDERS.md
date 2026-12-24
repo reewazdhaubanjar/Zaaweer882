@@ -1,6 +1,6 @@
 # AI providers: NVIDIA + Render fallback
 
-PROXIMA can answer with **NVIDIA NIM** (default) and quietly falls back to the
+Jigu Ai can answer with **NVIDIA NIM** (default) and quietly falls back to the
 old **Render** API if NVIDIA fails. Everything happens on the server: the
 browser never sees a key, a URL or a model name.
 
@@ -142,7 +142,7 @@ deadlines still apply, even if the model is actively generating.
 
 ### The two-model setup (default)
 
-Proxima uses two NVIDIA models, automatically:
+Jigu Ai uses two NVIDIA models, automatically:
 
 | Role | Default model | Setting |
 | --- | --- | --- |

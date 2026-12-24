@@ -18,7 +18,7 @@ describe("sanitizeFilePath", () => {
 });
 
 describe("extractGeneratedFiles", () => {
-  it("extracts Proxima multi-file coding replies and skips directory tree blocks", () => {
+  it("extracts Jigu Ai multi-file coding replies and skips directory tree blocks", () => {
     const markdown = [
       "```text",
       "├── public/",
@@ -73,7 +73,7 @@ describe("buildSandboxDocument", () => {
       "run-1",
     );
 
-    expect(doc).toContain("__proximaSandbox");
+    expect(doc).toContain("__jiguaiSandbox");
     expect(doc).toContain('data-file="styles.css"');
     expect(doc).toContain("body{background:#000}");
     expect(doc).toContain('data-file="app.js"');
@@ -87,7 +87,7 @@ describe("buildZipArchive", () => {
 
     const bytes = buildZipArchive([
       { path: "src/index.ts", content: "export const ok = true;\n" },
-      { path: "public/index.html", content: "<h1>Proxima</h1>" },
+      { path: "public/index.html", content: "<h1>Jigu Ai</h1>" },
       { path: "../blocked.txt", content: "nope" },
     ]);
 

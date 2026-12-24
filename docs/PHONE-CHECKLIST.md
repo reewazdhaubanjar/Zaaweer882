@@ -4,7 +4,7 @@ Do this on a **real phone** after deploying (docs/DEPLOY.md), ideally one Androi
 iPhone (Safari). It takes about 15 minutes. Tick each box; if something fails, note the phone,
 browser and what happened.
 
-Open your live address, e.g. `https://proxima.vercel.app`.
+Open your live address, e.g. `https://jiguai.vercel.app`.
 
 ## 1. Landing page
 
@@ -45,14 +45,14 @@ Open your live address, e.g. `https://proxima.vercel.app`.
 - [ ] Tap the **speaker** under a finished reply → it replays instantly (the audio is cached). While
       it plays, tap the same button → it stops. Send a new message → the old speech stops.
 - [ ] Turn on **Hands-free** → ask a question → after the answer, the mic opens by itself → speak the
-      next question → it sends. Proxima must **not** be talking while the mic is open.
+      next question → it sends. Jigu Ai must **not** be talking while the mic is open.
 - [ ] Switch chats while a reply is being read → speech stops. Open an old chat → nothing replays.
 - [ ] Turn on **airplane mode**, then replay a new reply → Natural fails gracefully: either the
       device voice continues the answer, or a clear message appears. Nothing hangs. Turn it off.
 - [ ] If neither natural nor device voice can play, the Voice mode panel says so and typing still
       works.
 - [ ] **Simplify** and **checklist** buttons under a finished reply send a sensible follow-up.
-- [ ] **Attach** a small `.txt` or `.py` file → send → Proxima talks about its content.
+- [ ] **Attach** a small `.txt` or `.py` file → send → Jigu Ai talks about its content.
 - [ ] Try a file over 100 KB or an image → a friendly message explains why it's refused.
 - [ ] **☰ menu** → the sidebar slides up from the bottom → drag its handle down to close → reopen and
       scroll the list (it must scroll, even though the sheet can be dragged).
@@ -73,7 +73,7 @@ Open your live address, e.g. `https://proxima.vercel.app`.
 
 ## 4. Install as an app
 
-- [ ] **Android (Chrome):** ⋮ menu → **Add to Home screen** / **Install app** → the black PROXIMA
+- [ ] **Android (Chrome):** ⋮ menu → **Add to Home screen** / **Install app** → the black Jigu Ai
       planet icon appears → opening it starts at the chat, full screen, without the browser bar.
 - [ ] **iPhone (Safari):** Share button → **Add to Home Screen** → icon appears → opens full screen.
 - [ ] In the installed app, the top (notch/status bar) and bottom (home bar) don't cover any buttons.

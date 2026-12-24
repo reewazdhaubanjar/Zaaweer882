@@ -15,7 +15,7 @@ describe("skill prompt boundary", () => {
       },
     ]);
 
-    expect(prompt).toContain("Selected PROXIMA skills");
+    expect(prompt).toContain("Selected Jigu Ai skills");
     expect(prompt).toContain("Web research");
     expect(prompt).toContain("Use only supplied sources");
     expect(prompt).toContain("No external tools are available");

@@ -1,6 +1,6 @@
-# PROXIMA Skills
+# Jigu Ai Skills
 
-PROXIMA's `/skills` page is a user-facing marketplace for the app's bundled, trusted instruction packs. It is deliberately not a remote code/plugin loader.
+Jigu Ai's `/skills` page is a user-facing marketplace for the app's bundled, trusted instruction packs. It is deliberately not a remote code/plugin loader.
 
 ## How the skill contract works
 
@@ -11,13 +11,13 @@ PROXIMA's `/skills` page is a user-facing marketplace for the app's bundled, tru
 - The Settings page selects default chat skills. Selected skills guide each new reply automatically; they are not chosen per message.
 - `POST /api/chat` resolves requested IDs against the static catalog and the signed-in user's enabled and selected rows before building a bounded system-prompt section. The browser cannot submit skill instructions, code, permissions, or tool implementations.
 
-The skill context is an opt-in text-only prompt capability. PROXIMA currently exposes no executable skill tools, internet browsing, shell, filesystem, calendar, or external-account access. This keeps untrusted skill sources from executing and avoids claiming integrations the app does not have. Web research helps assess sources the person supplies; it does not browse the live web. Image understanding requires an attached image and a configured vision-capable provider.
+The skill context is an opt-in text-only prompt capability. Jigu Ai currently exposes no executable skill tools, internet browsing, shell, filesystem, calendar, or external-account access. This keeps untrusted skill sources from executing and avoids claiming integrations the app does not have. Web research helps assess sources the person supplies; it does not browse the live web. Image understanding requires an attached image and a configured vision-capable provider.
 
 ## Standard and design references
 
-The catalog follows the [Agent Skills specification](https://agentskills.io/specification) where it fits this app: lowercase kebab-case names, descriptions that say what the skill does and when to use it, compatibility notes, and metadata-first discovery with instructions resolved only after Settings selection. Catalog tests enforce the name and field-length constraints. The standard permits bundled scripts and resources, but PROXIMA intentionally does not load them.
+The catalog follows the [Agent Skills specification](https://agentskills.io/specification) where it fits this app: lowercase kebab-case names, descriptions that say what the skill does and when to use it, compatibility notes, and metadata-first discovery with instructions resolved only after Settings selection. Catalog tests enforce the name and field-length constraints. The standard permits bundled scripts and resources, but Jigu Ai intentionally does not load them.
 
-The [AI SDK tool-calling model](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) validates tool inputs against schemas and makes execution/approval policy explicit. PROXIMA keeps its existing provider abstraction instead of adding a second AI runtime; until a reviewed, server-side allowlist and approval flow exist, `allowedTools` stays empty and skills only contribute app-authored text. The marketplace reuses the project's accessible buttons, responsive layout, reduced-motion conventions, and existing icon package rather than adding a paid service or a new UI dependency.
+The [AI SDK tool-calling model](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) validates tool inputs against schemas and makes execution/approval policy explicit. Jigu Ai keeps its existing provider abstraction instead of adding a second AI runtime; until a reviewed, server-side allowlist and approval flow exist, `allowedTools` stays empty and skills only contribute app-authored text. The marketplace reuses the project's accessible buttons, responsive layout, reduced-motion conventions, and existing icon package rather than adding a paid service or a new UI dependency.
 
 ## Storage and deployment
 

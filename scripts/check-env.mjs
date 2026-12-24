@@ -33,7 +33,7 @@ const isLocal = (url) => {
 };
 const localDb = env.DATABASE_URL ? isLocal(env.DATABASE_URL) : false;
 
-console.log("\nPROXIMA setup check\n");
+console.log("\nJIGUAI setup check\n");
 console.log("1) Settings in .env.local");
 
 if (!env.DATABASE_URL)
@@ -60,13 +60,13 @@ if (!env.AUTH_SECRET)
 else if (env.AUTH_SECRET.length < 32) bad("AUTH_SECRET is too short (needs 32+ characters)");
 else ok("AUTH_SECRET");
 
-if (!env.AUTH_GOOGLE_ID) bad("AUTH_GOOGLE_ID is missing", "Google Cloud → Clients → Proxima Web → Client ID");
+if (!env.AUTH_GOOGLE_ID) bad("AUTH_GOOGLE_ID is missing", "Google Cloud → Clients → Jigu Ai Web → Client ID");
 else if (!env.AUTH_GOOGLE_ID.endsWith(".apps.googleusercontent.com"))
   bad("AUTH_GOOGLE_ID should end with .apps.googleusercontent.com");
 else ok("AUTH_GOOGLE_ID");
 
 if (!env.AUTH_GOOGLE_SECRET)
-  bad("AUTH_GOOGLE_SECRET is missing", "Google Cloud → Clients → Proxima Web → Client secret");
+  bad("AUTH_GOOGLE_SECRET is missing", "Google Cloud → Clients → Jigu Ai Web → Client secret");
 else ok("AUTH_GOOGLE_SECRET");
 
 if (env.AUTH_RESEND_KEY && env.AUTH_EMAIL_FROM) ok("Email login: ON (Resend configured)");
@@ -127,7 +127,7 @@ if (provider === "mock") {
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: "ping", session_id: "proxima-setup-check" }),
+      body: JSON.stringify({ message: "ping", session_id: "jiguai-setup-check" }),
       signal: AbortSignal.timeout(75_000),
     });
     const body = await res.json().catch(() => null);

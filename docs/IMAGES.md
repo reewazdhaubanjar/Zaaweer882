@@ -1,4 +1,4 @@
-# Pictures in PROXIMA
+# Pictures in Jigu Ai
 
 Three things live here:
 
@@ -109,7 +109,7 @@ the source by URL.
 ## Let the chat _see_ pictures
 
 Attached pictures always reach the AI. The default answering model is text-only,
-so Proxima first has `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` read the
+so Jigu Ai first has `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` read the
 picture — OCR, screenshots, UI state, charts and tables — and passes its
 description to the main model. The reader runs with private thinking **off** so
 the description arrives quickly and its token budget is spent on observations.

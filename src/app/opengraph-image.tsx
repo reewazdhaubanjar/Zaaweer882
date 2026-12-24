@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
 /**
- * The picture shown when someone shares a PROXIMA link (Facebook, WhatsApp,
+ * The picture shown when someone shares a Jigu Ai link (Facebook, WhatsApp,
  * X, Discord, …). It's drawn once at build time, so it costs nothing per visit.
  */
 export const alt = `${site.name}: ${site.tagline}. Think brighter. Build faster.`;

@@ -1,8 +1,8 @@
-# PROXIMA — Premium Core AI
+# Jigu Ai — Premium Core AI
 
 A premium, full-stack AI assistant website: cinematic landing page + chat app.
 Built with **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4**, with Postgres (Neon) + Prisma,
-Google login (Auth.js), Framer Motion, and server-side streaming from the PROXIMA Core API.
+Google login (Auth.js), Framer Motion, and server-side streaming from the Jigu Ai Core API.
 
 > ✅ **Status: all 6 phases complete.** Next step: put it online → **[docs/DEPLOY.md](docs/DEPLOY.md)**,
 > then test on your phone → **[docs/PHONE-CHECKLIST.md](docs/PHONE-CHECKLIST.md)**.
@@ -50,8 +50,8 @@ git --version
 ## 2. Get the code and install
 
 ```bash
-git clone https://github.com/markrandikoxoro969-hub/Proxima.git
-cd Proxima
+git clone https://github.com/markrandikoxoro969-hub/jiguai.git
+cd jiguai
 npm install
 ```
 
@@ -76,7 +76,7 @@ npm run db:deploy   # creates the tables in Neon (once)
 
 More database help: **[docs/DATABASE.md](docs/DATABASE.md)**.
 
-**AI engine:** nothing to set up. The app calls the PROXIMA Core API from the server by default.
+**AI engine:** nothing to set up. The app calls the Jigu Ai Core API from the server by default.
 Want to work offline, or skip waiting for Render to wake up? Add this line to `.env.local`:
 
 ```env
@@ -92,7 +92,8 @@ npm run dev
 ```
 
 Try the login: **http://localhost:3000/login** → _Continue with Google_ → you land on `/app`.
-The first time, PROXIMA asks your name and age (onboarding), then the chat opens.
+The first time, Jigu Ai walks you through name, age and the Terms &amp; Conditions
+(onboarding), then the chat opens.
 
 > 💡 No AI needed to try it: put `AI_PROVIDER="mock"` in `.env.local` and you get instant fake
 > replies (with markdown and code) — perfect for testing the design. Remove the line (or set
@@ -138,7 +139,7 @@ After that, every merge into `main` goes live automatically. Then run through
 ## Folder structure
 
 ```
-Proxima/
+jiguai/
 ├─ docs/
 │  ├─ ACCOUNTS.md          ← click-by-click: Neon, Google login, Resend
 │  ├─ API.md               ← every API endpoint, the chat stream format, how to switch AI
@@ -177,7 +178,7 @@ Proxima/
 │  │  ├─ privacy/, terms/  ← legal pages (plain language; update the date in src/lib/legal.ts)
 │  │  ├─ not-found.tsx     ← 404 "Lost in space" page
 │  │  ├─ error.tsx         ← friendly "Something went wrong" + Try again (global-error.tsx = last resort)
-│  │  ├─ manifest.ts       ← makes PROXIMA installable on phones (name, icons, colours)
+│  │  ├─ manifest.ts       ← makes Jigu Ai installable on phones (name, icons, colours)
 │  │  ├─ sitemap.ts, robots.ts ← tell Google which pages to show (private pages are hidden)
 │  │  ├─ opengraph-image.tsx   ← the share picture for WhatsApp/Facebook/X (drawn at build time)
 │  │  ├─ apple-icon.png    ← iPhone home-screen icon
@@ -189,13 +190,13 @@ Proxima/
 │  │  ├─ page.tsx          ← landing page (static HTML; puts the sections below in order)
 │  │  └─ template.tsx      ← soft blur fade when moving between pages (not on first load)
 │  ├─ config/
-│  │  └─ identity.ts       ← Proxima's identity answers (developer, age, gender) — edit freely
+│  │  └─ identity.ts       ← Jigu Ai's identity answers (developer, age, gender) — edit freely
 │  ├─ components/
-│  │  ├─ brand/logo.tsx    ← PROXIMA planet + wordmark
+│  │  ├─ brand/logo.tsx    ← Jigu Ai planet + wordmark
 │  │  ├─ chat/             ← ⭐ the /app chat screen:
 │  │  │  ├─ chat-app.tsx        ← puts everything together (shortcuts, engine status, dialogs)
 │  │  │  ├─ sidebar.tsx         ← chats list, rename/delete, engine status, profile, theme
-│  │  │  ├─ chat-header.tsx     ← "Proxima ✦", latency, Export menu
+│  │  │  ├─ chat-header.tsx     ← "Jigu Ai ✦", latency, Export menu
 │  │  │  ├─ message-list.tsx    ← virtual scrolling (only visible messages are drawn)
 │  │  │  ├─ message-item.tsx    ← one message: thinking dots, errors + Try again, copy
 │  │  │  ├─ markdown.tsx        ← safe markdown (no HTML runs), tables, links
@@ -304,7 +305,7 @@ The landing page is plain, fast HTML. Sections just carry **labels**, and one sm
   remembered on that device, and the reply shows a small mode chip. `NVIDIA_MAX_TOKENS` caps
   NVIDIA calls; OpenRouter Coding uses its own ceiling. The landing-page demo uses Thinking unless changed in the app.
 - **Reasoning is private by default.** Newer models (NVIDIA Nemotron) stream their thinking in a
-  separate field. PROXIMA never shows it and never saves it. While the model thinks you see a
+  separate field. Jigu Ai never shows it and never saves it. While the model thinks you see a
   wordless orb and a shimmer line (the label follows the mode: Thinking / Writing code / Analyzing).
   The mode menu's **Show thinking** switch (or Settings → **Show reasoning**, off by default) reveals
   it in a collapsed block for that browser only, for debugging.
@@ -313,11 +314,11 @@ The landing page is plain, fast HTML. Sections just carry **labels**, and one sm
 - **Voice mode talks back.** The speaker button in the chat header opens **Voice mode**: choose a
   **girl** or **boy** voice, a speed, and hear a preview before turning it on. With _Read replies
   aloud_ on, each new answer is spoken once it finishes (never while it is still streaming).
-  **Hands-free** opens the mic after the answer finishes, and closes it again while Proxima talks.
+  **Hands-free** opens the mic after the answer finishes, and closes it again while Jigu Ai talks.
   Every finished reply also has a speaker button for a one-off replay, and **Stop reading** is always
   one tap away. **Quality → Natural** uses a neural voice from our own server (free Edge voices by
   default, or OpenAI / ElevenLabs with a key); **Device** uses the browser and works offline. If the
-  natural voice is unavailable, Proxima continues with the device voice automatically. Markdown,
+  natural voice is unavailable, Jigu Ai continues with the device voice automatically. Markdown,
   links and code fences are cleaned before speaking, and long answers are split into sentence-sized
   chunks that download ahead of playback. The preference is remembered on that device. The
   landing-page demo has a small **Hear this** button under each answer, so voice works before
@@ -399,12 +400,12 @@ This was a prior simulated-device snapshot, not a repeatable local Chrome measur
 
 ### Voice mode (November 2026)
 
-- [x] **Proxima talks back:** natural neural voices (**girl** and **boy**), three speeds, a preview,
+- [x] **Jigu Ai talks back:** natural neural voices (**girl** and **boy**), three speeds, a preview,
       read-each-reply and a per-message replay button. Free Edge voices work with no key; OpenAI and
       Pollinations / ElevenLabs are one environment variable away. The browser voice remains the
       offline fallback instead of the default.
 - [x] **Hands-free loop:** when the answer finishes speaking, the mic opens for the next question;
-      it never listens while Proxima is talking, and it sends the transcript straight away.
+      it never listens while Jigu Ai is talking, and it sends the transcript straight away.
 - [x] **Safe by default:** speech never starts mid-stream, stops on send, chat switch or stop, and
       the choice is stored per device. Keys stay server-side; the answer text goes to the chosen
       voice service only to be spoken, and audio is cached in the tab (never in the database).
@@ -413,7 +414,7 @@ This was a prior simulated-device snapshot, not a repeatable local Chrome measur
 
 ### Themes + pictures (November 2026)
 
-- [x] **Themes:** 12 built-in themes (Proxima, Daylight, Midnight, Ocean, Ember, Paper, Aurora,
+- [x] **Themes:** 12 built-in themes (Jigu Ai, Daylight, Midnight, Ocean, Ember, Paper, Aurora,
       Sakura, Graphite, Neon, Sky, Nature) chosen in Settings and the chat top bar, plus a builder for your own theme from three
       colours. Colours are derived (and contrast-checked) from those three, synced to the account,
       and painted before the first frame — no flash. The sun/moon button keeps a theme's character
@@ -430,7 +431,7 @@ This was a prior simulated-device snapshot, not a repeatable local Chrome measur
 
 ## Performance, themes and memory upgrade
 
-These are incremental upgrades to the existing PROXIMA app; the default face stays **Montserrat + JetBrains Mono**. The other theme voices only apply while that scene is active. The backgrounds are procedural CSS (no downloaded image or font files).
+These are incremental upgrades to the existing Jigu Ai app; the default face stays **Montserrat + JetBrains Mono**. The other theme voices only apply while that scene is active. The backgrounds are procedural CSS (no downloaded image or font files).
 
 ### Performance audit (what changed, and what was not measured)
 
@@ -461,7 +462,7 @@ These are incremental upgrades to the existing PROXIMA app; the default face sta
 
 ### Themes
 
-The top bar and `/settings` offer Default/Light plus Sky (geometric), Ocean (rounded system font), and Nature (PROXIMA's normal font). Sky, Ocean and Nature are light CSS gradients/layers, with a static low-power / reduced-motion fallback and fewer scene layers on phones. Ocean's font stack asks the OS for rounded faces and falls back to the already-loaded Montserrat; no new font/media download is needed. Theme scenes use no third-party media or font assets, so there is no new asset license/attribution to list. The theme tests check muted/subtle/`accentText` contrast against palette backgrounds; still verify actual contrast on scene surfaces, especially text over a translucent backdrop.
+The top bar and `/settings` offer Default/Light plus Sky (geometric), Ocean (rounded system font), and Nature (Jigu Ai's normal font). Sky, Ocean and Nature are light CSS gradients/layers, with a static low-power / reduced-motion fallback and fewer scene layers on phones. Ocean's font stack asks the OS for rounded faces and falls back to the already-loaded Montserrat; no new font/media download is needed. Theme scenes use no third-party media or font assets, so there is no new asset license/attribution to list. The theme tests check muted/subtle/`accentText` contrast against palette backgrounds; still verify actual contrast on scene surfaces, especially text over a translucent backdrop.
 
 ### Optional memory and Temporary chat
 

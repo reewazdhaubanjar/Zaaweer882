@@ -23,7 +23,7 @@ function formatArg(arg: unknown): string {
 }
 
 /**
- * Isolated, timeout-guarded JavaScript evaluator for Proxima's server-side
+ * Isolated, timeout-guarded JavaScript evaluator for Jigu Ai's server-side
  * `run_command` agent tool. Executes inside a fresh `node:vm` context with
  * zero host `process`, `require`, `fs`, or network access.
  */
@@ -70,7 +70,7 @@ export const serverSandboxedJsEvaluator: JsEvaluator = (code, files) => {
   try {
     const result: unknown = vm.runInContext(code, context, {
       timeout: JS_TIMEOUT_MS,
-      filename: "proxima-sandbox.js",
+      filename: "jiguai-sandbox.js",
     });
     if (out.length === 0 && result !== undefined) {
       out.push(formatArg(result));
@@ -90,7 +90,7 @@ export const serverSandboxedJsEvaluator: JsEvaluator = (code, files) => {
   }
 };
 
-/** SSRF-safe server web scraper bound to Proxima's `scrape` / `curl` / `python3` commands. */
+/** SSRF-safe server web scraper bound to Jigu Ai's `scrape` / `curl` / `python3` commands. */
 export const serverSafeWebFetcher: WebFetcher = async (url) => {
   try {
     const page = await fetchAndScrapeUrl(url);
@@ -109,10 +109,10 @@ export const serverCommandRuntime: CommandRuntime = {
 };
 
 /**
- * Runs a command inside Proxima's isolated command prompt with optional
- * virtual workspace files. Used by Proxima's `run_command` agent tool.
+ * Runs a command inside Jigu Ai's isolated command prompt with optional
+ * virtual workspace files. Used by Jigu Ai's `run_command` agent tool.
  */
-export async function runProximaCommand(options: {
+export async function runJiguAiCommand(options: {
   command: string;
   files?: readonly VirtualFile[];
   cwd?: string;

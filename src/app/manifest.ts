@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 import { THEME_COLORS } from "@/lib/theme";
 
 /**
- * /manifest.webmanifest: lets phones install PROXIMA like an app
+ * /manifest.webmanifest: lets phones install Jigu Ai like an app
  * ("Add to Home Screen" / "Install app"), with its own icon and no browser bars.
  */
 export default function manifest(): MetadataRoute.Manifest {

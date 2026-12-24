@@ -60,7 +60,7 @@ export async function planAgentSteps(
   const goal = stripAgentPrefix(req.message);
   const planSystem = [
     req.system,
-    "You are PROXIMA's autonomous task planner.",
+    "You are Jigu Ai's autonomous task planner.",
     "Break the user's goal into 1 to 5 concise, verifiable steps.",
     "Available sandboxed tools:\n" + registry.describeForPrompt(),
     'Respond with ONLY JSON in this exact format: {"steps":["Step 1","Step 2"]}. No markdown fences or commentary.',
@@ -99,7 +99,7 @@ export async function resolveAgentAction(
 
   const actionSystem = [
     req.system,
-    "You are executing one step of a multi-step task inside PROXIMA's sandboxed agent loop.",
+    "You are executing one step of a multi-step task inside Jigu Ai's sandboxed agent loop.",
     "Available tools (strict JSON schemas):\n" + registry.describeForPrompt(),
     "If a tool is helpful for this step, reply with ONLY JSON: {\"tool\":\"<name>\",\"args\":{...}}.",
     'If no tool is needed for this step, reply with ONLY JSON: {"tool":null,"args":{}}.',

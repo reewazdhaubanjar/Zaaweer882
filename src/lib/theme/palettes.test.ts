@@ -165,7 +165,7 @@ describe("generated style sheet", () => {
 
   it("beats the fallback colours in globals.css", () => {
     // html.dark is (0,1,1); :root[data-theme=…] is (0,2,0).
-    expect(css).toMatch(/:root\[data-theme="proxima"\]/);
+    expect(css).toMatch(/:root\[data-theme="jiguai"\]/);
   });
 });
 
@@ -231,7 +231,7 @@ describe("custom themes", () => {
   });
 
   it("treats unknown ids as not built-in", () => {
-    expect(isBuiltInThemeId("proxima")).toBe(true);
+    expect(isBuiltInThemeId("jiguai")).toBe(true);
     expect(isBuiltInThemeId("custom-abc123def")).toBe(false);
   });
 });

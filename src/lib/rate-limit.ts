@@ -106,7 +106,7 @@ export async function enforceRateLimit(
     throw new ApiError(
       503,
       "service_unavailable",
-      "PROXIMA is temporarily unavailable (database not reachable). Please try again in a minute.",
+      "Jigu Ai is temporarily unavailable (database not reachable). Please try again in a minute.",
       { "Retry-After": "30" },
     );
   }

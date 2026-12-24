@@ -13,9 +13,9 @@ export const site = {
   version: globalConfig.app.version,
   developer: globalConfig.identity.developers.lead,
   supportDeveloper: globalConfig.identity.developers.support,
-  /** Launch anchor from config.json so Proxima's live age timer counts up continuously. */
+  /** Launch anchor from config.json so Jigu Ai's live age timer counts up continuously. */
   bornAtIso: globalConfig.identity.bornAtIso,
-  /** Full public URL, e.g. https://proxima.vercel.app (see resolveSiteUrl below). */
+  /** Full public URL, e.g. https://jiguai.vercel.app (see resolveSiteUrl below). */
   url: resolveSiteUrl(),
   links: {
     facebook: globalConfig.identity.links.facebook,

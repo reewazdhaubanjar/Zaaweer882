@@ -36,7 +36,7 @@ export function useChat({
   notify: Notify;
   /** Answer style chosen in the composer, applied to each new reply. */
   mode?: ChatMode;
-  /** Opt in to PROXIMA's multi-step autonomous agent loop. */
+  /** Opt in to Jigu Ai's multi-step autonomous agent loop. */
   agentMode?: boolean;
   /** Enabled catalog skills selected in Settings and applied to every new reply. */
   selectedSkills?: string[];

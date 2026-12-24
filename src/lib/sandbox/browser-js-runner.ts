@@ -6,7 +6,7 @@ const EXEC_TIMEOUT_MS = 2_500;
  * Executes JavaScript in the browser inside a detached, isolated
  * `<iframe sandbox="allow-scripts">` (NO `allow-same-origin`) so commands like
  * `node app.js` or `node -e "console.log(2+2)"` run genuinely and safely
- * without any access to Proxima cookies, storage, or parent DOM.
+ * without any access to Jigu Ai cookies, storage, or parent DOM.
  */
 export const browserSandboxedJsEvaluator: JsEvaluator = (code, files) => {
   if (typeof document === "undefined" || typeof window === "undefined") {
@@ -43,13 +43,13 @@ export const browserSandboxedJsEvaluator: JsEvaluator = (code, files) => {
 
     const onMessage = (event: MessageEvent) => {
       const data = event.data as {
-        __proximaJsRun?: boolean;
+        __jiguaiJsRun?: boolean;
         runId?: string;
         stdout?: string;
         stderr?: string;
         exitCode?: number;
       } | null;
-      if (!data || !data.__proximaJsRun || data.runId !== runId) return;
+      if (!data || !data.__jiguaiJsRun || data.runId !== runId) return;
       cleanup();
       resolve({
         stdout: typeof data.stdout === "string" ? data.stdout : "",
@@ -80,7 +80,7 @@ export const browserSandboxedJsEvaluator: JsEvaluator = (code, files) => {
   console.error = function(){ err.push(Array.prototype.map.call(arguments, fmt).join(" ")); };
   function done(exitCode){
     parent.postMessage({
-      __proximaJsRun: true,
+      __jiguaiJsRun: true,
       runId: RUN_ID,
       stdout: out.join("\\n"),
       stderr: err.join("\\n"),

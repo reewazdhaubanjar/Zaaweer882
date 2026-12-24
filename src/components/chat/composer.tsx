@@ -39,7 +39,7 @@ import { SPRING } from "@/lib/motion/tokens";
 import {
   ComposerMemeStage,
   ComposerPeeker,
-  PROXIMA_VIBE_ACTION_EVENT,
+  JIGUAI_VIBE_ACTION_EVENT,
   type ActiveComposerMeme,
   type ComposerVibeAction,
 } from "./composer-vibes";
@@ -152,9 +152,9 @@ export const Composer = memo(function Composer({
         setPokeSignal((n) => n + 1);
       }
     };
-    window.addEventListener(PROXIMA_VIBE_ACTION_EVENT, onVibeAction);
+    window.addEventListener(JIGUAI_VIBE_ACTION_EVENT, onVibeAction);
     return () => {
-      window.removeEventListener(PROXIMA_VIBE_ACTION_EVENT, onVibeAction);
+      window.removeEventListener(JIGUAI_VIBE_ACTION_EVENT, onVibeAction);
       if (memeTimerRef.current) window.clearTimeout(memeTimerRef.current);
     };
   }, [triggerMeme]);
@@ -314,7 +314,7 @@ export const Composer = memo(function Composer({
     startListening,
   ]);
 
-  // Never listen while Proxima is speaking (the mic would hear the speakers),
+  // Never listen while Jigu Ai is speaking (the mic would hear the speakers),
   // and close the mic only when voice mode is switched OFF (manual mic use is
   // independent of voice mode).
   const voiceWasEnabled = useRef(voice?.enabled ?? false);
@@ -569,7 +569,7 @@ export const Composer = memo(function Composer({
         )}
 
         <label htmlFor="composer-input" className="sr-only">
-          Message Proxima
+          Message Jigu Ai
         </label>
         <textarea
           id="composer-input"
@@ -586,7 +586,7 @@ export const Composer = memo(function Composer({
           }}
           rows={1}
           placeholder={
-            listening ? "Listening…" : readyImages.length ? "Ask about the picture…" : "Message Proxima…"
+            listening ? "Listening…" : readyImages.length ? "Ask about the picture…" : "Message Jigu Ai…"
           }
           enterKeyHint="send"
           autoComplete="off"

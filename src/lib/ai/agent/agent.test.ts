@@ -8,7 +8,7 @@ import {
   readAgentCheckpoint,
 } from "./index";
 
-describe("PROXIMA Universal Agent Architecture", () => {
+describe("Jigu Ai Universal Agent Architecture", () => {
   it("executes Plan → Act → Observe → Evaluate → Continue → Verify end-to-end", async () => {
     const registry = createDefaultToolRegistry();
     let checkpoint = createAgentCheckpoint("Compute and validate payload", [
@@ -160,23 +160,23 @@ describe("PROXIMA Universal Agent Architecture", () => {
     const metrics = await registry.invoke({
       callId: "a1",
       toolName: "analyze_text",
-      args: { text: "Proxima builds fast glass interfaces. Glass interfaces stay readable." },
+      args: { text: "Jigu Ai builds fast glass interfaces. Glass interfaces stay readable." },
       ctx,
     });
     expect(metrics.ok).toBe(true);
-    expect(JSON.parse(metrics.output)).toMatchObject({ words: 9, sentences: 2 });
+    expect(JSON.parse(metrics.output)).toMatchObject({ words: 10, sentences: 2 });
 
     const extracted = await registry.invoke({
       callId: "e1",
       toolName: "extract_structured",
-      args: { text: "Reach ops@proxima.ai or visit https://proxima.ai by 2026-11-25.", kind: "emails" },
+      args: { text: "Reach ops@jiguai.ai or visit https://jiguai.ai by 2026-11-25.", kind: "emails" },
       ctx,
     });
     expect(extracted.ok).toBe(true);
     expect(JSON.parse(extracted.output)).toEqual({
       kind: "emails",
       count: 1,
-      items: ["ops@proxima.ai"],
+      items: ["ops@jiguai.ai"],
     });
 
     const table = await registry.invoke({

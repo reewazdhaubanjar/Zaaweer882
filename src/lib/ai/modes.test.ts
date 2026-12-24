@@ -29,8 +29,8 @@ describe("answer modes", () => {
   });
 
   it("appends the mode rules after the base prompt, so they win", () => {
-    const prompt = modeSystemPrompt("You are Proxima.", "coding");
-    expect(prompt.startsWith("You are Proxima.")).toBe(true);
+    const prompt = modeSystemPrompt("You are Jigu Ai.", "coding");
+    expect(prompt.startsWith("You are Jigu Ai.")).toBe(true);
     expect(prompt).toContain(MODE_GUIDANCE.coding);
     expect(prompt.trim().endsWith(MODE_GUIDANCE.coding.trim())).toBe(true);
     // Every mode has its own, non-empty guidance.

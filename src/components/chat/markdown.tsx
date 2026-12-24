@@ -19,7 +19,7 @@ type TerminalCardPayload = {
 
 /**
  * Arena-AI-style collapsible terminal execution card rendered natively inside
- * Markdown replies for ` ```proxima-terminal ` blocks. Persists cleanly across
+ * Markdown replies for ` ```jiguai-terminal ` blocks. Persists cleanly across
  * reloads and never leaks raw XML/JSON to the user.
  */
 function TerminalToolCard({ raw, live }: { raw: string; live: boolean }) {
@@ -98,7 +98,7 @@ function TerminalToolCard({ raw, live }: { raw: string; live: boolean }) {
       <div className="border-t border-line bg-bg/65 px-3.5 py-2.5 font-mono text-xs">
         <div className="mb-2 flex items-center justify-between gap-2 text-[10px] text-subtle">
           <span className="truncate">
-            proxima@sandbox:{payload.cwd || "/workspace"}
+            jiguai@sandbox:{payload.cwd || "/workspace"}
           </span>
           <button
             type="button"
@@ -169,7 +169,7 @@ function makeComponents(live: boolean): Components {
       const className = Array.isArray(classes) ? classes.join(" ") : String(classes ?? "");
       const language = /language-([\w#+.-]+)/.exec(className)?.[1] ?? null;
       const rawText = textOf(codeNode).replace(/\n$/, "");
-      if (language === "proxima-terminal") {
+      if (language === "jiguai-terminal") {
         return <TerminalToolCard raw={rawText} live={live} />;
       }
       return <CodeBlock code={rawText} language={language} live={live} />;

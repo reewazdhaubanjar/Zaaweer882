@@ -10,8 +10,8 @@ import { DEFAULT_CHAT_MODE, isChatMode, type ChatMode } from "@/lib/ai/modes";
  * reasoning": it is a per-device working preference, and it must work for the
  * landing-page demo too, where there is no account. Synced across tabs.
  */
-const KEY = "proxima:chat-mode";
-const EVENT = "proxima:mode-change";
+const KEY = "jiguai:chat-mode";
+const EVENT = "jiguai:mode-change";
 
 function read(): ChatMode {
   try {

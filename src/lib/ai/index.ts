@@ -67,7 +67,7 @@ export function getAiProvider(mode?: ChatMode): AiProvider {
   if (cached?.key === key) return cached.provider;
 
   const settings = resolveAiSettings();
-  if (settings.warning) console.warn(`[proxima] ${settings.warning}`);
+  if (settings.warning) console.warn(`[jiguai] ${settings.warning}`);
 
   let provider = create[settings.id](settings.url);
 
@@ -75,7 +75,7 @@ export function getAiProvider(mode?: ChatMode): AiProvider {
     const render = create.render(settings.url);
     if (!nvidiaConfigured()) {
       // No key yet: behave exactly like before, without a failed request first.
-      console.warn("[proxima] NVIDIA_API_KEY is not set — using the Render API.");
+      console.warn("[jiguai] NVIDIA_API_KEY is not set — using the Render API.");
       provider = render;
     } else {
       provider = createFallbackProvider({

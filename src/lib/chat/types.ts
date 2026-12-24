@@ -66,6 +66,8 @@ export type Profile = {
   /** True once the person has seen and accepted the consent card. */
   memoryConsented: boolean;
   onboarded: boolean;
+  /** True once the person accepted the Terms & Privacy Policy during onboarding. */
+  termsAccepted?: boolean;
 };
 
 export type EngineStatus = "checking" | "online" | "waking" | "offline";

@@ -19,8 +19,8 @@ export type ComposerVibePrefs = {
   peekerId: PeekerCompanionId;
 };
 
-const KEY = "proxima:composer-vibes";
-const EVENT = "proxima:composer-vibes-change";
+const KEY = "jiguai:composer-vibes";
+const EVENT = "jiguai:composer-vibes-change";
 
 const DEFAULT_PREFS: ComposerVibePrefs = {
   memesEnabled: true,

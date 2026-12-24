@@ -1,7 +1,7 @@
 import type { z } from "zod";
 
 /**
- * PROXIMA Universal Autonomous Agent Architecture
+ * Jigu Ai Universal Autonomous Agent Architecture
  * -----------------------------------------------
  * Built around the deterministic six-stage loop:
  *   Plan → Act → Observe → Evaluate → Continue → Verify

@@ -1,11 +1,11 @@
-# PROXIMA — design brief (v3: quiet precision)
+# Jigu Ai — design brief (v3: quiet precision)
 
 Written before code, following the `frontend-design` skill: a short token system
 plus the principles every screen must obey.
 
 ## Subject and job
 
-PROXIMA is a private, premium chat assistant. The job of every screen is to get
+Jigu Ai is a private, premium chat assistant. The job of every screen is to get
 out of the way of the answer: a calm surface, one clear action, and motion that
 only appears when it explains something (a reply arriving, a panel opening).
 
@@ -27,8 +27,8 @@ No third hue. The violet accent exists only for the thinking orb, so it reads as
 
 ### Themes (November 2026)
 
-Those six values are the **Proxima** theme's values, not the only ones. Ten built-in
-themes now ship (Proxima, Daylight, Midnight, Ocean, Ember, Paper, Aurora, Sakura,
+Those six values are the **Jigu Ai** theme's values, not the only ones. Ten built-in
+themes now ship (Jigu Ai, Daylight, Midnight, Ocean, Ember, Paper, Aurora, Sakura,
 Graphite, Neon), and people can build their own from **three** colours
 (`bg`, `fg`, `accent`). Everything else is derived from those three:
 

@@ -294,9 +294,9 @@ export const ChatHeader = memo(function ChatHeader({
         <div className="min-w-0 flex-1 px-1">
           <h1 className="flex items-center gap-2 text-base font-black tracking-tight sm:text-lg">
             <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full glass-pill">
-              <Planet weight="fill" className="size-4 text-fg proxima-logo-glow" aria-hidden />
+              <Planet weight="fill" className="size-4 text-fg jiguai-logo-glow" aria-hidden />
             </span>
-            <span className="proxima-text-glow">{site.shortName}</span>
+            <span className="jiguai-text-glow">{site.shortName}</span>
             {title && (
               <span className="hidden min-w-0 truncate text-sm font-semibold text-muted md:inline">
                 · {title}

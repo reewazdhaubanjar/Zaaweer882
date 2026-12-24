@@ -5,7 +5,7 @@ import { m } from "motion/react";
 import { Headline } from "@/components/motion/primitives";
 import { EASE } from "@/lib/motion/tokens";
 
-/** The first thing in a new chat: our Proxima planet emblem and a clear prompt to begin. */
+/** The first thing in a new chat: our Jigu Ai planet emblem and a clear prompt to begin. */
 export function EmptyState({ name: _name }: { name?: string }) {
   void _name;
   return (
@@ -20,7 +20,7 @@ export function EmptyState({ name: _name }: { name?: string }) {
         >
           <span className="absolute inset-0 animate-[spin_6s_linear_infinite] rounded-full border border-fg/12" />
           <span className="absolute inset-1.5 animate-[spin_3s_linear_infinite_reverse] rounded-full border border-transparent border-t-fg" />
-          <Planet weight="fill" className="proxima-logo-glow size-7 animate-pulse text-fg" />
+          <Planet weight="fill" className="jiguai-logo-glow size-7 animate-pulse text-fg" />
         </m.div>
 
         <Headline

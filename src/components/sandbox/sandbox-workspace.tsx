@@ -77,7 +77,7 @@ function inferLanguage(path: string): string {
   return map[ext] ?? ext;
 }
 
-const QUICK_COMMANDS = ["ls -la", "tree", "node -e \"console.log('Proxima ready!')\"", "help", "clear"] as const;
+const QUICK_COMMANDS = ["ls -la", "tree", "node -e \"console.log('Jigu Ai ready!')\"", "help", "clear"] as const;
 
 export function SandboxWorkspace() {
   const initialProject = useMemo(() => loadSandboxProject(), []);
@@ -118,7 +118,7 @@ export function SandboxWorkspace() {
     {
       id: 1,
       kind: "system",
-      text: "Proxima Command Prompt ready — synced live with your workspace files. Type 'help' to see commands.",
+      text: "Jigu Ai Command Prompt ready — synced live with your workspace files. Type 'help' to see commands.",
     },
   ]);
 
@@ -146,12 +146,12 @@ export function SandboxWorkspace() {
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       const data = event.data as {
-        __proximaSandbox?: boolean;
+        __jiguaiSandbox?: boolean;
         runId?: string;
         level?: ConsoleEntry["level"];
         text?: string;
       } | null;
-      if (!data || !data.__proximaSandbox || data.runId !== runId) return;
+      if (!data || !data.__jiguaiSandbox || data.runId !== runId) return;
       const now = new Date();
       const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
       setConsoleLogs((prev) => [
@@ -199,7 +199,7 @@ export function SandboxWorkspace() {
     setZipping(true);
     try {
       const { downloadFilesAsZip } = await import("@/lib/chat/client/zip");
-      const safeSlug = projectName.toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "") || "proxima-project";
+      const safeSlug = projectName.toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "") || "jiguai-project";
       downloadFilesAsZip(
         visibleFiles.map((f) => ({ path: f.path, content: f.content })),
         `${safeSlug}.zip`,
@@ -275,7 +275,7 @@ export function SandboxWorkspace() {
       const command = rawCommand.trim();
       if (!command || cmdRunning) return;
 
-      const promptLabel = `proxima@sandbox:${formatPromptCwd(promptState.cwd)}$`;
+      const promptLabel = `jiguai@sandbox:${formatPromptCwd(promptState.cwd)}$`;
       setCmdInput("");
       setHistoryCursor(-1);
       setCmdRunning(true);
@@ -556,7 +556,7 @@ export function SandboxWorkspace() {
         >
           <iframe
             key={runCounter}
-            title="Proxima Live Sandbox Preview"
+            title="Jigu Ai Live Sandbox Preview"
             sandbox="allow-scripts allow-forms allow-modals"
             srcDoc={srcDoc}
             className="block h-full w-full flex-1 border-0 bg-white"
@@ -690,7 +690,7 @@ export function SandboxWorkspace() {
           {/* Interactive prompt input */}
           <div className="flex shrink-0 items-center gap-2 border-t border-white/10 bg-[#0a0c11] px-3.5 py-2 font-mono text-xs">
             <span className="shrink-0 font-bold text-emerald-400">
-              {mobileMode ? "$" : `proxima@sandbox:${formatPromptCwd(promptState.cwd)}$`}
+              {mobileMode ? "$" : `jiguai@sandbox:${formatPromptCwd(promptState.cwd)}$`}
             </span>
             <input
               ref={cmdInputRef}
@@ -700,7 +700,7 @@ export function SandboxWorkspace() {
               onKeyDown={handleTerminalKeyDown}
               disabled={cmdRunning}
               placeholder="Type a command (ls, cat, node app.js, help)…"
-              aria-label="Proxima command prompt input"
+              aria-label="Jigu Ai command prompt input"
               autoCapitalize="off"
               autoCorrect="off"
               spellCheck={false}
@@ -754,7 +754,7 @@ export function SandboxWorkspace() {
         <div className="flex min-w-0 items-center gap-2">
           <Link
             href="/app"
-            aria-label="Back to Proxima Chat"
+            aria-label="Back to Jigu Ai Chat"
             className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line px-2.5 text-xs font-extrabold text-fg transition-colors hover:bg-surface-hover"
           >
             <ArrowLeft weight="bold" className="size-4" aria-hidden />
@@ -779,7 +779,7 @@ export function SandboxWorkspace() {
               {projectName}
             </p>
             <p className="hidden text-[11px] font-medium text-subtle sm:block">
-              Proxima Sandbox · {visibleFiles.length} {visibleFiles.length === 1 ? "file" : "files"}
+              Jigu Ai Sandbox · {visibleFiles.length} {visibleFiles.length === 1 ? "file" : "files"}
             </p>
           </div>
         </div>

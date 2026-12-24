@@ -93,7 +93,7 @@ export function ThemePicker({
   const onDeleteCustom = (palette: ThemePalette) => {
     deleteCustomTheme(palette.id);
     const next = customThemes.filter((t) => t.id !== palette.id);
-    persist({ customThemes: next, themePalette: next[0]?.id ?? "proxima" });
+    persist({ customThemes: next, themePalette: next[0]?.id ?? "jiguai" });
     notify?.(`“${palette.name}” deleted.`, "success");
   };
 

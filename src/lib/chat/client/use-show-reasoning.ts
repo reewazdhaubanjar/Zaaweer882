@@ -9,8 +9,8 @@ import { useCallback, useSyncExternalStore } from "react";
  * choice for this device, and it must never turn itself on for someone else.
  * Synced across tabs through the `storage` event.
  */
-const KEY = "proxima:show-reasoning";
-const EVENT = "proxima:reasoning-change";
+const KEY = "jiguai:show-reasoning";
+const EVENT = "jiguai:reasoning-change";
 
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);

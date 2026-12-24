@@ -1,8 +1,8 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ProximaSplash } from "./proxima-splash";
+import { JiguAiSplash } from "./jiguai-splash";
 
-describe("<ProximaSplash />", () => {
+describe("<JiguAiSplash />", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -11,29 +11,29 @@ describe("<ProximaSplash />", () => {
     vi.useRealTimers();
   });
 
-  it("types Proxima and fades out cleanly after initial load", () => {
-    render(<ProximaSplash />);
-    expect(screen.getByRole("status", { name: "Loading Proxima" })).toBeInTheDocument();
+  it("types Jigu Ai and fades out cleanly after initial load", () => {
+    render(<JiguAiSplash />);
+    expect(screen.getByRole("status", { name: "Loading Jigu Ai" })).toBeInTheDocument();
 
     // Advance past boot + 7 letters * 90ms
     act(() => {
       vi.advanceTimersByTime(700);
     });
-    expect(screen.getByText("Proxima")).toBeInTheDocument();
+    expect(screen.getByText("Jigu Ai")).toBeInTheDocument();
 
     // Advance past hold (650ms) + fade (400ms)
     act(() => {
       vi.advanceTimersByTime(1200);
     });
-    expect(screen.queryByRole("status", { name: "Loading Proxima" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("status", { name: "Loading Jigu Ai" })).not.toBeInTheDocument();
   });
 
   it("replays whenever the user leaves and returns to the tab", () => {
-    render(<ProximaSplash />);
+    render(<JiguAiSplash />);
     act(() => {
       vi.advanceTimersByTime(2000);
     });
-    expect(screen.queryByRole("status", { name: "Loading Proxima" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("status", { name: "Loading Jigu Ai" })).not.toBeInTheDocument();
 
     // Simulate leaving the tab
     Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
@@ -47,11 +47,11 @@ describe("<ProximaSplash />", () => {
       document.dispatchEvent(new Event("visibilitychange"));
     });
 
-    expect(screen.getByRole("status", { name: "Loading Proxima" })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading Jigu Ai" })).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(700);
     });
-    expect(screen.getByText("Proxima")).toBeInTheDocument();
+    expect(screen.getByText("Jigu Ai")).toBeInTheDocument();
   });
 });

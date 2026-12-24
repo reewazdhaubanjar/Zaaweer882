@@ -10,11 +10,11 @@ const HOLD_AFTER_TYPE_MS = 650;
 const FADE_DURATION_MS = 400;
 
 /**
- * Original Proxima launch sequence — refined to a compact, sleek proportion
+ * Original Jigu Ai launch sequence — refined to a compact, sleek proportion
  * matching the website vibe. Plays on every load/refresh and whenever the user
  * leaves the page/tab and returns (visibilitychange / bfcache pageshow).
  */
-export function ProximaSplash() {
+export function JiguAiSplash() {
   const [visible, setVisible] = useState(SPLASH_ENABLED);
   const [fading, setFading] = useState(false);
   const [typed, setTyped] = useState("");
@@ -98,7 +98,7 @@ export function ProximaSplash() {
   return (
     <div
       role="status"
-      aria-label="Loading Proxima"
+      aria-label="Loading Jigu Ai"
       aria-live="polite"
       className={`fixed inset-0 z-[200] flex flex-col items-center justify-center bg-bg transition-opacity duration-400 ease-out dark:bg-black ${
         fading ? "pointer-events-none opacity-0" : "opacity-100"
@@ -108,10 +108,10 @@ export function ProximaSplash() {
         <div className="relative mb-5 flex size-20 items-center justify-center sm:size-24">
           <div className="absolute inset-0 animate-[spin_6s_linear_infinite] rounded-full border border-fg/12" />
           <div className="absolute inset-1.5 animate-[spin_3s_linear_infinite_reverse] rounded-full border border-transparent border-t-fg" />
-          {/* Inline Proxima Planet mark (matches Phosphor ph-fill ph-planet, zero extra bundle cost). */}
+          {/* Inline Jigu Ai Planet mark (matches Phosphor ph-fill ph-planet, zero extra bundle cost). */}
           <svg
             viewBox="0 0 256 256"
-            className="proxima-logo-glow size-9 animate-pulse text-fg sm:size-10"
+            className="jiguai-logo-glow size-9 animate-pulse text-fg sm:size-10"
             fill="currentColor"
             aria-hidden="true"
           >
@@ -119,7 +119,7 @@ export function ProximaSplash() {
           </svg>
         </div>
         <div className="h-7">
-          <span className="proxima-text-glow font-sans text-lg font-extrabold tracking-[0.28em] text-fg sm:text-xl">
+          <span className="jiguai-text-glow font-sans text-lg font-extrabold tracking-[0.28em] text-fg sm:text-xl">
             {typed}
           </span>
           <span className="animate-pulse font-sans text-lg font-extrabold text-fg sm:text-xl" aria-hidden>

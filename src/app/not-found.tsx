@@ -30,7 +30,7 @@ export default function NotFound() {
         <div className="relative mt-8 flex w-full max-w-xs flex-col gap-2 sm:max-w-none sm:flex-row sm:justify-center">
           <ButtonLink href="/">Go home</ButtonLink>
           <ButtonLink href="/app" variant="secondary">
-            <MagnifyingGlass weight="bold" className="size-4" aria-hidden /> Ask Proxima
+            <MagnifyingGlass weight="bold" className="size-4" aria-hidden /> Ask Jigu Ai
           </ButtonLink>
         </div>
       </main>

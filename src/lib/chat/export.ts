@@ -56,7 +56,7 @@ export function conversationToMarkdown(c: ExportConversation): string {
   for (const m of c.messages) {
     const time = m.createdAt.toISOString().slice(11, 16);
     lines.push(
-      `### ${m.role === "user" ? "🧑 You" : "🪐 Proxima"} · ${time}`,
+      `### ${m.role === "user" ? "🧑 You" : "🪐 Jigu Ai"} · ${time}`,
       "",
       m.content + attachmentLine(m.attachments),
       "",
@@ -70,7 +70,7 @@ export function buildMarkdownExport(conversations: ExportConversation[], now = n
   return [header, ...conversations.map(conversationToMarkdown)].join("\n---\n\n");
 }
 
-/** Safe file name like "proxima-python-script-2026-11-19.md". */
+/** Safe file name like "jiguai-python-script-2026-11-19.md". */
 export function exportFilename(title: string, ext: "json" | "md", now = new Date()): string {
   const slug =
     title
@@ -79,7 +79,7 @@ export function exportFilename(title: string, ext: "json" | "md", now = new Date
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "")
       .slice(0, 40) || "chat";
-  return `proxima-${slug}-${now.toISOString().slice(0, 10)}.${ext}`;
+  return `jiguai-${slug}-${now.toISOString().slice(0, 10)}.${ext}`;
 }
 
 export function downloadResponse(body: string, filename: string, ext: "json" | "md"): Response {

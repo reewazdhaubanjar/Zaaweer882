@@ -35,9 +35,9 @@ export type CommandExecutionResult = {
 };
 
 export const DEFAULT_PROMPT_ENV: Record<string, string> = {
-  USER: "proxima",
+  USER: "jiguai",
   HOME: "/workspace",
-  SHELL: "/bin/proxima-sh",
+  SHELL: "/bin/jiguai-sh",
   NODE_ENV: "development",
   TERM: "xterm-256color",
 };
@@ -337,7 +337,7 @@ function globToRegex(pattern: string): RegExp {
 }
 
 const HELP_TEXT = [
-  "Proxima Command Prompt (proxima-sh v1.0)",
+  "Jigu Ai Command Prompt (jiguai-sh v1.0)",
   "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
   "Files & Directories:",
   "  ls [-la] [dir]       List files and folders",
@@ -467,13 +467,13 @@ async function executePipelineSegment(
       break;
 
     case "whoami":
-      stdout = state.env.USER ?? "proxima";
+      stdout = state.env.USER ?? "jiguai";
       break;
 
     case "uname":
       stdout = args.includes("-a")
-        ? "ProximaOS 1.0.2VBETA sandbox-x86_64 GNU/Proxima"
-        : "ProximaOS";
+        ? "JiguAiOS 1.0.2VBETA sandbox-x86_64 GNU/JiguAi"
+        : "JiguAiOS";
       break;
 
     case "date":
@@ -560,7 +560,7 @@ async function executePipelineSegment(
       const directFile = resolved ? findFile(resolved) : undefined;
       if (directFile) {
         const size = new TextEncoder().encode(directFile.content).length;
-        stdout = long ? `-rw-r--r--  1 proxima  ${String(size).padStart(6, " ")}  ${directFile.path}` : directFile.path;
+        stdout = long ? `-rw-r--r--  1 jiguai  ${String(size).padStart(6, " ")}  ${directFile.path}` : directFile.path;
         break;
       }
       if (resolved && !hasDirectory(state.files, resolved)) {
@@ -574,7 +574,7 @@ async function executePipelineSegment(
       } else if (long) {
         stdout = entries
           .map((e) =>
-            `${e.isDir ? "drwxr-xr-x" : "-rw-r--r--"}  1 proxima  ${String(e.size).padStart(6, " ")}  ${e.name}`,
+            `${e.isDir ? "drwxr-xr-x" : "-rw-r--r--"}  1 jiguai  ${String(e.size).padStart(6, " ")}  ${e.name}`,
           )
           .join("\n");
       } else {
@@ -901,7 +901,7 @@ async function executePipelineSegment(
 
     case "node": {
       if (args[0] === "-v" || args[0] === "--version") {
-        stdout = "v22.14.0 (Proxima Sandbox JS Runtime)";
+        stdout = "v22.14.0 (Jigu Ai Sandbox JS Runtime)";
         break;
       }
       let code = "";
@@ -973,7 +973,7 @@ async function executePipelineSegment(
       }
       const normalizedUrl = /^https?:\/\//i.test(targetUrl) ? targetUrl : `https://${targetUrl}`;
       if (!runtime.fetchUrl) {
-        stderr = `${cmd}: live web fetching is only available inside Proxima server chat commands.`;
+        stderr = `${cmd}: live web fetching is only available inside Jigu Ai server chat commands.`;
         exitCode = 1;
         break;
       }
@@ -1099,7 +1099,7 @@ async function executePipelineSegment(
     case "python":
     case "python3": {
       if (args[0] === "--version" || args[0] === "-v" || args[0] === "-V") {
-        stdout = "Python 3.12.7 (Proxima Sandbox)";
+        stdout = "Python 3.12.7 (Jigu Ai Sandbox)";
         break;
       }
       let pyCode = "";
@@ -1167,7 +1167,7 @@ async function executePipelineSegment(
     case "npm": {
       const sub = args[0]?.toLowerCase() ?? "";
       if (sub === "-v" || sub === "--version") {
-        stdout = "10.9.2 (Proxima Sandbox)";
+        stdout = "10.9.2 (Jigu Ai Sandbox)";
         break;
       }
       if (sub === "start" || sub === "dev") {
@@ -1218,7 +1218,7 @@ async function executePipelineSegment(
         exitCode = 1;
         break;
       }
-      stdout = "Proxima npm helper: try `npm start`, `npm test`, or `npm run <script>`.";
+      stdout = "Jigu Ai npm helper: try `npm start`, `npm test`, or `npm run <script>`.";
       break;
     }
 
@@ -1235,7 +1235,7 @@ async function executePipelineSegment(
       break;
 
     default:
-      stderr = `proxima-sh: ${cmd}: command not found (type 'help' to see available commands)`;
+      stderr = `jiguai-sh: ${cmd}: command not found (type 'help' to see available commands)`;
       exitCode = 127;
       break;
   }
@@ -1256,7 +1256,7 @@ async function executePipelineSegment(
       if (!resolved) {
         return {
           stdout: "",
-          stderr: `proxima-sh: ${redirectTarget}: invalid path`,
+          stderr: `jiguai-sh: ${redirectTarget}: invalid path`,
           exitCode: 1,
           filesChanged,
         };
@@ -1284,7 +1284,7 @@ async function executePipelineSegment(
 
 /**
  * Executes a full command line (supporting `;`, `&&`, `|`, `>`, `>>`) inside
- * Proxima's sandboxed virtual workspace.
+ * Jigu Ai's sandboxed virtual workspace.
  */
 export async function executeCommandLine(
   input: string,
@@ -1316,7 +1316,7 @@ export async function executeCommandLine(
     if (!resolved) {
       return {
         stdout: "",
-        stderr: `proxima-sh: ${rawTarget}: invalid path`,
+        stderr: `jiguai-sh: ${rawTarget}: invalid path`,
         exitCode: 1,
         state,
         filesChanged: false,

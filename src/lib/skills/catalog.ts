@@ -1,7 +1,7 @@
 /**
  * The public, app-owned Skills catalog. These fields follow the Agent Skills
  * metadata shape (`name`, `description`, and `compatibility`); the chat
- * runtime adds PROXIMA-specific permission checks. Instructions and execution
+ * runtime adds Jigu Ai-specific permission checks. Instructions and execution
  * policy live on the server in `runtime.ts` and are never accepted from the browser.
  */
 export const SKILL_CATEGORIES = [
@@ -200,7 +200,7 @@ export const SKILL_CATALOG = [
 export type SkillId = (typeof SKILL_CATALOG)[number]["id"];
 
 export type SkillCatalogItem = {
-  /** Agent Skills-compatible slug; this also serves as PROXIMA's stable id. */
+  /** Agent Skills-compatible slug; this also serves as Jigu Ai's stable id. */
   id: string;
   name: string;
   displayName: string;
@@ -222,7 +222,7 @@ export type SkillCatalogItem = {
   compatibility: string;
   /** App-level scope, not arbitrary shell or network permissions. */
   permissions: readonly string[];
-  /** PROXIMA currently provides no executable skill tools. */
+  /** Jigu Ai currently provides no executable skill tools. */
   allowedTools: readonly string[];
 };
 
