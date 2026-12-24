@@ -95,7 +95,10 @@ describe("built-in themes", () => {
       }
       if (theme.media?.kind === "video") {
         expect(theme.media.audioSrc).toMatch(/^\/media\/themes\/.*\.m4a$/);
-        if (theme.media.device === "mobile" || !theme.media.device) {
+        // Mobile-only themes must ship a WebP loop; device-agnostic themes
+        // may omit it (phones then play the MP4 — torii-dusk does this so
+        // the full-length video also runs on mobile).
+        if (theme.media.device === "mobile") {
           expect(theme.media.mobileSrc).toMatch(/^\/media\/themes\/.*-mobile\.webp$/);
         }
       }
@@ -103,8 +106,8 @@ describe("built-in themes", () => {
   });
 
   it("splits landscape themes for PC/desktop and portrait themes for mobile", () => {
-    // torii-dusk is device-agnostic (MP4 on desktop, animated WebP on
-    // phones) so it appears on both; violet-peek is desktop-only.
+    // torii-dusk is device-agnostic (full-length MP4 on both devices — no
+    // mobile WebP, phones fall back to the MP4); violet-peek is desktop-only.
     expect(mediaThemesForDevice("desktop").map((t) => t.id)).toEqual([
       "violet-peek",
       "torii-dusk",

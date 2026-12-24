@@ -355,7 +355,7 @@ export const THEME_PALETTES: readonly ThemePalette[] = [
   // framed artwork with zero awkward stretching or edge cropping:
   //   • Portrait (height > width)  → device: "mobile"  (phones)
   //   • Landscape (width > height) → device: "desktop" (PC / desktop)
-  //   • No device                  → both (MP4 on desktop, animated WebP on mobile)
+  //   • No device                  → both (MP4 on every device; animated WebP on phones when mobileSrc is set)
   theme(
     "violet-peek",
     "Violet Peek",
@@ -384,7 +384,7 @@ export const THEME_PALETTES: readonly ThemePalette[] = [
   theme(
     "torii-dusk",
     "Torii Dusk",
-    "A vermilion torii gate as sunset melts into a starry night.",
+    "Full anime montage — comet skies, a torii timelapse, city nights & sketchbook scenes.",
     "dark",
     {
       bg: "#050810",
@@ -397,11 +397,10 @@ export const THEME_PALETTES: readonly ThemePalette[] = [
       media: {
         kind: "video",
         src: "/media/themes/torii-dusk.mp4",
-        mobileSrc: "/media/themes/torii-dusk-mobile.webp",
         audioSrc: "/media/themes/torii-dusk.m4a",
         poster: "/media/themes/torii-dusk.jpg",
         position: "50% 42%",
-        opacity: 0.5,
+        opacity: 0.35,
       },
       display: "geometric",
     },
