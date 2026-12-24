@@ -68,22 +68,28 @@ curl -sS https://integrate.api.nvidia.com/v1/chat/completions \
 
 A `401` means the key is wrong; a `404` means the model name is wrong.
 
-### Python quick test — Nemotron 3.5 Super VL (picture reader)
+### Python / Node quick test — Nemotron 3.5 Super VL (picture reader)
 
-`scripts/nvidia-vision-example.py` is a runnable version of the snippet on
+`scripts/nvidia-vision-example.py` and `scripts/nvidia-vision-example.mjs`
+are runnable versions of the snippet on
 the <https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b> page:
 
 ```bash
 pip install openai
 export NVIDIA_API_KEY="nvapi-…"   # PowerShell: $env:NVIDIA_API_KEY="nvapi-…"
 python scripts/nvidia-vision-example.py
+# …or, from the repo root (loads .env.local automatically):
+npm run ai:vision
 ```
 
-Two mistakes in copied snippets cause most failures here:
+Three mistakes in copied snippets cause most failures here:
 
 - `os.environ[""]` — an empty variable name raises `KeyError: ''` before any
   request is sent. The name must be `NVIDIA_API_KEY`, set in the same
   terminal (a key set in another terminal or IDE run config is not visible).
+  In Node, plain `node file.js` also does **not** read `.env.local`, so
+  `process.env.NVIDIA_API_KEY` is undefined and the client throws
+  `Missing credentials` — `npm run ai:vision` loads `.env.local` for you.
 - `parallel_tool_calls=True` with no `tools` defined does nothing; drop it.
   For image input the model card also recommends `temperature=0.6`
   (temperature 1 is its text setting).
