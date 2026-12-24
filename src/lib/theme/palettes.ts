@@ -397,7 +397,7 @@ export const THEME_PALETTES: readonly ThemePalette[] = [
       media: {
         kind: "video",
         src: "/media/themes/torii-dusk.mp4",
-        audioSrc: "/media/themes/torii-dusk.m4a",
+        audioSrc: "/media/themes/torii-dusk-full.m4a",
         poster: "/media/themes/torii-dusk.jpg",
         position: "50% 50%",
         opacity: 0.35,
