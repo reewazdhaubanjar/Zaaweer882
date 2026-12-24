@@ -355,6 +355,57 @@ export const THEME_PALETTES: readonly ThemePalette[] = [
   // framed artwork with zero awkward stretching or edge cropping:
   //   • Portrait (height > width)  → device: "mobile"  (phones)
   //   • Landscape (width > height) → device: "desktop" (PC / desktop)
+  //   • No device                  → both (MP4 on desktop, animated WebP on mobile)
+  theme(
+    "violet-peek",
+    "Violet Peek",
+    "A violet-haired gaze peeking through torn paper on ink black.",
+    "dark",
+    {
+      bg: "#06040a",
+      fg: "#f5f0ff",
+      accent: "#22d3ee",
+      solid: "#0d0a14",
+    },
+    "blossom-sunbeam",
+    {
+      media: {
+        kind: "video",
+        src: "/media/themes/violet-peek.mp4",
+        mobileSrc: "/media/themes/violet-peek-mobile.webp",
+        audioSrc: "/media/themes/violet-peek.m4a",
+        poster: "/media/themes/violet-peek.jpg",
+        position: "50% 50%",
+        opacity: 0.5,
+      },
+      display: "geometric",
+    },
+  ),
+  theme(
+    "torii-dusk",
+    "Torii Dusk",
+    "A vermilion torii gate as sunset melts into a starry night.",
+    "dark",
+    {
+      bg: "#050810",
+      fg: "#fdf4ec",
+      accent: "#fb923c",
+      solid: "#0b0f1c",
+    },
+    "azure-daydream",
+    {
+      media: {
+        kind: "video",
+        src: "/media/themes/torii-dusk.mp4",
+        mobileSrc: "/media/themes/torii-dusk-mobile.webp",
+        audioSrc: "/media/themes/torii-dusk.m4a",
+        poster: "/media/themes/torii-dusk.jpg",
+        position: "50% 42%",
+        opacity: 0.5,
+      },
+      display: "geometric",
+    },
+  ),
   theme(
     "torn-veil",
     "Torn Veil",
