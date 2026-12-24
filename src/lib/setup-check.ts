@@ -1,6 +1,9 @@
 import "server-only";
-import { AiProviderError, getAiProvider, resolveAiSettings } from "@/lib/ai";
+import { AiProviderError, resolveAiSettings } from "@/lib/ai";
+import { createNvidiaProvider } from "@/lib/ai/providers/nvidia";
 import { openRouterConfigured, OPENROUTER_CODING_MODEL } from "@/lib/ai/providers/openrouter";
+import { createSujanCoreProvider } from "@/lib/ai/providers/sujan-core";
+import type { AiProvider } from "@/lib/ai/types";
 import { resolveNvidiaSettings } from "@/lib/ai/settings";
 import {
   nvidiaEditingKey,
@@ -234,7 +237,86 @@ export function pictureReaderStatus(env: Record<string, string | undefined> = pr
 
 const AI_TEST_TIMEOUT_MS = 20_000;
 
-/** Sends one tiny real message to the AI and checks that a reply comes back. */
+type ProbeResult = { ok: true; ms: number } | { ok: false; error: unknown };
+
+/** Sends one tiny real message to a single engine (no fallback switching). */
+async function probeEngine(provider: AiProvider): Promise<ProbeResult> {
+  const started = Date.now();
+  const request = {
+    message: "Reply with the single word: ok",
+    sessionId: "proxima-setup-check",
+    signal: AbortSignal.timeout(AI_TEST_TIMEOUT_MS),
+  };
+  try {
+    if (provider.complete) {
+      await provider.complete(request);
+    } else if (provider.stream) {
+      // Streaming providers (NVIDIA): read only the first answer token. A
+      // stream that ends without one is a failure, not a silent pass.
+      let sawText = false;
+      for await (const delta of provider.stream(request)) {
+        if (delta.type === "text" && delta.text.trim()) {
+          sawText = true;
+          break;
+        }
+      }
+      if (!sawText) {
+        throw new AiProviderError(`${provider.label} stream ended without an answer`, "bad_response");
+      }
+    } else {
+      throw new AiProviderError(`${provider.label} cannot answer`, "unavailable");
+    }
+    return { ok: true, ms: Date.now() - started };
+  } catch (error) {
+    return { ok: false, error };
+  }
+}
+
+/** One sentence per failed engine: what failed, its HTTP status, and the fix. */
+function describeEngineFailure(
+  engineName: string,
+  error: unknown,
+  context: { isNvidia: boolean; model: string; url: string },
+): string {
+  const code = error instanceof AiProviderError ? error.code : undefined;
+  const status = error instanceof AiProviderError ? error.status : undefined;
+  const head = `${engineName} failed${code ? ` (${code}${status ? `, HTTP ${status}` : ""})` : ""}.`;
+  let hint: string;
+  if (code === "timeout" || code === "aborted") {
+    hint = context.isNvidia
+      ? `No reply within ${AI_TEST_TIMEOUT_MS / 1000} s — NVIDIA may be cold or rate-limited; wait a minute and reload.`
+      : "No reply in time — the free Render server is probably waking up: reload this page in a minute.";
+  } else if (status === 401 || status === 403) {
+    hint = context.isNvidia
+      ? "Check NVIDIA_API_KEY on Vercel: paste a fresh key from build.nvidia.com (no quotes), open the model page with the same account and accept its terms/enable the endpoint, then Redeploy."
+      : `Check the Render service behind ${context.url} (and AI_API_URL), then Redeploy.`;
+  } else if (status === 404) {
+    hint = context.isNvidia
+      ? `Model "${context.model}" was not found or is not enabled for this key — open its build.nvidia.com page with the same account, or fix NVIDIA_MODEL, then Redeploy.`
+      : `Nothing answered at ${context.url} — check the Render service is running and AI_API_URL is its current /chat address.`;
+  } else if (status === 429) {
+    hint = "Rate-limited or out of free-endpoint quota — wait a minute and retry.";
+  } else if (code === "bad_response") {
+    hint = context.isNvidia
+      ? "NVIDIA answered in an unexpected format."
+      : `The AI answered, but not in the expected format { "reply": "..." }. Check ${context.url}.`;
+  } else if (context.isNvidia) {
+    hint =
+      "NVIDIA's endpoint errored or was unreachable — retry in a minute; if it persists, check NVIDIA_API_KEY on Vercel.";
+  } else {
+    hint = `Open ${new URL(context.url).origin} in your browser to see if the AI server is up.`;
+  }
+  return `${head} ${hint}`;
+}
+
+/**
+ * Sends one tiny real message to the AI and checks that a reply comes back.
+ *
+ * The primary engine is tested directly — not through the fallback chain —
+ * so a broken NVIDIA key is named as such instead of being masked by (or
+ * blamed on) the Render fallback. When NVIDIA fails, the Render fallback is
+ * probed too and both results are reported.
+ */
 async function checkAi(): Promise<SetupCheck> {
   const name = "AI engine";
   const settings = resolveAiSettings();
@@ -245,37 +327,39 @@ async function checkAi(): Promise<SetupCheck> {
   if (setting) return { name, ok: false, detail: setting };
 
   const tip = settings.warning ? ` Tip: ${settings.warning}` : "";
-  const provider = getAiProvider();
-  const request = {
-    message: "Reply with the single word: ok",
-    sessionId: "proxima-setup-check",
-    signal: AbortSignal.timeout(AI_TEST_TIMEOUT_MS),
-  };
+  const nvidia = resolveNvidiaSettings();
+  const isNvidiaPrimary = settings.id === "nvidia" && Boolean(nvidia.apiKey);
+  // No NVIDIA key means chat uses Render alone (see providers in lib/ai/index.ts).
+  const primary: AiProvider = isNvidiaPrimary
+    ? createNvidiaProvider()
+    : createSujanCoreProvider({ url: settings.url });
+  const primaryName = isNvidiaPrimary ? `NVIDIA ${nvidia.model}` : "Render fallback";
+  const context = { isNvidia: isNvidiaPrimary, model: nvidia.model, url: settings.url };
 
-  const started = Date.now();
-  try {
-    if (provider.complete) {
-      await provider.complete(request);
-    } else if (provider.stream) {
-      // Streaming providers (NVIDIA): read only the first answer token.
-      for await (const delta of provider.stream(request)) {
-        if (delta.type === "text" && delta.text.trim()) break;
-      }
-    }
+  const result = await probeEngine(primary);
+  if (result.ok) {
     return {
       name,
       ok: true,
-      detail: `Using ${provider.label}. Replied in ${((Date.now() - started) / 1000).toFixed(1)} s.${tip}`,
+      detail: `Using ${primary.label}. Replied in ${(result.ms / 1000).toFixed(1)} s.${tip}`,
     };
-  } catch (error) {
-    const code = error instanceof AiProviderError ? error.code : undefined;
-    const host = new URL(settings.url).origin;
-    const detail =
-      code === "timeout" || code === "aborted"
-        ? `No reply within ${AI_TEST_TIMEOUT_MS / 1000} s. The free Render server is probably waking up: reload this page in a minute.`
-        : code === "bad_response"
-          ? `The AI answered, but not in the expected format { "reply": "..." }. Check ${settings.url}.`
-          : `Couldn't get a reply from ${settings.url}${error instanceof AiProviderError && error.status ? ` (HTTP ${error.status})` : ""}. Open ${host} in your browser to see if the AI server is up.`;
-    return { name, ok: false, detail: detail + tip };
   }
+
+  const failure = describeEngineFailure(primaryName, result.error, context);
+  if (!isNvidiaPrimary) return { name, ok: false, detail: failure + tip };
+
+  // NVIDIA failed: say whether the automatic Render fallback rescued chat.
+  const fallback = await probeEngine(createSujanCoreProvider({ url: settings.url }));
+  if (fallback.ok) {
+    return {
+      name,
+      ok: true,
+      detail: `${failure} The Render fallback replied in ${(fallback.ms / 1000).toFixed(1)} s, so chat still works through the fallback — fix NVIDIA above so the primary engine answers again.${tip}`,
+    };
+  }
+  const fallbackFailure = describeEngineFailure("Render fallback", fallback.error, {
+    ...context,
+    isNvidia: false,
+  });
+  return { name, ok: false, detail: `${failure} ${fallbackFailure}${tip}` };
 }

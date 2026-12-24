@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const count = vi.fn();
@@ -19,6 +20,30 @@ function googleReplies(error: string, ai: string | number = "ok") {
   return vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
     if (String(input).includes("oauth2.googleapis.com")) return Response.json({ error }, { status: 400 });
     return typeof ai === "number" ? new Response("down", { status: ai }) : Response.json({ reply: ai });
+  });
+}
+/**
+ * Fake network where the NVIDIA endpoint answers `nvidiaStatus` (200 streams
+ * one token) and the Render fallback answers `render` (a reply or a status).
+ */
+function nvidiaAndRender(nvidiaStatus: number, render: string | number = "ok") {
+  const urlOf = (input: unknown) => (input instanceof Request ? input.url : String(input));
+  return vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+    const url = urlOf(input);
+    if (url.includes("oauth2.googleapis.com")) {
+      return Response.json({ error: "invalid_grant" }, { status: 400 });
+    }
+    if (url.includes("integrate.api.nvidia.com")) {
+      return nvidiaStatus === 200
+        ? new Response(
+            'data: {"choices":[{"index":0,"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n',
+            { headers: { "content-type": "text/event-stream" } },
+          )
+        : Response.json({ detail: "denied" }, { status: nvidiaStatus });
+    }
+    return typeof render === "number"
+      ? new Response("down", { status: render })
+      : Response.json({ reply: render });
   });
 }
 const byName = (checks: { name: string; ok: boolean; detail: string }[], name: string) =>
@@ -95,6 +120,31 @@ describe("runSetupCheck", () => {
     const mock = byName((await runSetupCheck("https://a.b")).checks, "AI engine");
     expect(mock.ok).toBe(false);
     expect(mock.detail).toContain("FAKE");
+  });
+
+  it("names a broken NVIDIA key even when the Render fallback rescues the reply", async () => {
+    vi.stubEnv("AI_PROVIDER", "nvidia");
+    vi.stubEnv("NVIDIA_API_KEY", "nvapi-test");
+    nvidiaAndRender(401, "ok");
+    const ai = byName((await runSetupCheck("https://a.b")).checks, "AI engine");
+    // Chat still works via the fallback, but the doctor must not hide the 401.
+    expect(ai.ok).toBe(true);
+    expect(ai.detail).toContain("HTTP 401");
+    expect(ai.detail).toContain("NVIDIA_API_KEY");
+    expect(ai.detail).toContain("Render fallback replied");
+    expect(ai.detail).not.toContain("nvapi-test");
+  });
+
+  it("reports both failures when NVIDIA and the Render fallback are down", async () => {
+    vi.stubEnv("AI_PROVIDER", "nvidia");
+    vi.stubEnv("NVIDIA_API_KEY", "nvapi-test");
+    nvidiaAndRender(404, 500);
+    const ai = byName((await runSetupCheck("https://a.b")).checks, "AI engine");
+    expect(ai.ok).toBe(false);
+    expect(ai.detail).toContain("HTTP 404");
+    expect(ai.detail).toContain("NVIDIA_MODEL");
+    expect(ai.detail).toContain("Render fallback failed");
+    expect(ai.detail).toContain("HTTP 500");
   });
 });
 
