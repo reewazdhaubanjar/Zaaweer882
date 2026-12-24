@@ -912,7 +912,11 @@ export const POST = withApi(async (request: Request) => {
         const message =
           codingProgress?.currentFile && code !== "aborted"
             ? `${code === "timeout" ? "The engine stopped responding or ran out of time while writing" : "Could not finish"} ${codingProgress.currentFile}. ${conversationId ? "Your completed files are saved; retry to resume from this file." : "Retry to start again."}`
-            : FRIENDLY_ERRORS[code];
+            : code === "upstream" && status
+              ? // Name the HTTP status: 401/403/404 mean the deployment's key or
+                // model access needs fixing, 429 means quota, 5xx is upstream.
+                `The engine had a problem answering (HTTP ${status}). Please try again.`
+              : FRIENDLY_ERRORS[code];
         sse.send("error", { code, message, retryable: code !== "aborted" });
       } finally {
         clearTimeout(waking);

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
-import type { AiDelta, AiProvider } from "../types";
+import { AiProviderError, type AiDelta, type AiProvider } from "../types";
 import { createFallbackProvider } from "./chain";
 
 const request = {
@@ -152,6 +152,29 @@ describe("createFallbackProvider", () => {
     const deltas = await collect(chain.stream!(request));
     expect(deltas.map((d) => d.text).join("")).toBe("whole reply");
     expect(onFallback).toHaveBeenCalledWith("nvidia failed (unavailable)");
+    warn.mockRestore();
+  });
+
+  it("names the HTTP status when the primary fails upstream, so logs show 401 vs 404 vs 429", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const onFallback = vi.fn();
+    const primary: AiProvider = {
+      id: "nvidia",
+      label: "nvidia",
+      async *stream() {
+        throw new AiProviderError("NVIDIA responded with HTTP 401", "upstream", 401);
+      },
+    };
+    const chain = createFallbackProvider({
+      primary,
+      fallback: provider("render", "complete-ok"),
+      primaryTimeoutMs: 1_000,
+      onFallback,
+    });
+    const deltas = await collect(chain.stream!(request));
+    expect(deltas.map((d) => d.text).join("")).toBe("whole reply");
+    expect(onFallback).toHaveBeenCalledWith("nvidia failed (upstream, HTTP 401)");
+    expect(warn).toHaveBeenCalledWith("[ai] nvidia failed (upstream, HTTP 401); switching to render");
     warn.mockRestore();
   });
 

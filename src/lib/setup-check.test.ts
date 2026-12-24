@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const count = vi.fn();
@@ -12,13 +13,51 @@ const GOOD = {
   AUTH_GOOGLE_ID: "123-abc.apps.googleusercontent.com",
   AUTH_GOOGLE_SECRET: "GOCSPX-test",
   DATABASE_URL: "postgresql://u:p@ep-x-pooler.neon.tech/db",
+  NVIDIA_API_KEY: "nvapi-test",
 };
 
-/** Fake network: Google answers with `error`, the AI answers with `ai` (a reply or a status code). */
+/**
+ * Fake network: Google answers with `error`. NVIDIA (streamed) answers with
+ * one SSE token, or `ai` as an HTTP status. Any other URL (the explicit
+ * Render provider) answers `{ reply: ai }` or the status.
+ */
 function googleReplies(error: string, ai: string | number = "ok") {
   return vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
-    if (String(input).includes("oauth2.googleapis.com")) return Response.json({ error }, { status: 400 });
+    const url = input instanceof Request ? input.url : String(input);
+    if (url.includes("oauth2.googleapis.com")) return Response.json({ error }, { status: 400 });
+    if (url.includes("integrate.api.nvidia.com")) {
+      return typeof ai === "number"
+        ? Response.json({ detail: "down" }, { status: ai })
+        : new Response(
+            'data: {"choices":[{"index":0,"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n',
+            { headers: { "content-type": "text/event-stream" } },
+          );
+    }
     return typeof ai === "number" ? new Response("down", { status: ai }) : Response.json({ reply: ai });
+  });
+}
+/**
+ * Fake network where the NVIDIA endpoint answers `nvidiaStatus` (200 streams
+ * one token) and any other URL answers `render` (a reply or a status).
+ */
+function nvidiaAndRender(nvidiaStatus: number, render: string | number = "ok") {
+  const urlOf = (input: unknown) => (input instanceof Request ? input.url : String(input));
+  return vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+    const url = urlOf(input);
+    if (url.includes("oauth2.googleapis.com")) {
+      return Response.json({ error: "invalid_grant" }, { status: 400 });
+    }
+    if (url.includes("integrate.api.nvidia.com")) {
+      return nvidiaStatus === 200
+        ? new Response(
+            'data: {"choices":[{"index":0,"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n',
+            { headers: { "content-type": "text/event-stream" } },
+          )
+        : Response.json({ detail: "denied" }, { status: nvidiaStatus });
+    }
+    return typeof render === "number"
+      ? new Response("down", { status: render })
+      : Response.json({ reply: render });
   });
 }
 const byName = (checks: { name: string; ok: boolean; detail: string }[], name: string) =>
@@ -95,6 +134,41 @@ describe("runSetupCheck", () => {
     const mock = byName((await runSetupCheck("https://a.b")).checks, "AI engine");
     expect(mock.ok).toBe(false);
     expect(mock.detail).toContain("FAKE");
+  });
+
+  it("names a broken NVIDIA key and never calls the discontinued Render fallback", async () => {
+    vi.stubEnv("AI_PROVIDER", "nvidia");
+    vi.stubEnv("NVIDIA_API_KEY", "nvapi-test");
+    const fetchSpy = nvidiaAndRender(401, "ok");
+    const ai = byName((await runSetupCheck("https://a.b")).checks, "AI engine");
+    expect(ai.ok).toBe(false);
+    expect(ai.detail).toContain("HTTP 401");
+    expect(ai.detail).toContain("NVIDIA_API_KEY");
+    expect(ai.detail).not.toContain("nvapi-test");
+    const urlOf = (input: unknown) => (input instanceof Request ? input.url : String(input));
+    expect(fetchSpy.mock.calls.some(([url]) => urlOf(url).includes("sujancoreapi"))).toBe(false);
+  });
+
+  it("reports the NVIDIA failure (404) with its fix hint", async () => {
+    vi.stubEnv("AI_PROVIDER", "nvidia");
+    vi.stubEnv("NVIDIA_API_KEY", "nvapi-test");
+    nvidiaAndRender(404, 500);
+    const ai = byName((await runSetupCheck("https://a.b")).checks, "AI engine");
+    expect(ai.ok).toBe(false);
+    expect(ai.detail).toContain("HTTP 404");
+    expect(ai.detail).toContain("NVIDIA_MODEL");
+    expect(ai.detail).not.toContain("HTTP 500");
+  });
+
+  it("explains a missing NVIDIA key without calling any engine", async () => {
+    vi.stubEnv("AI_PROVIDER", "nvidia");
+    vi.stubEnv("NVIDIA_API_KEY", "");
+    const fetchSpy = nvidiaAndRender(200, "ok");
+    const ai = byName((await runSetupCheck("https://a.b")).checks, "AI engine");
+    expect(ai.ok).toBe(false);
+    expect(ai.detail).toContain("NVIDIA_API_KEY is not set");
+    const urlOf = (input: unknown) => (input instanceof Request ? input.url : String(input));
+    expect(fetchSpy.mock.calls.some(([url]) => urlOf(url).includes("integrate.api.nvidia.com"))).toBe(false);
   });
 });
 
