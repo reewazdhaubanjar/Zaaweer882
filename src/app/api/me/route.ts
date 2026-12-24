@@ -7,9 +7,9 @@ import { normalizeCustomThemes } from "@/lib/theme/palettes";
 import { accountDeleteSchema, profileUpdateSchema } from "@/lib/validation";
 
 /**
- * /api/me — your PROXIMA profile (replaces the old localStorage "user" object).
- *   GET    { displayName, age, theme, particles, onboarded, … }
- *   PATCH  { displayName?, age?, theme?, particles?, completeOnboarding? }
+ * /api/me — your Jigu Ai profile (replaces the old localStorage "user" object).
+ *   GET    { displayName, age, theme, particles, onboarded, termsAccepted, … }
+ *   PATCH  { displayName?, age?, theme?, particles?, completeOnboarding?, termsAccepted? }
  *   DELETE { confirm: "DELETE" }  → deletes your account and ALL your chats, forever
  */
 const profileSelect = {
@@ -26,14 +26,22 @@ const profileSelect = {
   memoryEnabled: true,
   memoryConsentAt: true,
   onboardedAt: true,
+  termsAcceptedAt: true,
 } as const;
 
 type ProfileRow = { onboardedAt: Date | null; customThemes: unknown } & Record<string, unknown>;
-const toProfile = ({ onboardedAt, customThemes, memoryConsentAt, ...rest }: ProfileRow) => ({
+const toProfile = ({
+  onboardedAt,
+  customThemes,
+  memoryConsentAt,
+  termsAcceptedAt,
+  ...rest
+}: ProfileRow) => ({
   ...rest,
   memoryConsented: memoryConsentAt instanceof Date,
   customThemes: normalizeCustomThemes(customThemes),
   onboarded: onboardedAt !== null,
+  termsAccepted: termsAcceptedAt instanceof Date,
 });
 
 export const GET = withApi(async () => {
@@ -46,7 +54,9 @@ export const PATCH = withApi(async (request: Request) => {
   assertSameOrigin(request);
   const userId = await requireApiUserId();
   await enforceRateLimit(`api:user:${userId}`, RATE_LIMITS.api);
-  const { completeOnboarding, customThemes, ...fields } = profileUpdateSchema.parse(await readJson(request));
+  const { completeOnboarding, termsAccepted, customThemes, ...fields } = profileUpdateSchema.parse(
+    await readJson(request),
+  );
 
   const user = await db.user.update({
     where: { id: userId },
@@ -55,6 +65,7 @@ export const PATCH = withApi(async (request: Request) => {
       // Rebuild every colour from the three the person picked (never trust the browser).
       ...(customThemes ? { customThemes: normalizeCustomThemes(customThemes) } : {}),
       ...(completeOnboarding ? { onboardedAt: new Date() } : {}),
+      ...(termsAccepted ? { termsAcceptedAt: new Date() } : {}),
     },
     select: profileSelect,
   });

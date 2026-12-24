@@ -165,7 +165,7 @@ export function extractTextFromHtml(html: string, url: string, status = 200): Sc
   };
 }
 
-/** Formats scraped page metadata and text cleanly for Proxima's command prompt output. */
+/** Formats scraped page metadata and text cleanly for Jigu Ai's command prompt output. */
 export function formatScrapedPage(page: ScrapedPage): string {
   const parts: string[] = [`URL: ${page.url} (HTTP ${page.status}, ${page.wordCount} words)`];
   if (page.title) parts.push(`Title: ${page.title}`);
@@ -189,7 +189,7 @@ export async function fetchAndScrapeUrl(
     redirect: "follow",
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     headers: {
-      "User-Agent": "ProximaBot/1.0 (+https://proxima.ai; text-extraction)",
+      "User-Agent": "JiguAiBot/1.0 (+https://jiguai.ai; text-extraction)",
       Accept: "text/html,application/xhtml+xml,text/plain,application/json;q=0.9,*/*;q=0.5",
     },
   });

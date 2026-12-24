@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * PROXIMA design system
+ * Jigu Ai design system
  * ---------------------
  * One place for colours, fonts, easing and glass surfaces.
  * Rules we follow everywhere (performance):
@@ -121,7 +121,7 @@ html.dark {
 }
 
 @theme {
-  /* The signature PROXIMA easing curve: fast start, soft landing. */
+  /* The signature Jigu Ai easing curve: fast start, soft landing. */
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
 
   --shadow-glow: 0 0 25px var(--glow);
@@ -261,19 +261,19 @@ html.dark {
  * Blur is 12px on desktop and 8px on phones: past that the GPU cost climbs
  * quickly and nobody can see the difference behind a 0.7-alpha surface.
  */
-.proxima-text-glow {
+.jiguai-text-glow {
   text-shadow: 0 0 22px color-mix(in srgb, var(--fg) 30%, transparent);
 }
 
-.proxima-logo-glow {
+.jiguai-logo-glow {
   filter: drop-shadow(0 0 14px color-mix(in srgb, var(--fg) 38%, transparent));
 }
 
-html.dark .proxima-text-glow {
+html.dark .jiguai-text-glow {
   text-shadow: 0 0 28px rgba(255, 255, 255, 0.42);
 }
 
-html.dark .proxima-logo-glow {
+html.dark .jiguai-logo-glow {
   filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.28));
 }
 
@@ -700,7 +700,7 @@ html.dark .proxima-logo-glow {
   }
 }
 
-/* ---------- Chat messages & Markdown replies (exact super-fat Montserrat 900 matching top-left Proxima) ---------- */
+/* ---------- Chat messages & Markdown replies (exact super-fat Montserrat 900 matching top-left Jigu Ai) ---------- */
 .message-text,
 .chat-composer-input {
   font-family: var(--font-montserrat), var(--font-sans), ui-sans-serif, system-ui, sans-serif;

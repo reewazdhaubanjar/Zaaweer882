@@ -180,7 +180,7 @@ function AssistantMessage({
       const { downloadFilesAsZip } = await import("@/lib/chat/client/zip");
       downloadFilesAsZip(
         generatedFiles.map((f) => ({ path: f.path, content: f.content })),
-        "proxima-code-project.zip",
+        "jiguai-code-project.zip",
       );
     } finally {
       setZipping(false);

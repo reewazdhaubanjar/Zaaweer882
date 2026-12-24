@@ -30,9 +30,9 @@ export type { ThemeMode, ThemePalette };
 export type ThemePreference = "dark" | "light" | "system";
 export type ResolvedTheme = ThemeMode;
 
-export const THEME_STORAGE_KEY = "proxima-theme";
-export const PALETTE_STORAGE_KEY = "proxima-palette";
-export const CUSTOM_THEMES_STORAGE_KEY = "proxima-custom-themes";
+export const THEME_STORAGE_KEY = "jiguai-theme";
+export const PALETTE_STORAGE_KEY = "jiguai-palette";
+export const CUSTOM_THEMES_STORAGE_KEY = "jiguai-custom-themes";
 
 export const DEFAULT_THEME: ThemePreference = "dark";
 

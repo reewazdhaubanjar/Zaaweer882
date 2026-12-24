@@ -19,7 +19,7 @@ const PROFILE: Profile = {
   age: 24,
   onboarded: true,
   theme: "dark",
-  themePalette: "proxima",
+  themePalette: "jiguai",
   customThemes: [],
   particles: true,
   memoryEnabled: true,

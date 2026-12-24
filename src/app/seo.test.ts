@@ -17,7 +17,7 @@ describe("search engines + install files", () => {
     expect(urls).toEqual(["/", "/privacy", "/terms"]);
   });
 
-  it("the app manifest makes PROXIMA installable", () => {
+  it("the app manifest makes Jigu Ai installable", () => {
     const m = manifest();
     expect(m.display).toBe("standalone");
     expect(m.start_url).toBe("/app");

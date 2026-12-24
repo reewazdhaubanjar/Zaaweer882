@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useSyncExternalStore } from "react";
 /**
  * Theme sound preference (enabled + volume), autoplay-unlock state, and
  * acoustic overlay state (muffled/covered when settings or menus open, and
- * ducked when Proxima's voice assistant speaks).
+ * ducked when Jigu Ai's voice assistant speaks).
  *
  * Performance note:
  * - `useThemeAudio()` subscribes ONLY to `{ enabled, volume, blocked }`.
@@ -24,9 +24,9 @@ type StoredAudio = {
   volume: number;
 };
 
-const KEY = "proxima:theme-audio";
-export const THEME_AUDIO_EVENT = "proxima:theme-audio-change";
-export const THEME_AUDIO_FX_EVENT = "proxima:theme-audio-fx";
+const KEY = "jiguai:theme-audio";
+export const THEME_AUDIO_EVENT = "jiguai:theme-audio-change";
+export const THEME_AUDIO_FX_EVENT = "jiguai:theme-audio-fx";
 
 const DEFAULT_STORED: StoredAudio = { enabled: true, volume: 0.45 };
 const SERVER_STATE: ThemeAudioState = { ...DEFAULT_STORED, blocked: false };
@@ -118,7 +118,7 @@ export function setThemeAudioBlocked(blocked: boolean): void {
   emitState();
 }
 
-/** Temporarily lowers and softens theme audio while Proxima's voice assistant speaks. */
+/** Temporarily lowers and softens theme audio while Jigu Ai's voice assistant speaks. */
 export function setThemeAudioDucked(ducked: boolean): void {
   if (duckedRuntime === ducked) return;
   duckedRuntime = ducked;

@@ -66,22 +66,22 @@ describe("the address engines can reach", () => {
     new Request("http://internal/api/images/x/edit", { method: "POST", headers });
 
   it("prefers the configured site address", () => {
-    process.env.NEXT_PUBLIC_SITE_URL = "https://proxima.example/";
-    expect(publicOrigin(request({ host: "internal:3000" }))).toBe("https://proxima.example");
+    process.env.NEXT_PUBLIC_SITE_URL = "https://jiguai.example/";
+    expect(publicOrigin(request({ host: "internal:3000" }))).toBe("https://jiguai.example");
   });
 
   it("falls back to the forwarded host of the request", () => {
     expect(
-      publicOrigin(request({ "x-forwarded-host": "proxima.example", "x-forwarded-proto": "https" })),
-    ).toBe("https://proxima.example");
+      publicOrigin(request({ "x-forwarded-host": "jiguai.example", "x-forwarded-proto": "https" })),
+    ).toBe("https://jiguai.example");
     expect(publicOrigin(request({ host: "localhost:3000" }))).toBe("http://localhost:3000");
     expect(publicOrigin(undefined)).toBe("");
   });
 
   it("builds a signed, expiring link for a reachable address", () => {
-    process.env.NEXT_PUBLIC_SITE_URL = "https://proxima.example";
+    process.env.NEXT_PUBLIC_SITE_URL = "https://jiguai.example";
     const url = new URL(signedImageUrl(ID, undefined)!);
-    expect(url.origin).toBe("https://proxima.example");
+    expect(url.origin).toBe("https://jiguai.example");
     expect(url.pathname).toBe(`/api/images/${ID}/source`);
     const expires = Number(url.searchParams.get("exp"));
     expect(expires).toBeGreaterThan(Date.now());
@@ -93,13 +93,13 @@ describe("the address engines can reach", () => {
     expect(signedImageUrl(ID, undefined)).toBeUndefined();
     process.env.NEXT_PUBLIC_SITE_URL = "http://192.168.1.20:3000";
     expect(signedImageUrl(ID, undefined)).toBeUndefined();
-    process.env.NEXT_PUBLIC_SITE_URL = "https://proxima.example";
+    process.env.NEXT_PUBLIC_SITE_URL = "https://jiguai.example";
     delete process.env.AUTH_SECRET;
     expect(signedImageUrl(ID, undefined)).toBeUndefined();
   });
 
   it("knows which addresses the internet can reach", () => {
-    expect(isPubliclyReachable("https://proxima.example")).toBe(true);
+    expect(isPubliclyReachable("https://jiguai.example")).toBe(true);
     expect(isPubliclyReachable("http://localhost:3000")).toBe(false);
     expect(isPubliclyReachable("http://10.0.0.4")).toBe(false);
     expect(isPubliclyReachable("http://172.20.0.1")).toBe(false);

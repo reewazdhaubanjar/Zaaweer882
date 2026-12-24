@@ -1,11 +1,11 @@
-# Moving Proxima to a new repository
+# Moving Jigu Ai to a new repository
 
 A clean source snapshot contains the application and migration files but no Git
 history, dependency folders, build outputs, or local environment files. Extract
-`Proxima-clean-source.tar.gz` into an empty directory, review the files, and run:
+`jiguai-clean-source.tar.gz` into an empty directory, review the files, and run:
 
 ```sh
-tar -xzf Proxima-clean-source.tar.gz -C path/to/empty-directory
+tar -xzf jiguai-clean-source.tar.gz -C path/to/empty-directory
 cd path/to/empty-directory
 git init
 npm ci
@@ -14,7 +14,7 @@ npm run typecheck
 npm test
 npm run build
 git add .
-git commit -m "Initial Proxima snapshot"
+git commit -m "Initial Jigu Ai snapshot"
 ```
 
 Create your new private or public repository in GitHub, then follow its

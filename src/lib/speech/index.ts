@@ -74,7 +74,7 @@ export function getSpeechProvider(): SpeechProvider | null {
   if (cached?.key === key) return cached.provider;
 
   const settings = resolveSpeechSettings();
-  if (settings.warning) console.warn(`[proxima] ${settings.warning}`);
+  if (settings.warning) console.warn(`[jiguai] ${settings.warning}`);
 
   const providers = order.map((id) => create[id]());
   const provider = providers.length === 1 ? providers[0]! : createFallbackSpeechProvider(providers);

@@ -1,8 +1,8 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ProximaSplash } from "./proxima-splash";
+import { JiguAiSplash } from "./jiguai-splash";
 
-describe("<ProximaSplash />", () => {
+describe("<JiguAiSplash />", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -12,7 +12,7 @@ describe("<ProximaSplash />", () => {
   });
 
   it("types Jigu Ai and fades out cleanly after initial load", () => {
-    render(<ProximaSplash />);
+    render(<JiguAiSplash />);
     expect(screen.getByRole("status", { name: "Loading Jigu Ai" })).toBeInTheDocument();
 
     // Advance past boot + 7 letters * 90ms
@@ -29,7 +29,7 @@ describe("<ProximaSplash />", () => {
   });
 
   it("replays whenever the user leaves and returns to the tab", () => {
-    render(<ProximaSplash />);
+    render(<JiguAiSplash />);
     act(() => {
       vi.advanceTimersByTime(2000);
     });

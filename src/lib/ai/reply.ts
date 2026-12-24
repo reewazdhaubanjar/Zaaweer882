@@ -8,7 +8,7 @@ import { AiProviderError, type AiDelta, type AiProvider, type AiRequest } from "
  *
  * - Streaming providers: deltas are passed straight through (reasoning and
  *   text already separated).
- * - "Whole reply" providers (like the PROXIMA Core API): the reply is cleaned,
+ * - "Whole reply" providers (like the Jigu Ai Core API): the reply is cleaned,
  *   then sent in small word groups so it types out smoothly. Long replies go
  *   faster so typing never takes more than ~1.2s in total.
  */

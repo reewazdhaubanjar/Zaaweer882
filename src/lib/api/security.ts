@@ -46,7 +46,7 @@ export function clientIp(request: Request): string {
 /** We never store raw IPs: a salted hash is enough to rate-limit guests. */
 export function hashedClientId(request: Request): string {
   return createHash("sha256")
-    .update(`${clientIp(request)}|${process.env.AUTH_SECRET ?? "proxima"}`)
+    .update(`${clientIp(request)}|${process.env.AUTH_SECRET ?? "jiguai"}`)
     .digest("hex")
     .slice(0, 32);
 }

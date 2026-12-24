@@ -110,8 +110,8 @@ const SERVER_STATE: ThemeState = {
   preference: "dark",
   resolved: "dark",
   device: "desktop",
-  paletteId: "proxima",
-  theme: getBuiltInTheme("proxima")!,
+  paletteId: "jiguai",
+  theme: getBuiltInTheme("jiguai")!,
   customThemes: [],
 };
 const getServerSnapshot = () => SERVER_STATE;
@@ -121,7 +121,7 @@ function subscribe(callback: () => void) {
   const darkMedia = window.matchMedia(DARK_QUERY);
   const mobileMedia = window.matchMedia(MOBILE_DEVICE_QUERY);
   const onStorage = (e: StorageEvent) => {
-    if (!e.key || e.key.startsWith("proxima-")) callback();
+    if (!e.key || e.key.startsWith("jiguai-")) callback();
   };
   window.addEventListener("storage", onStorage);
   darkMedia.addEventListener("change", callback);

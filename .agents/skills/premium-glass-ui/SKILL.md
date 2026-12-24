@@ -1,11 +1,11 @@
 ---
 name: premium-glass-ui
-description: Design and engineering system for PROXIMA's layered, theme-aware premium glassmorphism UI. Teaches agents how to build translucent glass surfaces, specular edge highlights, calibrated depth, accessible contrast, and GPU-safe animations across dark, light, colorful, and live-media themes.
+description: Design and engineering system for Jigu Ai's layered, theme-aware premium glassmorphism UI. Teaches agents how to build translucent glass surfaces, specular edge highlights, calibrated depth, accessible contrast, and GPU-safe animations across dark, light, colorful, and live-media themes.
 ---
 
-# Premium Glass UI — PROXIMA Design System
+# Premium Glass UI — Jigu Ai Design System
 
-Build calm, tactile, next-generation glass interfaces that feel crafted from real optical materials rather than loud neon overlays. Every glass surface in PROXIMA must harmonize with the active theme (dark smoked glass, light frosted glass, subtle accent-tinted glass, and performance-safe live-media glass).
+Build calm, tactile, next-generation glass interfaces that feel crafted from real optical materials rather than loud neon overlays. Every glass surface in Jigu Ai must harmonize with the active theme (dark smoked glass, light frosted glass, subtle accent-tinted glass, and performance-safe live-media glass).
 
 ## Core Material Principles
 
@@ -53,7 +53,7 @@ Use the shared utilities and React primitives everywhere:
 ## Motion & Performance Guardrails
 
 - Animate only GPU-composited properties: `transform` and `opacity`. Never `transition: all`.
-- Use PROXIMA's easing (`--ease-premium: cubic-bezier(0.16, 1, 0.3, 1)`) and spring tokens (`src/lib/motion/tokens.ts`).
+- Use Jigu Ai's easing (`--ease-premium: cubic-bezier(0.16, 1, 0.3, 1)`) and spring tokens (`src/lib/motion/tokens.ts`).
 - Respect `@media (prefers-reduced-motion: reduce)` and `html[data-fx="static"]`.
 - Keep mobile drawer gestures smooth (`x` translate + backdrop fade + `overflow: hidden` scroll lock while open).
 - Maintain minimum `44×44px` (`tap`) touch targets on mobile and clear `:focus-visible` rings on keyboard navigation.

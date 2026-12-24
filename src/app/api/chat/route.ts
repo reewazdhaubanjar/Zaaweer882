@@ -48,7 +48,7 @@ import {
   formatToolObservationForModel,
   hasCommandPromptIntent,
   parseSlashCommand,
-  stripProximaCommandTags,
+  stripJiguAiCommandTags,
 } from "@/lib/sandbox/chat-command-bridge";
 import { createCommandPromptState } from "@/lib/sandbox/command-prompt";
 import { globalConfig } from "@/lib/global-config";
@@ -419,8 +419,8 @@ export const POST = withApi(async (request: Request) => {
         directSlashCommand || fileByFile || runAgentLoop
           ? raw
           : executedAnyCommands
-            ? stripProximaCommandTags(raw)
-            : stripFiller(cleanIdentityLeaks(stripProximaCommandTags(raw)));
+            ? stripJiguAiCommandTags(raw)
+            : stripFiller(cleanIdentityLeaks(stripJiguAiCommandTags(raw)));
 
       try {
         if (directSlashCommand) {
@@ -642,10 +642,10 @@ export const POST = withApi(async (request: Request) => {
         } else {
           // Arena-AI-style autonomous streaming command loop:
           // - Normal replies stream instantaneously with zero buffering penalty.
-          // - Whenever Proxima decides to emit `<proxima_cmd>...</proxima_cmd>` (on ANY
+          // - Whenever Jigu Ai decides to emit `<jiguai_cmd>...</jiguai_cmd>` (on ANY
           //   message), tags are silently intercepted (never leaked), executed live in a
           //   persistent workspace with fading `$ <cmd>` status + collapsible terminal cards,
-          //   and real stdout/stderr/exitCode are fed back so Proxima can chain follow-up
+          //   and real stdout/stderr/exitCode are fed back so Jigu Ai can chain follow-up
           //   commands, self-correct errors, or deliver her grounded final answer.
           // In Coding mode, only enable autonomous shell commands when the user
           // actually asked for a shell/terminal/scrape task — never let Coding
@@ -676,8 +676,8 @@ export const POST = withApi(async (request: Request) => {
                 : [
                     system,
                     isFinalRound
-                      ? "You have completed your command prompt runs. Now write a clear, accurate, well-structured final answer grounded strictly in the real command outputs above. Do NOT emit `<proxima_cmd>` again."
-                      : "You just received real output from your Proxima Command Prompt (`proxima-sh`). If you need another command (e.g., to inspect a file, fix an error, or scrape another URL), emit `<proxima_cmd>EXACT_COMMAND</proxima_cmd>`. Otherwise, write your clear, well-structured final answer grounded strictly in the real command output. Never repeat raw huge outputs verbatim.",
+                      ? "You have completed your command prompt runs. Now write a clear, accurate, well-structured final answer grounded strictly in the real command outputs above. Do NOT emit `<jiguai_cmd>` again."
+                      : "You just received real output from your Jigu Ai Command Prompt (`jiguai-sh`). If you need another command (e.g., to inspect a file, fix an error, or scrape another URL), emit `<jiguai_cmd>EXACT_COMMAND</jiguai_cmd>`. Otherwise, write your clear, well-structured final answer grounded strictly in the real command output. Never repeat raw huge outputs verbatim.",
                   ].join("\n\n");
 
             const tagFilter = createCommandTagStreamFilter();
@@ -781,7 +781,7 @@ export const POST = withApi(async (request: Request) => {
             // Feed assistant turn + real tool results into the next autonomous round.
             const assistantSummary = [
               roundProse.trim(),
-              commands.map((c) => `<proxima_cmd>${c}</proxima_cmd>`).join("\n"),
+              commands.map((c) => `<jiguai_cmd>${c}</jiguai_cmd>`).join("\n"),
             ]
               .filter(Boolean)
               .join("\n");

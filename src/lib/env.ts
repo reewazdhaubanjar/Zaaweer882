@@ -60,7 +60,7 @@ export function reportEnv(): boolean {
     [
       "",
       line,
-      " PROXIMA: some settings in .env.local are missing or wrong:",
+      " Jigu Ai: some settings in .env.local are missing or wrong:",
       ...result.problems.map((p) => `   • ${p}`),
       "",
       " Fix: follow docs/ACCOUNTS.md, then restart `npm run dev`.",

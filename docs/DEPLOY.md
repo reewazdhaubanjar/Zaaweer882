@@ -1,4 +1,4 @@
-# Put PROXIMA online with Vercel: click by click
+# Put Jigu Ai online with Vercel: click by click
 
 Time: about **20 minutes**. Cost: Vercel's free **Hobby** plan is enough to start (it's meant for
 personal, non-commercial projects; switch to Pro if you start making money from the site).
@@ -26,11 +26,11 @@ personal, non-commercial projects; switch to Pro if you start making money from 
 1. Go to **https://vercel.com/signup** → choose **Hobby** → type your name → **Continue with GitHub**
    → allow access.
 2. On the dashboard click **Add New…** → **Project**.
-3. Under **Import Git Repository** find **Proxima** → click **Import**.
+3. Under **Import Git Repository** find **Jigu Ai** → click **Import**.
    _(Don't see it? Click **Adjust GitHub App Permissions** → choose your account → **Only select
-   repositories** → pick **Proxima** → **Save**, then go back.)_
+   repositories** → pick **Jigu Ai** → **Save**, then go back.)_
 4. On the **Configure Project** screen:
-   - **Project Name:** `proxima` (your address becomes `https://proxima.vercel.app` if that name is
+   - **Project Name:** `jiguai` (your address becomes `https://jiguai.vercel.app` if that name is
      free; otherwise Vercel adds a few letters).
    - **Framework Preset:** **Next.js** (detected automatically).
    - **Root Directory:** leave as `./`.
@@ -63,7 +63,7 @@ personal, non-commercial projects; switch to Pro if you start making money from 
 
 6. Click **Deploy**. Wait 1–3 minutes until you see **Congratulations!**
 7. Click **Continue to Dashboard**. Under **Domains** you'll see your address, for example
-   `proxima.vercel.app`. **Copy it**, because you need it in Step 2.
+   `jiguai.vercel.app`. **Copy it**, because you need it in Step 2.
 
 > 🔴 **Build failed?** Click the failed deployment → **Building** to read the log. The two most
 > common causes: a missing/misspelled variable (fix it in **Settings → Environment Variables**,
@@ -101,7 +101,7 @@ stops earlier and prints these steps directly in the Vercel log.)
 Two details that catch people:
 
 - **Do the values have quotes?** Vercel keeps them if you paste `"postgresql://…"`. Paste the bare
-  string, or leave it — PROXIMA strips stray quotes itself.
+  string, or leave it — Jigu Ai strips stray quotes itself.
 - **Wrong variable name?** It must be exactly `DATABASE_URL` and `DIRECT_URL`. Vercel's Neon
   integration sometimes adds `POSTGRES_URL` / `DATABASE_URL_UNPOOLED` instead; either copy those
   into our two names or add ours by hand.
@@ -141,13 +141,13 @@ If those pass locally, the same two values will work on Vercel.
 
 ## Step 2: Let Google sign people in on the live site (5 min)
 
-1. Open **https://console.cloud.google.com** → pick the **Proxima** project at the top.
+1. Open **https://console.cloud.google.com** → pick the **Jigu Ai** project at the top.
 2. ☰ menu → **APIs & Services** → **Credentials** → under **OAuth 2.0 Client IDs** click
-   **Proxima Web** (or open **Google Auth Platform → Clients → Proxima Web**).
-3. **Authorized JavaScript origins** → **+ Add URI** → `https://proxima.vercel.app`
+   **Jigu Ai Web** (or open **Google Auth Platform → Clients → Jigu Ai Web**).
+3. **Authorized JavaScript origins** → **+ Add URI** → `https://jiguai.vercel.app`
    _(your address from Step 1, starting with `https://`, no slash at the end)._
 4. **Authorized redirect URIs** → **+ Add URI** →
-   `https://proxima.vercel.app/api/auth/callback/google`
+   `https://jiguai.vercel.app/api/auth/callback/google`
 5. Keep the `http://localhost:3000` entries (they're for your computer). Click **Save**.
    Google says changes can take **5 minutes to a few hours**; usually it's a few minutes.
 
@@ -158,16 +158,16 @@ If those pass locally, the same two values will work on Vercel.
 Right now only the Gmail addresses you added as **Test users** can sign in.
 
 1. **Google Auth Platform** → **Branding**:
-   - **Application home page:** `https://proxima.vercel.app`
-   - **Application privacy policy link:** `https://proxima.vercel.app/privacy`
-   - **Application terms of service link:** `https://proxima.vercel.app/terms`
+   - **Application home page:** `https://jiguai.vercel.app`
+   - **Application privacy policy link:** `https://jiguai.vercel.app/privacy`
+   - **Application terms of service link:** `https://jiguai.vercel.app/terms`
    - Click **Save**. _(If Google complains about an unauthorized domain, add your domain under
      **Authorized domains** first. These links are optional for basic sign-in, so you can also
      leave them empty.)_
 2. **Google Auth Platform** → **Audience** → **Publish app** → **Confirm**.
    Status changes to **In production**.
 
-PROXIMA only asks Google for name, email and profile picture (“basic” information), so Google
+Jigu Ai only asks Google for name, email and profile picture (“basic” information), so Google
 normally lets you publish **without a review**.
 
 ---
@@ -183,21 +183,21 @@ Open your address and go through this list:
 - [ ] Refresh the page → your chat is still in the sidebar (it's saved in Neon).
 - [ ] **Settings** → change your name → **Save changes** → message “Settings saved.”
 - [ ] `https://YOUR-ADDRESS/sitemap.xml` and `/robots.txt` show your real address, not `localhost`.
-- [ ] Paste your address into a WhatsApp/Facebook message: the black PROXIMA preview card appears.
+- [ ] Paste your address into a WhatsApp/Facebook message: the black Jigu Ai preview card appears.
 - [ ] Then do the **phone checklist**: [docs/PHONE-CHECKLIST.md](./PHONE-CHECKLIST.md).
 
 ---
 
-## Step 5 (optional): Your own domain, e.g. `proxima.com`
+## Step 5 (optional): Your own domain, e.g. `jiguai.com`
 
 1. Buy a domain from any registrar (Namecheap, Cloudflare, GoDaddy…).
 2. Vercel → your project → **Settings** → **Domains** → type the domain → **Add** → follow the
    DNS instructions shown (copy the records into your registrar's DNS page). Wait until it says
    **Valid Configuration**.
-3. **Settings → Environment Variables** → add `NEXT_PUBLIC_SITE_URL` = `https://proxima.com` →
+3. **Settings → Environment Variables** → add `NEXT_PUBLIC_SITE_URL` = `https://jiguai.com` →
    **Save**.
-4. Google Cloud → **Proxima Web** client → add `https://proxima.com` to **Authorized JavaScript
-   origins** and `https://proxima.com/api/auth/callback/google` to **Authorized redirect URIs** → **Save**.
+4. Google Cloud → **Jigu Ai Web** client → add `https://jiguai.com` to **Authorized JavaScript
+   origins** and `https://jiguai.com/api/auth/callback/google` to **Authorized redirect URIs** → **Save**.
    Update the three **Branding** links too.
 5. Vercel → **Deployments** → newest → **⋯** → **Redeploy** (needed so the new address is built in).
 
@@ -228,7 +228,7 @@ Open your address and go through this list:
 | Google: **Error 400: redirect_uri_mismatch**    | The redirect URI in Step 2 doesn't exactly match. It must be `https://YOUR-ADDRESS/api/auth/callback/google`: `https`, no `www` unless you use it, no slash at the end.                                                                                                                                                                    |
 | Login page: _“Sign-in isn't set up correctly…”_ | Open `https://YOUR-ADDRESS/api/status?setup=1`. It tests each login key, asks Google whether your Client ID + secret match, and tests the database, then says exactly what to fix. After changing a variable on Vercel, always **Redeploy**. Paste values **without quotes** (the site removes stray quotes itself, but tidy them anyway). |
 | Login page: _“Access was denied…”_              | The app is still in Testing mode → Step 3 (**Publish app**), or add the Gmail as a test user.                                                                                                                                                                                                                                              |
-| `/app` shows _“Couldn't load PROXIMA”_          | Database problem: check `DATABASE_URL` on Vercel. In Neon, make sure the project isn't suspended.                                                                                                                                                                                                                                          |
+| `/app` shows _“Couldn't load Jigu Ai”_          | Database problem: check `DATABASE_URL` on Vercel. In Neon, make sure the project isn't suspended.                                                                                                                                                                                                                                          |
 | Chat times out   | NVIDIA may be rate-limited or the model may be unavailable. Wait a minute, check `/api/status?setup=1`, and press **Try again**.                                                                                                                                                                                                                                                               |
 | Chat never answers / AI errors                  | Open `https://YOUR-ADDRESS/api/status?setup=1` → **AI engine** sends one real test message and says what's wrong. `AI_PROVIDER` must be the **name** `sujan-core` (not a web address) or simply deleted. The web address, if you want to set it, goes in `AI_API_URL`. Then **Redeploy**.                                                  |
 | Build log: `P1001: Can't reach database server` | `DIRECT_URL` is wrong or missing on Vercel (copy it again from Neon → **Connect**, with pooling **off**).                                                                                                                                                                                                                                  |

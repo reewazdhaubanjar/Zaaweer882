@@ -1,5 +1,5 @@
 /**
- * Extracts generated code files from Proxima Markdown replies and compiles
+ * Extracts generated code files from Jigu Ai Markdown replies and compiles
  * multi-file web/JS/SVG snippets into a self-contained sandboxed HTML document.
  */
 
@@ -80,7 +80,7 @@ function guessPathFromContext(
   content: string,
   usedPaths: Set<string>,
 ): string | null {
-  // 1. Check Proxima's canonical multi-file heading: ### `path/to/file.ext` or ## path/to/file.ext
+  // 1. Check Jigu Ai's canonical multi-file heading: ### `path/to/file.ext` or ## path/to/file.ext
   const tailLines = precedingText
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -158,8 +158,8 @@ export function extractGeneratedFiles(markdown: string): GeneratedFile[] {
     // Support info string like `tsx src/App.tsx` or `js title="app.js"`
     const infoTokens = rawInfo.split(/\s+/).filter(Boolean);
     const language = (infoTokens[0] ?? "").toLowerCase();
-    // Never treat Proxima's inline Arena-style terminal execution cards as generated code files.
-    if (language === "proxima-terminal") continue;
+    // Never treat Jigu Ai's inline Arena-style terminal execution cards as generated code files.
+    if (language === "jiguai-terminal") continue;
     let explicitPath: string | null = null;
     for (const token of infoTokens.slice(1)) {
       const cleaned = token.replace(/^(?:title|file|filename)=["']?|["']$/gi, "");
@@ -350,7 +350,7 @@ function sandboxBridgeScript(runId: string): string {
   function send(level, args){
     try {
       parent.postMessage({
-        __proximaSandbox: true,
+        __jiguaiSandbox: true,
         runId: RUN_ID,
         level: level,
         text: Array.prototype.map.call(args, fmt).join(" ")

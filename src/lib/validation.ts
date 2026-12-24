@@ -75,7 +75,7 @@ export const chatRequestSchema = z.object({
   codingStep: z.boolean().optional(),
   /** Internal continuation: never save a new user message on a stale checkpoint. */
   codingContinue: z.boolean().optional(),
-  /** Opt in to PROXIMA's multi-step autonomous agent loop (also triggered via `/agent `). */
+  /** Opt in to Jigu Ai's multi-step autonomous agent loop (also triggered via `/agent `). */
   agentMode: z.boolean().optional(),
   /** Internal continuation for a persisted AgentCheckpoint across serverless requests. */
   agentContinue: z.boolean().optional(),
@@ -218,6 +218,8 @@ export const profileUpdateSchema = z
       .max(CUSTOM_THEME_LIMIT, `You can create up to ${CUSTOM_THEME_LIMIT} themes.`),
     particles: z.boolean(),
     completeOnboarding: z.literal(true),
+    /** Sent by onboarding once the person ticks the Terms & Privacy Policy box. */
+    termsAccepted: z.literal(true),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, "Nothing to update.");

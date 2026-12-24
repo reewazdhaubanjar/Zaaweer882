@@ -34,8 +34,8 @@ describe("<Markdown /> safety", () => {
   });
 
   it("opens external links safely in a new tab", () => {
-    render(<Markdown content="[Proxima](https://example.com)" />);
-    const link = screen.getByRole("link", { name: "Proxima" });
+    render(<Markdown content="[Jigu Ai](https://example.com)" />);
+    const link = screen.getByRole("link", { name: "Jigu Ai" });
     expect(link).toHaveAttribute("target", "_blank");
     expect(link.getAttribute("rel")).toContain("noopener");
   });

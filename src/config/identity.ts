@@ -6,7 +6,7 @@ const leadDev = globalConfig.identity.developers.lead;
 
 /**
  * ─────────────────────────────────────────────────────────────
- *  PROXIMA identity — sourced from root `/config.json`.
+ *  Jigu Ai identity — sourced from root `/config.json`.
  *  Edit `/config.json` to change her name, version, developers,
  *  gender, launch anchor, and leak guards in one place.
  * ─────────────────────────────────────────────────────────────
@@ -20,7 +20,7 @@ export const identityConfig = {
   },
   facebookUrl: globalConfig.identity.links.facebook,
 
-  /** Anchor timestamp from config.json so Proxima's age ticks live continuously. */
+  /** Anchor timestamp from config.json so Jigu Ai's age ticks live continuously. */
   bornOn: globalConfig.identity.bornAtIso,
 
   gender: globalConfig.identity.gender,

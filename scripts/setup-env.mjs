@@ -66,7 +66,7 @@ const questions = [
   {
     key: "AUTH_GOOGLE_ID",
     title: "Google Client ID",
-    where: "Google Cloud → Google Auth Platform → Clients → Proxima Web",
+    where: "Google Cloud → Google Auth Platform → Clients → Jigu Ai Web",
     check: (v) =>
       v.endsWith(".apps.googleusercontent.com") ? null : "It should end with .apps.googleusercontent.com",
     show: (v) => v,
@@ -94,7 +94,7 @@ async function ask(prompt) {
 }
 const answers = {};
 
-console.log(bold("\nPROXIMA: create .env.local\n"));
+console.log(bold("\nJIGUAI: create .env.local\n"));
 console.log(grey("Paste each value and press Enter. Quotes are fine; they're removed automatically.\n"));
 
 for (const q of questions) {
@@ -120,7 +120,7 @@ answers.AUTH_SECRET = secret || randomBytes(32).toString("base64");
 console.log(green(`✓ AUTH_SECRET ${secret ? "kept" : "created for you"}\n`));
 
 const real = (
-  await ask(`Use the real PROXIMA AI? ${grey("(Y = real, n = fake offline AI for design work)")} `)
+  await ask(`Use the real Jigu Ai AI? ${grey("(Y = real, n = fake offline AI for design work)")} `)
 )
   .trim()
   .toLowerCase();
@@ -132,7 +132,7 @@ const known = new Set(["NEXT_PUBLIC_SITE_URL", "AUTH_SECRET", "AI_PROVIDER", ...
 const extras = Object.entries(current).filter(([k]) => !known.has(k));
 
 const q = (v) => `"${v.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
-const content = `# PROXIMA local settings. Made by "npm run env:setup" on ${new Date().toISOString().slice(0, 10)}.
+const content = `# Jigu Ai local settings. Made by "npm run env:setup" on ${new Date().toISOString().slice(0, 10)}.
 # SECRET: never share this file or commit it (git already ignores it).
 
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
@@ -146,7 +146,7 @@ AUTH_SECRET=${q(answers.AUTH_SECRET)}
 AUTH_GOOGLE_ID=${q(answers.AUTH_GOOGLE_ID)}
 AUTH_GOOGLE_SECRET=${q(answers.AUTH_GOOGLE_SECRET)}
 
-# AI: "sujan-core" = real PROXIMA AI, "mock" = fake offline AI
+# AI: "sujan-core" = real Jigu Ai AI, "mock" = fake offline AI
 AI_PROVIDER=${q(answers.AI_PROVIDER)}
 ${extras.length ? `\n# Kept from your previous .env.local\n${extras.map(([k, v]) => `${k}=${q(v)}`).join("\n")}\n` : ""}`;
 

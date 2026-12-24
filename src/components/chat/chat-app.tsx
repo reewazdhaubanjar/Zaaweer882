@@ -92,7 +92,7 @@ const Particles = dynamic(() => import("./particles"), { ssr: false });
 
 const VOICE_SAMPLE = "Hi, I'm Jigu Ai. This is how I'll read your answers aloud.";
 
-const SIDEBAR_STORAGE_KEY = "proxima-sidebar-collapsed";
+const SIDEBAR_STORAGE_KEY = "jiguai-sidebar-collapsed";
 const sidebarListeners = new Set<() => void>();
 const subscribeSidebar = (cb: () => void) => {
   sidebarListeners.add(cb);
@@ -662,7 +662,7 @@ function ChatScreen({
 
   const closeSidebar = useCallback(() => setSidebarOpen(false), []);
   const closePalette = useCallback(() => setPaletteOpen(false), []);
-  const activeSessionTitle = chat.activeSession?.title ?? "proxima-project";
+  const activeSessionTitle = chat.activeSession?.title ?? "jiguai-project";
   const openSandbox = useCallback(
     (files: GeneratedFile[]) => {
       if (!files.length) return;

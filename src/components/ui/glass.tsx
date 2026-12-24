@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Reusable JIGU AI glassmorphism primitives.
+ * Reusable Jigu Ai glassmorphism primitives.
  *
  * All visual properties come from the theme-aware `--glass-*` tokens in
  * `src/app/globals.css` so dark smoked glass, light frosted glass, colorful

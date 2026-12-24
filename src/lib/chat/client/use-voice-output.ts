@@ -93,7 +93,7 @@ async function requestSpeech(
 }
 
 /**
- * Speaks Proxima's answers with a real neural voice, falling back to the
+ * Speaks Jigu Ai's answers with a real neural voice, falling back to the
  * browser's built-in voice whenever the natural one is unavailable.
  *
  * Why a hook instead of one `speak()` call:
@@ -105,7 +105,7 @@ async function requestSpeech(
  *  - voices load asynchronously on Chrome, so we listen for `voiceschanged`.
  *
  * Natural audio is requested from our own server. The answer text is sent to
- * the chosen voice vendor to be spoken; it is not stored there by Proxima.
+ * the chosen voice vendor to be spoken; it is not stored there by Jigu Ai.
  */
 export function useVoiceOutput({
   onEnd,

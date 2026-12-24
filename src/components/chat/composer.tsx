@@ -39,7 +39,7 @@ import { SPRING } from "@/lib/motion/tokens";
 import {
   ComposerMemeStage,
   ComposerPeeker,
-  PROXIMA_VIBE_ACTION_EVENT,
+  JIGUAI_VIBE_ACTION_EVENT,
   type ActiveComposerMeme,
   type ComposerVibeAction,
 } from "./composer-vibes";
@@ -152,9 +152,9 @@ export const Composer = memo(function Composer({
         setPokeSignal((n) => n + 1);
       }
     };
-    window.addEventListener(PROXIMA_VIBE_ACTION_EVENT, onVibeAction);
+    window.addEventListener(JIGUAI_VIBE_ACTION_EVENT, onVibeAction);
     return () => {
-      window.removeEventListener(PROXIMA_VIBE_ACTION_EVENT, onVibeAction);
+      window.removeEventListener(JIGUAI_VIBE_ACTION_EVENT, onVibeAction);
       if (memeTimerRef.current) window.clearTimeout(memeTimerRef.current);
     };
   }, [triggerMeme]);

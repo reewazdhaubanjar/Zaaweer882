@@ -8,7 +8,7 @@ import { listMemories } from "@/lib/memory/store";
 export const metadata: Metadata = { title: "Memory", robots: { index: false, follow: false } };
 
 /**
- * /settings/memory — every note JIGU AI keeps about you, in one place.
+ * /settings/memory — every note Jigu Ai keeps about you, in one place.
  *
  * Nothing here is written by the browser: the list is read on the server, and
  * each change goes through /api/memory (which checks the signed-in user).

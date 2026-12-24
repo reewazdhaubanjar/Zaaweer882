@@ -447,7 +447,7 @@ export function StudioWorkspace({
             </p>
             <a
               href={result.url}
-              download={`proxima-${result.id}.${result.mime.split("/")[1] ?? "png"}`}
+              download={`jiguai-${result.id}.${result.mime.split("/")[1] ?? "png"}`}
               className="inline-flex tap items-center gap-1.5 rounded-xl px-2.5 text-xs font-bold text-muted transition-colors duration-200 hover:bg-surface-hover hover:text-fg"
             >
               <DownloadSimple weight="bold" className="size-4" aria-hidden /> Download

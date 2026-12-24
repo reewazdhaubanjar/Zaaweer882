@@ -22,7 +22,7 @@ function makeScriptedProvider(replies: string[]): AiProvider {
   };
 }
 
-describe("PROXIMA Agent Runner (Server Integration)", () => {
+describe("Jigu Ai Agent Runner (Server Integration)", () => {
   it("detects explicit /agent requests and strips the command prefix", () => {
     expect(isAgentTaskRequest("/agent compute 12 * 14")).toBe(true);
     expect(isAgentTaskRequest("hello world", true)).toBe(true);

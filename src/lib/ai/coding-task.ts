@@ -219,7 +219,7 @@ export async function generateCodingFile(
     onActivity?: () => void;
   },
 ): Promise<string> {
-  const marker = `<<<PROXIMA_FILE_COMPLETE:${randomUUID()}>>>`;
+  const marker = `<<<JIGUAI_FILE_COMPLETE:${randomUUID()}>>>`;
   const fileInstructions = [
     "Implement exactly one file from a multi-file coding task.",
     "Return one Markdown fenced code block containing the complete source file, then the exact completion marker below.",
@@ -351,7 +351,7 @@ function draftSource(response: string): string {
   const lines = normalized.slice(opening[0].length).split("\n");
   const code: string[] = [];
   for (const line of lines) {
-    const markerPrefix = "<<<PROXIMA_FILE_COMPLETE:";
+    const markerPrefix = "<<<JIGUAI_FILE_COMPLETE:";
     const trimmed = line.trimStart();
     if (trimmed.startsWith(markerPrefix) || (trimmed.length >= 3 && markerPrefix.startsWith(trimmed))) break;
     const closing = /^\s{0,3}(`{3,}|~{3,})\s*$/.exec(line)?.[1];

@@ -6,7 +6,7 @@ import { cleanEnv } from "@/lib/env-clean";
 const fixedKeys = cleanEnv();
 if (fixedKeys.length > 0) {
   console.warn(
-    `[proxima] Removed extra quotes/spaces from: ${fixedKeys.join(", ")}. It works, but tidy them in your settings.`,
+    `[jiguai] Removed extra quotes/spaces from: ${fixedKeys.join(", ")}. It works, but tidy them in your settings.`,
   );
 }
 

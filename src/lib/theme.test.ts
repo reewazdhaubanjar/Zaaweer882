@@ -36,10 +36,10 @@ describe("theme init script (runs before paint)", () => {
     document.documentElement.removeAttribute("style");
   });
 
-  it("defaults to the Proxima dark theme when nothing is stored", () => {
+  it("defaults to the Jigu Ai dark theme when nothing is stored", () => {
     new Function(themeInitScript)();
     expect(document.documentElement.classList.contains("dark")).toBe(true);
-    expect(document.documentElement.getAttribute("data-theme")).toBe("proxima");
+    expect(document.documentElement.getAttribute("data-theme")).toBe("jiguai");
   });
 
   it("applies a stored light preference", () => {
@@ -92,7 +92,7 @@ describe("theme init script (runs before paint)", () => {
     localStorage.setItem(CUSTOM_THEMES_STORAGE_KEY, "not json");
     new Function(themeInitScript)();
     expect(document.documentElement.classList.contains("dark")).toBe(true);
-    expect(document.documentElement.getAttribute("data-theme")).toBe("proxima");
+    expect(document.documentElement.getAttribute("data-theme")).toBe("jiguai");
   });
 });
 
@@ -111,7 +111,7 @@ describe("applyThemeToDocument", () => {
     expect(document.documentElement.style.getPropertyValue("--bg")).toBe("#101418");
 
     const builtIn = readThemeFromStorage(true).theme;
-    expect(builtIn.id).toBe("proxima"); // nothing stored → default
+    expect(builtIn.id).toBe("jiguai"); // nothing stored → default
     applyThemeToDocument(builtIn, "dark");
     expect(document.documentElement.style.getPropertyValue("--bg")).toBe("");
     expect(document.documentElement.classList.contains("dark")).toBe(true);

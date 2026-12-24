@@ -37,7 +37,7 @@ export function createMockProvider(): AiProvider {
             '    return f"Hello, {name}!"',
             "",
             'if __name__ == "__main__":',
-            '    print(greet("Proxima"))',
+            '    print(greet("Jigu Ai"))',
             "```",
             "",
             "Run it with `python greet.py`. " + note,
@@ -75,7 +75,7 @@ export function createMockProvider(): AiProvider {
                   "def greet(name: str) -> str:",
                   '    return f"Hello, {name}!"',
                   "",
-                  'print(greet("Proxima"))',
+                  'print(greet("Jigu Ai"))',
                   "```",
                 ]
               : []),

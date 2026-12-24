@@ -146,12 +146,12 @@ export function SandboxWorkspace() {
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       const data = event.data as {
-        __proximaSandbox?: boolean;
+        __jiguaiSandbox?: boolean;
         runId?: string;
         level?: ConsoleEntry["level"];
         text?: string;
       } | null;
-      if (!data || !data.__proximaSandbox || data.runId !== runId) return;
+      if (!data || !data.__jiguaiSandbox || data.runId !== runId) return;
       const now = new Date();
       const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
       setConsoleLogs((prev) => [
@@ -199,7 +199,7 @@ export function SandboxWorkspace() {
     setZipping(true);
     try {
       const { downloadFilesAsZip } = await import("@/lib/chat/client/zip");
-      const safeSlug = projectName.toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "") || "proxima-project";
+      const safeSlug = projectName.toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "") || "jiguai-project";
       downloadFilesAsZip(
         visibleFiles.map((f) => ({ path: f.path, content: f.content })),
         `${safeSlug}.zip`,
@@ -275,7 +275,7 @@ export function SandboxWorkspace() {
       const command = rawCommand.trim();
       if (!command || cmdRunning) return;
 
-      const promptLabel = `proxima@sandbox:${formatPromptCwd(promptState.cwd)}$`;
+      const promptLabel = `jiguai@sandbox:${formatPromptCwd(promptState.cwd)}$`;
       setCmdInput("");
       setHistoryCursor(-1);
       setCmdRunning(true);
@@ -690,7 +690,7 @@ export function SandboxWorkspace() {
           {/* Interactive prompt input */}
           <div className="flex shrink-0 items-center gap-2 border-t border-white/10 bg-[#0a0c11] px-3.5 py-2 font-mono text-xs">
             <span className="shrink-0 font-bold text-emerald-400">
-              {mobileMode ? "$" : `proxima@sandbox:${formatPromptCwd(promptState.cwd)}$`}
+              {mobileMode ? "$" : `jiguai@sandbox:${formatPromptCwd(promptState.cwd)}$`}
             </span>
             <input
               ref={cmdInputRef}

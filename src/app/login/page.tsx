@@ -47,57 +47,64 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <ThemeToggle />
       </header>
 
-      <main id="main" className="relative z-10 flex flex-1 items-center justify-center px-5 pb-16">
-        {/* The ONE backdrop-blur surface on this page. */}
-        <section
-          aria-labelledby="login-title"
-          className="w-full max-w-md animate-scale-in rounded-3xl glass p-7 sm:p-9"
-        >
-          <p className="font-mono text-[11px] font-bold tracking-[0.3em] text-subtle uppercase">
-            {site.version}
-          </p>
-          <h1 id="login-title" className="mt-3 text-3xl font-black tracking-tight text-glow sm:text-4xl">
-            Welcome to {site.name}
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            Sign in to save your chats and pick up where you left off on any device.
-          </p>
-
-          {errorMessage && (
-            <div
-              role="alert"
-              className="mt-6 flex gap-3 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm font-semibold text-red-700 dark:text-red-300"
+      <main id="main" className="relative z-10 flex flex-1 overflow-y-auto px-5">
+        {/* Scroll-safe centering: the wrapper grows with tall content, so nothing
+            gets clipped on short phones or while the keyboard is open. */}
+        <div className="flex min-h-full w-full items-center justify-center py-10">
+          {/* The ONE backdrop-blur surface on this page. */}
+          <section
+            aria-labelledby="login-title"
+            className="w-full max-w-md animate-scale-in rounded-3xl glass p-6 sm:p-9"
+          >
+            <p className="font-mono text-[11px] font-bold tracking-[0.3em] text-subtle uppercase">
+              {site.version}
+            </p>
+            <h1
+              id="login-title"
+              className="mt-3 text-3xl leading-tight font-black tracking-tight text-balance text-glow sm:text-4xl"
             >
-              <WarningCircle weight="fill" className="mt-0.5 size-5 shrink-0" aria-hidden />
-              <span>{errorMessage}</span>
-            </div>
-          )}
+              Welcome to {site.name}
+            </h1>
+            <p className="mt-2.5 text-sm leading-relaxed text-muted">
+              Sign in to save your chats and pick up where you left off on any device.
+            </p>
 
-          <div className="mt-7 flex flex-col gap-4">
-            <GoogleSignIn callbackUrl={callbackUrl} />
-
-            {emailEnabled && (
-              <>
-                <div className="flex items-center gap-3 text-xs font-bold tracking-widest text-subtle uppercase">
-                  <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
-                </div>
-                <EmailSignIn callbackUrl={callbackUrl} />
-              </>
+            {errorMessage && (
+              <div
+                role="alert"
+                className="mt-6 flex gap-3 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm font-semibold text-red-700 dark:text-red-300"
+              >
+                <WarningCircle weight="fill" className="mt-0.5 size-5 shrink-0" aria-hidden />
+                <span>{errorMessage}</span>
+              </div>
             )}
-          </div>
 
-          <p className="mt-7 text-xs leading-relaxed text-subtle">
-            By continuing you agree to our{" "}
-            <Link href="/terms" className="font-bold text-muted underline underline-offset-2 hover:text-fg">
-              Terms
-            </Link>{" "}
-            and{" "}
-            <Link href="/privacy" className="font-bold text-muted underline underline-offset-2 hover:text-fg">
-              Privacy Policy
-            </Link>
-            .
-          </p>
-        </section>
+            <div className="mt-7 flex flex-col gap-4">
+              <GoogleSignIn callbackUrl={callbackUrl} />
+
+              {emailEnabled && (
+                <>
+                  <div className="flex items-center gap-3 text-xs font-bold tracking-widest text-subtle uppercase">
+                    <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
+                  </div>
+                  <EmailSignIn callbackUrl={callbackUrl} />
+                </>
+              )}
+            </div>
+
+            <p className="mt-7 text-xs leading-relaxed text-subtle">
+              By continuing you agree to our{" "}
+              <Link href="/terms" className="font-bold text-muted underline underline-offset-2 hover:text-fg">
+                Terms
+              </Link>{" "}
+              and{" "}
+              <Link href="/privacy" className="font-bold text-muted underline underline-offset-2 hover:text-fg">
+                Privacy Policy
+              </Link>
+              .
+            </p>
+          </section>
+        </div>
       </main>
     </div>
   );

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// PROXIMA database schema (Prisma 7 + Postgres on Neon)
+// Jigu Ai database schema (Prisma 7 + Postgres on Neon)
 //
 // After changing this file, run:   npm run db:migrate -- --name what_changed
 // That updates your database AND regenerates the TypeScript client.
@@ -38,13 +38,15 @@ model User {
   /// Google profile picture URL.
   image         String?
 
-  // PROXIMA profile (filled during onboarding: "What should we call you?")
+  // Jigu Ai profile (filled during onboarding: "What should we call you?")
   displayName String?         @db.VarChar(40)
   age         Int?            @db.SmallInt
   onboardedAt DateTime?
+  /// Set when the person accepts the Terms & Privacy Policy during onboarding.
+  termsAcceptedAt DateTime?
   theme       ThemePreference @default(dark)
   /// Which theme is selected: a built-in id ("midnight") or one this person made ("custom-…").
-  themePalette String          @default("proxima") @db.VarChar(40)
+  themePalette String          @default("jiguai") @db.VarChar(40)
   /// Extra themes created by this person: [{ id, name, mode, colors, tokens }] (max 4).
   customThemes Json?
   particles   Boolean         @default(true)
@@ -152,7 +154,7 @@ model Message {
 
 /// One image a person uploaded or the AI made for them.
 ///
-/// The bytes live in the database on purpose: it means PROXIMA needs no extra
+/// The bytes live in the database on purpose: it means Jigu Ai needs no extra
 /// storage service (S3, Cloudinary…) to switch the feature on. Images are
 /// shrunk in the browser before upload, and the maximum is small (see
 /// src/lib/image/limits.ts), so rows stay modest.

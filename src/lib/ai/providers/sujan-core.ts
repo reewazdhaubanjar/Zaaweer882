@@ -3,7 +3,7 @@ import { z } from "zod";
 import { AiProviderError, type AiProvider, type AiRequest } from "../types";
 
 /**
- * PROXIMA Core API (by Sujan Shrestha), hosted on Render.
+ * Jigu Ai Core API (by Sujan Shrestha), hosted on Render.
  *   POST {AI_API_URL}   body: { message, session_id }   →   { reply }
  *
  * Called ONLY from the server — the browser never sees this URL.
@@ -31,7 +31,7 @@ export function createSujanCoreProvider(options: Options = {}): AiProvider {
 
   async function callOnce({ message, sessionId, signal, system, images }: AiRequest): Promise<Response> {
     try {
-      // This API has no separate "system" field, so the instructions (PROXIMA's
+      // This API has no separate "system" field, so the instructions (Jigu Ai's
       // prompt, memory notes and the composer's mode) travel at the top of the
       // message. Without this the fallback would ignore the mode entirely.
       const imageNote = images?.length
@@ -55,7 +55,7 @@ export function createSujanCoreProvider(options: Options = {}): AiProvider {
 
   return {
     id: "render",
-    label: "PROXIMA Core API (Render)",
+    label: "Jigu Ai Core API (Render)",
 
     async complete(request) {
       let response = await callOnce(request);

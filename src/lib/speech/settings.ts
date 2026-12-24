@@ -77,7 +77,7 @@ const VOICE_DEFAULTS: Record<ConcreteSpeechProviderId, Record<"girl" | "boy", st
 };
 
 /**
- * The voice id for one engine and one Proxima voice. Every engine can be
+ * The voice id for one engine and one Jigu Ai voice. Every engine can be
  * overridden without touching code, which matters because voice catalogues
  * change (for example a new multilingual Edge voice):
  *

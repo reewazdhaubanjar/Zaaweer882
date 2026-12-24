@@ -14,7 +14,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/** Tells Google what JIGU AI is (structured data). */
+/** Tells Google what Jigu Ai is (structured data). */
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
@@ -28,7 +28,7 @@ const jsonLd = {
 };
 
 /**
- * The JIGU AI landing page.
+ * The Jigu Ai landing page.
  * Static (built once, served instantly). Only the theme button and the motion
  * effects ship JavaScript up front; the live demo's chunk loads when you
  * approach it.

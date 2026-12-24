@@ -50,4 +50,4 @@ next-env.d.ts
 /.arena/
 
 # Downloadable clean-source snapshot (generated locally, never commit it)
-/Proxima-clean-source.tar.gz
+/jiguai-clean-source.tar.gz

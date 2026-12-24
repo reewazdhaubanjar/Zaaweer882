@@ -82,7 +82,7 @@ export function getImageProvider(): ImageProvider {
   if (cached?.key === key) return cached.provider;
 
   const settings = resolveImageSettings();
-  if (settings.warning) console.warn(`[proxima] ${settings.warning}`);
+  if (settings.warning) console.warn(`[jiguai] ${settings.warning}`);
 
   let providers: ImageProvider[];
   if (settings.id === "auto") {

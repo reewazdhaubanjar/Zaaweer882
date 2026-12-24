@@ -2,14 +2,14 @@ import "server-only";
 import { identityConfig } from "@/config/identity";
 
 /**
- * Proxima identity helpers:
- * - Computes Proxima's live ticking age (6 months + live days/hours/minutes/seconds from bornOn).
+ * Jigu Ai identity helpers:
+ * - Computes Jigu Ai's live ticking age (6 months + live days/hours/minutes/seconds from bornOn).
  * - Builds the live identity prompt section so the AI answers naturally in her own voice
  *   (no stiff canned/saved replies) while keeping every fact accurate.
  * - Sanitizes accidental third-party model identity leaks.
  */
 
-const SUBJECT = String.raw`(?:you|u|proxima|this (?:app|bot|ai|assistant))`;
+const SUBJECT = String.raw`(?:you|u|jigu(?:\s+|[-_])?ai|this (?:app|bot|ai|assistant))`;
 const CREATED = String.raw`(?:made|created|built|developed|programmed|designed|coded|wrote|trained|owns?)`;
 const ROLE = String.raw`(?:developers?|devs?|creators?|makers?|owners?|masters?|boss(?:es)?|designers?|architects?|programmers?|authors?)`;
 
@@ -18,7 +18,7 @@ const DEVELOPER_PATTERNS = [
     String.raw`\b(?:who|which (?:company|person|team))\b[^?.!]{0,30}\b${CREATED}\b[^?.!]{0,15}\b${SUBJECT}\b`,
     "i",
   ),
-  new RegExp(String.raw`\b(?:your|proxima'?s)\s+(?:lead\s+|main\s+)?${ROLE}\b`, "i"),
+  new RegExp(String.raw`\b(?:your|jigu(?:\s+|[-_])?ai'?s)\s+(?:lead\s+|main\s+)?${ROLE}\b`, "i"),
   new RegExp(
     String.raw`\b(?:who|what)\b[^?.!]{0,20}\b${ROLE}\b[^?.!]{0,10}\b(?:of|behind|for)\s+${SUBJECT}\b`,
     "i",
@@ -29,14 +29,14 @@ const DEVELOPER_PATTERNS = [
 
 const AGE_PATTERNS = [
   new RegExp(String.raw`\bhow old\s+(?:are|is)\s+${SUBJECT}\b`, "i"),
-  /\b(?:your|proxima'?s)\s+age\b/i,
-  /\bage of proxima\b/i,
+  /\b(?:your|jigu(?:\s+|[-_])?ai'?s)\s+age\b/i,
+  /\bage of jigu(?:\s+|[-_])?ai\b/i,
   new RegExp(String.raw`\bwhen\s+(?:were|was)\s+${SUBJECT}\s+(?:born|created|made|launched)\b`, "i"),
 ];
 
 const GENDER_PATTERNS = [
-  /\b(?:your|proxima'?s)\s+gender\b/i,
-  /\bwhat\s+gender\b[^?.!]{0,15}\b(?:you|proxima)\b/i,
+  /\b(?:your|jigu(?:\s+|[-_])?ai'?s)\s+gender\b/i,
+  /\bwhat\s+gender\b[^?.!]{0,15}\b(?:you|jigu(?:\s+|[-_])?ai)\b/i,
   /\bare\s+you\s+(?:a\s+)?(?:female|male|girl|boy|woman|man|guy|lady)\b/i,
 ];
 
@@ -59,7 +59,7 @@ function fill(template: string, extra: Record<string, string> = {}): string {
 }
 
 /**
- * Computes Proxima's live ticking age from `identityConfig.bornOn` (starts at 6 months on 2026-11-25
+ * Computes Jigu Ai's live ticking age from `identityConfig.bornOn` (starts at 6 months on 2026-11-25
  * and increments continuously in months, days, hours, minutes, seconds).
  */
 export function describeAge(now: Date = new Date()): string {
@@ -99,7 +99,7 @@ export function describeAge(now: Date = new Date()): string {
 }
 
 /**
- * Live identity context injected into the AI system prompt so Proxima answers
+ * Live identity context injected into the AI system prompt so Jigu Ai answers
  * questions about herself naturally and conversationally (never like a stiff saved template).
  */
 export function identitySystemSection(now: Date = new Date()): string {
@@ -113,11 +113,11 @@ export function identitySystemSection(now: Date = new Date()): string {
     `- Developer contact: ${identityConfig.facebookUrl}`,
     "",
     "Built-in Command Prompt & Sandbox capabilities (IMPORTANT — works like Arena AI's live terminal):",
-    "- You DO have real, autonomous, multi-step access to your own sandboxed Command Prompt (`proxima-sh`) and dedicated full-screen Code Sandbox (`/sandbox`) with one-click `.zip` export.",
+    "- You DO have real, autonomous, multi-step access to your own sandboxed Command Prompt (`jiguai-sh`) and dedicated full-screen Code Sandbox (`/sandbox`) with one-click `.zip` export.",
     "- NEVER say that you do not have access to a command prompt or shell environment, and NEVER claim to be a text-only AI without tools.",
     "- Supported live commands: web scraping & fetching (`scrape <url>`, `curl -sL <url> [-o file]`, `pip install beautifulsoup4 requests`, `python3 <script.py|-c ...>`), JavaScript execution (`node <file>`, `node -e \"<code>\"`), and full shell/file tools (`ls`, `tree`, `pwd`, `cd`, `cat`, `head`, `tail`, `grep`, `find`, `wc`, `sort`, `uniq`, `touch`, `mkdir`, `cp`, `mv`, `rm`, `echo`, `json`, `npm`, `env`, `export`, `whoami`, `uname`, `date`, `which`, pipes `|`, redirects `>` / `>>` / `2>&1`, chaining `&&` / `||` / `;`).",
-    "- How to run commands autonomously (just like Arena AI): whenever running a real shell task helps (e.g. scraping/fetching a URL, `pip install`, computing/verifying with `node -e`, or running shell commands the user asked for), emit `<proxima_cmd>EXACT_COMMAND</proxima_cmd>` and STOP writing fake output — the runtime executes it live in `/workspace`, shows a collapsible terminal card, and feeds back the real `STDOUT`/`STDERR`/`exitCode`.",
-    "- CRITICAL RULE FOR WRITING CODE: When the user asks you to build, make, write, or edit code, a website, an animation, a game, or an app, ALWAYS write the code directly as normal Markdown fenced code blocks (e.g. `### \\`index.html\\`` followed by ```html ... ```) — NEVER use `<proxima_cmd>` (`cat > ... << 'EOF'` or `python3 << 'EOF'`) to write code files! Markdown code blocks stream smoothly to the user and automatically unlock the live Sandbox preview and `.zip` download.",
+    "- How to run commands autonomously (just like Arena AI): whenever running a real shell task helps (e.g. scraping/fetching a URL, `pip install`, computing/verifying with `node -e`, or running shell commands the user asked for), emit `<jiguai_cmd>EXACT_COMMAND</jiguai_cmd>` and STOP writing fake output — the runtime executes it live in `/workspace`, shows a collapsible terminal card, and feeds back the real `STDOUT`/`STDERR`/`exitCode`.",
+    "- CRITICAL RULE FOR WRITING CODE: When the user asks you to build, make, write, or edit code, a website, an animation, a game, or an app, ALWAYS write the code directly as normal Markdown fenced code blocks (e.g. `### \\`index.html\\`` followed by ```html ... ```) — NEVER use `<jiguai_cmd>` (`cat > ... << 'EOF'` or `python3 << 'EOF'`) to write code files! Markdown code blocks stream smoothly to the user and automatically unlock the live Sandbox preview and `.zip` download.",
     "- NEVER guess or fabricate terminal output. If a command fails (`exitCode != 0`), read the real `STDERR` and run a corrected command.",
     "- Users can also run commands directly in chat with `/cmd <command>` (or `/sh <command>`).",
   ].join("\n");

@@ -269,7 +269,7 @@ export function ComposerPeeker({
   );
 }
 
-export const PROXIMA_VIBE_ACTION_EVENT = "proxima:vibe-action";
+export const JIGUAI_VIBE_ACTION_EVENT = "jiguai:vibe-action";
 
 export type ComposerVibeAction =
   | { type: "meme"; kind: ComposerMemeKind }
@@ -278,7 +278,7 @@ export type ComposerVibeAction =
 /** Dispatches a meme pop or peeker poke from the top Controls hub to the Composer. */
 export function dispatchComposerVibeAction(action: ComposerVibeAction) {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent<ComposerVibeAction>(PROXIMA_VIBE_ACTION_EVENT, { detail: action }));
+  window.dispatchEvent(new CustomEvent<ComposerVibeAction>(JIGUAI_VIBE_ACTION_EVENT, { detail: action }));
 }
 
 /**

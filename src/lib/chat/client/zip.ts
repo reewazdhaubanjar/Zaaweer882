@@ -1,6 +1,6 @@
 /**
  * Lightweight, zero-dependency, standards-compliant PKZIP (Store / method 0)
- * archive generator for downloading Proxima's multi-file coding projects as `.zip`.
+ * archive generator for downloading Jigu Ai's multi-file coding projects as `.zip`.
  *
  * Uses UTF-8 filename flags (bit 11 = 0x0800) and standard IEEE 802.3 CRC-32 so
  * every operating system (macOS, Windows, Linux, Android, iOS) extracts cleanly.
@@ -141,7 +141,7 @@ export function buildZipArchive(entries: ZipEntryInput[], now: Date = new Date()
 }
 
 /** Builds a `.zip` Blob and triggers an immediate browser download. */
-export function downloadFilesAsZip(entries: ZipEntryInput[], archiveName = "proxima-project.zip"): void {
+export function downloadFilesAsZip(entries: ZipEntryInput[], archiveName = "jiguai-project.zip"): void {
   const bytes = buildZipArchive(entries);
   const safeName = archiveName.endsWith(".zip") ? archiveName : `${archiveName}.zip`;
   const copy = new Uint8Array(bytes.byteLength);

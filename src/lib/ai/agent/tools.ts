@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { runProximaCommand } from "@/lib/sandbox/server-command";
+import { runJiguAiCommand } from "@/lib/sandbox/server-command";
 import type { AgentToolContext, AgentToolDefinition, AgentToolResult } from "./types";
 
 const MAX_DEFAULT_OUTPUT = 8_000;
@@ -247,7 +247,7 @@ function convertUnits(value: number, fromRaw: string, toRaw: string): string {
   return `${Number(converted.toFixed(6))} ${to}`;
 }
 
-/** Creates the default read-only safe tool registry for PROXIMA's agent loop. */
+/** Creates the default read-only safe tool registry for Jigu Ai's agent loop. */
 export function createDefaultToolRegistry(): AgentToolRegistry {
   return new AgentToolRegistry()
     .register({
@@ -368,7 +368,7 @@ export function createDefaultToolRegistry(): AgentToolRegistry {
     .register({
       name: "run_command",
       description:
-        "Execute a command in PROXIMA's isolated sandbox command prompt (ls, tree, cat, head, tail, grep, find, wc, mkdir, touch, cp, mv, rm, echo, json, npm, node <file>, node -e \"<code>\", pipes |, redirects > / >>, chaining && / ;). Optionally pass workspace files.",
+        "Execute a command in Jigu Ai's isolated sandbox command prompt (ls, tree, cat, head, tail, grep, find, wc, mkdir, touch, cp, mv, rm, echo, json, npm, node <file>, node -e \"<code>\", pipes |, redirects > / >>, chaining && / ;). Optionally pass workspace files.",
       permission: "read-only",
       requiresApproval: false,
       schema: z
@@ -390,7 +390,7 @@ export function createDefaultToolRegistry(): AgentToolRegistry {
         })
         .strict(),
       execute: async ({ command, cwd, files }) => {
-        const res = await runProximaCommand({
+        const res = await runJiguAiCommand({
           command,
           cwd,
           files: files?.map((f) => ({

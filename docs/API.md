@@ -1,4 +1,4 @@
-# PROXIMA API — what each endpoint does
+# Jigu Ai API — what each endpoint does
 
 All endpoints live under `/api`. They return JSON, apart from the chat stream and file downloads.
 Every error has the same shape, so the app can show a friendly toast:
@@ -285,7 +285,7 @@ describe it instead of inventing what it shows.
 }
 ```
 
-`themePalette` is a built-in id (`proxima`, `daylight`, `midnight`, `ocean`,
+`themePalette` is a built-in id (`jiguai`, `daylight`, `midnight`, `ocean`,
 `ember`, `paper`, `aurora`, `sakura`, `graphite`, `neon`) or one of your own.
 Only the three source colours are trusted: the server rebuilds every other
 colour (muted text, hairlines, glass) and refuses themes whose text would be

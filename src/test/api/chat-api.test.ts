@@ -85,7 +85,7 @@ vi.mock("@/lib/ai", async (importOriginal) => {
           if (response instanceof Error) throw response;
           if (Array.isArray(response)) {
             const marker =
-              request.system?.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1] ?? "";
+              request.system?.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1] ?? "";
             for (const [index, part] of response.entries()) {
               yield { type: "text", text: part.replaceAll("{{MARKER}}", marker) };
               if (index === 0 && state.fileGate) await state.fileGate;
@@ -97,7 +97,7 @@ vi.mock("@/lib/ai", async (importOriginal) => {
               await new Promise((resolve) => setTimeout(resolve, state.fileDelayMs));
             }
             const marker =
-              request.system?.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1] ?? "";
+              request.system?.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1] ?? "";
             yield { type: "text", text: response.replaceAll("{{MARKER}}", marker) };
             return;
           }
@@ -637,24 +637,24 @@ describe("POST /api/chat — signed in", () => {
     expect(userMsg.attachments).toEqual([{ name: "app.py", size: 11, language: "python" }]);
   });
 
-  it("lets the AI answer identity questions naturally with live Proxima 1.0.2VBETA context", async () => {
+  it("lets the AI answer identity questions naturally with live Jigu Ai 1.0.2VBETA context", async () => {
     state.userId = alice;
-    state.reply = "Hey! I'm Proxima, running on 1.0.2VBETA, created by Sujan Shrestha with Aayusha Shrestha.";
+    state.reply = "Hey! I'm Jigu Ai, running on 1.0.2VBETA, created by Sujan Shrestha with Aayusha Shrestha.";
     const events = await readSse(await send({ message: "Who created you?" }));
-    expect(replyText(events)).toMatch(/Proxima/);
+    expect(replyText(events)).toMatch(/Jigu Ai/);
     expect(events.find((e) => e.event === "done")!.data.source).toBe("fake");
     expect(state.calls).toHaveLength(1);
-    expect(state.calls[0].system).toContain("Name: Proxima");
+    expect(state.calls[0].system).toContain("Name: Jigu Ai");
     expect(state.calls[0].system).toContain("Core version: 1.0.2VBETA");
-    expect(state.calls[0].system).toContain("Sujan Shrestha");
-    expect(state.calls[0].system).toContain("Aayusha Shrestha");
-    expect(state.calls[0].system).toMatch(/Current live age: \d+ months/);
+    expect(state.calls[0].system).toContain("Reewaz Dhaubanjar");
+    expect(state.calls[0].system).toContain("(supporting developer)");
+    expect(state.calls[0].system).toMatch(/Current live age: \d+ (months|days)/);
   });
 
   it("handles normal conversations cleanly in coding mode without forcing file-plan JSON", async () => {
     state.userId = alice;
     state.reply = "Hey! I'm doing great — ready to help with code or chat anytime.";
-    const events = await readSse(await send({ message: "Hey Proxima, how are you?", mode: "coding" }));
+    const events = await readSse(await send({ message: "Hey Jigu Ai, how are you?", mode: "coding" }));
     expect(replyText(events)).toContain("ready to help");
     expect(events.at(-1)?.event).toBe("done");
     expect(state.calls).toHaveLength(1);
@@ -665,7 +665,7 @@ describe("POST /api/chat — signed in", () => {
     state.reply = "I am a large language model, trained by Google. How can I help?";
     const text = replyText(await readSse(await send({ message: "hello" })));
     expect(text).not.toMatch(/Google/);
-    expect(text).toMatch(/^I am Proxima/);
+    expect(text).toMatch(/^I am Jigu Ai/);
   });
 
   it("sends a friendly error event when the AI fails, keeping the user's message", async () => {
@@ -674,7 +674,10 @@ describe("POST /api/chat — signed in", () => {
     const events = await readSse(await send({ message: "Explain Quantum Physics simply" }));
     const error = events.find((e) => e.event === "error")!.data;
     expect(error).toMatchObject({ code: "upstream", retryable: true });
-    expect(String(error.message)).not.toContain("HTTP 500"); // no internal details leaked
+    // The friendly message names the HTTP status on purpose (401/403/404/429/5xx
+    // tell the user what to fix) but never exposes raw internal error text.
+    expect(String(error.message)).toContain("HTTP 500");
+    expect(String(error.message)).toMatch(/^The engine had a problem answering \(HTTP 500\)\. Please try again\.$/);
     expect(events.some((e) => e.event === "done")).toBe(false);
     const id = events.find((e) => e.event === "meta")!.data.conversationId as string;
     expect(await t.prisma.message.count({ where: { conversationId: id } })).toBe(1);
@@ -697,7 +700,7 @@ describe("POST /api/chat — signed in", () => {
 describe("POST /api/chat — guest demo", () => {
   it("works without login and saves nothing", async () => {
     const before = await t.prisma.message.count();
-    const res = await send({ message: "Hi Proxima" });
+    const res = await send({ message: "Hi Jigu Ai" });
     const events = await readSse(res);
     expect(events.find((e) => e.event === "meta")!.data).toMatchObject({
       mode: "guest",
@@ -1065,7 +1068,7 @@ describe("export", () => {
     const md = await exportOne(req(`/api/sessions/${convo.id}/export?format=md`), ctx(convo.id));
     expect(md.headers.get("content-type")).toContain("text/markdown");
     expect(md.headers.get("content-disposition")).toMatch(
-      /attachment; filename="proxima-python-help-\d{4}-\d{2}-\d{2}\.md"/,
+      /attachment; filename="jiguai-python-help-\d{4}-\d{2}-\d{2}\.md"/,
     );
     const body = await md.text();
     expect(body).toContain("# Python help");
@@ -1081,17 +1084,32 @@ describe("export", () => {
 
 // ── Profile ────────────────────────────────────────────────────────
 describe("/api/me", () => {
-  it("saves onboarding (name + age) and settings", async () => {
+  it("saves onboarding (name + age + terms) and settings", async () => {
     state.userId = alice;
     const res = await me.PATCH(
-      req("/api/me", { method: "PATCH", body: { displayName: "Sujan", age: 21, completeOnboarding: true } }),
+      req("/api/me", {
+        method: "PATCH",
+        body: { displayName: "Sujan", age: 21, completeOnboarding: true, termsAccepted: true },
+      }),
       undefined,
     );
     expect(res.status).toBe(200);
-    expect((await res.json()).profile).toMatchObject({ displayName: "Sujan", age: 21, onboarded: true });
+    expect((await res.json()).profile).toMatchObject({
+      displayName: "Sujan",
+      age: 21,
+      onboarded: true,
+      termsAccepted: true,
+    });
 
     const bad = await me.PATCH(req("/api/me", { method: "PATCH", body: { age: 500 } }), undefined);
     expect(bad.status).toBe(400);
+
+    // The terms flag can only be sent as an explicit acceptance.
+    const refused = await me.PATCH(
+      req("/api/me", { method: "PATCH", body: { termsAccepted: false } }),
+      undefined,
+    );
+    expect(refused.status).toBe(400);
   });
 });
 

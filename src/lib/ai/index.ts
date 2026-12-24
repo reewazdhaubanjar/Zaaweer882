@@ -70,7 +70,7 @@ export function getAiProvider(mode?: ChatMode): AiProvider {
   if (cached?.key === key) return cached.provider;
 
   const settings = resolveAiSettings();
-  if (settings.warning) console.warn(`[proxima] ${settings.warning}`);
+  if (settings.warning) console.warn(`[jiguai] ${settings.warning}`);
 
   let provider = create[settings.id](settings.url);
 
@@ -78,7 +78,7 @@ export function getAiProvider(mode?: ChatMode): AiProvider {
     // No fallback anymore: the NVIDIA provider fails fast with a clear
     // "NVIDIA_API_KEY is not set" error instead of silently calling the
     // discontinued Render service and masking the real problem.
-    console.warn("[proxima] NVIDIA_API_KEY is not set — chat cannot answer until it is configured.");
+    console.warn("[jiguai] NVIDIA_API_KEY is not set — chat cannot answer until it is configured.");
   }
 
   if (mode === "coding" && settings.id !== "mock" && openRouterConfigured()) {

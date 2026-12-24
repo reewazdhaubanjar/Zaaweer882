@@ -8,7 +8,7 @@ import { VOICE_SPEEDS, isVoiceChoice, isVoiceEngine, type VoiceChoice, type Voic
  *
  * `enabled`   → each new answer is read aloud.
  * `handsFree` → after the answer finishes speaking, open the mic for the next
- *               question (the mic is never open while Proxima is talking).
+ *               question (the mic is never open while Jigu Ai is talking).
  * `voice`     → "girl" or "boy".
  * `speed`     → 0.9, 1 or 1.1.
  * `engine`    → "natural" (neural audio from our server) or "device" (the
@@ -33,8 +33,8 @@ export const DEFAULT_VOICE_SETTINGS: VoiceSettings = {
   engine: "natural",
 };
 
-const KEY = "proxima:voice-mode";
-const EVENT = "proxima:voice-change";
+const KEY = "jiguai:voice-mode";
+const EVENT = "jiguai:voice-change";
 
 function sanitize(value: unknown): VoiceSettings {
   if (!value || typeof value !== "object") return DEFAULT_VOICE_SETTINGS;

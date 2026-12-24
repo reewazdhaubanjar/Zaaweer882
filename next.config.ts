@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * PROXIMA — Next.js configuration
+ * Jigu Ai — Next.js configuration
  *
  * Plain-words summary:
  *  - Adds security headers to every response (see `securityHeaders` below).

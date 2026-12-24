@@ -41,7 +41,7 @@ describe("multi-file OpenRouter coding end to end", () => {
       bodies.push(body);
       count += 1;
       const marker = body.messages[0].content.match(
-        /Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/,
+        /Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/,
       )?.[1];
       let content: string;
       if (count === 1)
@@ -82,7 +82,7 @@ describe("multi-file OpenRouter coding end to end", () => {
       const text = replyText(events);
       for (const path of ["src/one.ts", "src/two.ts", "src/three.ts"])
         expect(text.split(`### \`${path}\``)).toHaveLength(2);
-      expect(text).not.toContain("PROXIMA_FILE_COMPLETE");
+      expect(text).not.toContain("JIGUAI_FILE_COMPLETE");
       expect(bodies).toHaveLength(5);
       for (const body of bodies) {
         expect(body.model).toBe("nvidia/nemotron-3-ultra-550b-a55b:free");

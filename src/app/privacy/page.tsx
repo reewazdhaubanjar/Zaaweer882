@@ -71,12 +71,12 @@ export default function PrivacyPage() {
       </ul>
       <h3>Optional memory</h3>
       <p>
-        Memory is <strong>off by default</strong>. If you choose to turn it on, JIGU AI can save short notes
+        Memory is <strong>off by default</strong>. If you choose to turn it on, Jigu Ai can save short notes
         about durable facts, preferences, goals and routines, then retrieve a few relevant notes for a later
         reply. You can review, correct, export or delete every note at <Link href="/settings/memory">Settings → Memory</Link>,
         and turning memory off stops both reading and writing. Temporary chat does not save the chat or use
         memory. We do not store passwords, API keys, card or ID numbers, exact addresses, health diagnoses, or
-        details about other people unless you explicitly ask JIGU AI to remember that detail.
+        details about other people unless you explicitly ask Jigu Ai to remember that detail.
       </p>
       <h3>The demo on the home page</h3>
       <p>

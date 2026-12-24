@@ -10,8 +10,8 @@ import { useCallback, useSyncExternalStore } from "react";
  * this tab. It is deliberately per-device and off by default: a private mode
  * that silently persisted itself would be worse than no private mode.
  */
-const KEY = "proxima:temporary-chat";
-const EVENT = "proxima:temporary-change";
+const KEY = "jiguai:temporary-chat";
+const EVENT = "jiguai:temporary-change";
 
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);

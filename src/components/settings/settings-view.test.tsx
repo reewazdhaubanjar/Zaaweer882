@@ -27,7 +27,7 @@ const profile: Profile = {
   displayName: "Sujan",
   age: 21,
   theme: "dark",
-  themePalette: "proxima",
+  themePalette: "jiguai",
   customThemes: null,
   particles: true,
   memoryEnabled: false,

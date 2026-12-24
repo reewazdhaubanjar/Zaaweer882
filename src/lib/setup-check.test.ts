@@ -75,19 +75,19 @@ describe("runSetupCheck", () => {
 
   it("passes when Google accepts the keys and the database works", async () => {
     const fetchSpy = googleReplies("invalid_grant");
-    const result = await runSetupCheck("https://proxima.vercel.app");
+    const result = await runSetupCheck("https://jiguai.vercel.app");
     expect(result.ok).toBe(true);
     const googleCall = fetchSpy.mock.calls.find(([url]) => String(url).includes("googleapis"))!;
     const body = new URLSearchParams(String(googleCall[1]!.body));
-    expect(body.get("redirect_uri")).toBe("https://proxima.vercel.app/api/auth/callback/google");
+    expect(body.get("redirect_uri")).toBe("https://jiguai.vercel.app/api/auth/callback/google");
     expect(byName(result.checks, "Google redirect URI to add").detail).toContain(
-      "https://proxima.vercel.app/api/auth/callback/google",
+      "https://jiguai.vercel.app/api/auth/callback/google",
     );
   });
 
   it("explains a wrong Google secret without revealing it", async () => {
     googleReplies("invalid_client");
-    const result = await runSetupCheck("https://proxima.vercel.app");
+    const result = await runSetupCheck("https://jiguai.vercel.app");
     expect(result.ok).toBe(false);
     const google = byName(result.checks, "Google accepts the ID + secret");
     expect(google.ok).toBe(false);

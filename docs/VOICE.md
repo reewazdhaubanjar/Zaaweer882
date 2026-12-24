@@ -1,6 +1,6 @@
 # VOICE — natural spoken replies
 
-Proxima can read answers aloud in a **girl** voice or a **boy** voice. There are two quality levels in
+Jigu Ai can read answers aloud in a **girl** voice or a **boy** voice. There are two quality levels in
 the speaker menu:
 
 | Quality     | What speaks                                 | Needs internet? | Best for                           |
@@ -10,7 +10,7 @@ the speaker menu:
 
 **Natural is the default.** With no configuration at all it uses Microsoft's free Edge neural
 voices — the same family Edge uses for “Read Aloud”. They sound human, not robotic. If a natural
-voice cannot be reached, Proxima automatically finishes the reply with the device voice and the
+voice cannot be reached, Jigu Ai automatically finishes the reply with the device voice and the
 menu says so. Nothing ever silently does nothing.
 
 On a phone, browsers only allow sound after a real gesture. The page quietly unlocks **one reusable
@@ -135,7 +135,7 @@ Only completed replies are ever read. Opening an old chat does not replay its hi
 ## 4. Privacy and cost
 
 - The answer text is sent from the browser to **our** server, then to the selected voice vendor so
-  it can be spoken. Proxima does not store the audio or the text on the voice side.
+  it can be spoken. Jigu Ai does not store the audio or the text on the voice side.
 - No keys reach the browser. The route returns audio bytes only.
 - **Edge** is free. **OpenAI** is paid per character. **Pollinations** uses your Pollinations
   credits/free tier. The browser voice is free and on-device.

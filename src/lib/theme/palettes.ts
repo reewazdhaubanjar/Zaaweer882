@@ -1,5 +1,5 @@
 /**
- * ─── PROXIMA themes ───
+ * ─── Jigu Ai themes ───
  *
  * A theme is a complete set of colours (background, text, accent, hairlines,
  * glass surfaces…). People can pick one of the built-in themes, or build their
@@ -94,7 +94,7 @@ export type ThemeMedia = {
   opacity?: number;
 };
 
-/** Which voice a theme uses. `site` = PROXIMA's normal Montserrat. */
+/** Which voice a theme uses. `site` = Jigu Ai's normal Montserrat. */
 export type ThemeDisplay = "geometric" | "rounded" | "site";
 
 export type ThemePalette = {
@@ -126,7 +126,7 @@ export const CUSTOM_THEME_PREFIX = "custom-";
 export const CUSTOM_THEME_LIMIT = 4;
 
 export const DEFAULT_THEME_FOR_MODE: Record<ThemeMode, string> = {
-  dark: "proxima",
+  dark: "jiguai",
   light: "daylight",
 };
 
@@ -211,14 +211,14 @@ export const THEME_FONT_STACKS: Record<ThemeDisplay, string> = {
 };
 
 /**
- * The themes that ship with PROXIMA.
+ * The themes that ship with Jigu Ai.
  *
- * `proxima` and `daylight` are the default product palettes. The global CSS
+ * `jiguai` and `daylight` are the default product palettes. The global CSS
  * values are fallbacks; this palette remains the source of truth when selected.
  */
 export const THEME_PALETTES: readonly ThemePalette[] = [
   theme(
-    "proxima",
+    "jiguai",
     "Jigu Ai",
     "Quiet charcoal with a soft violet accent.",
     "dark",
@@ -240,7 +240,7 @@ export const THEME_PALETTES: readonly ThemePalette[] = [
       fg: "#0f172a",
       accent: "#6d28d9",
     },
-    "proxima",
+    "jiguai",
   ),
   theme(
     "midnight",
@@ -751,7 +751,7 @@ export function buildThemeCss(palettes: readonly ThemePalette[] = THEME_PALETTES
 }
 
 /** The style sheet injected in <head> by app/layout.tsx. */
-export const THEME_STYLE_ID = "proxima-theme-vars";
+export const THEME_STYLE_ID = "jiguai-theme-vars";
 export const themeStyleSheet = buildThemeCss();
 
 /** Inline variables for a theme (used for custom themes, and to preview one). */

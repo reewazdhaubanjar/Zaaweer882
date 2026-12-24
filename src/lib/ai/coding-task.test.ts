@@ -83,7 +83,7 @@ describe("multi-file coding tasks", () => {
     const provider = textProvider((input) => {
       calls++;
       expect(input.message).toContain("LAST_EXPORT");
-      const marker = input.system?.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1];
+      const marker = input.system?.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1];
       if (calls === 1) return "```ts\nexport const x = 1;\n```";
       expect(input.message).toContain("Previous attempt (unverified;");
       return `\`\`\`ts\nexport const x = 1;\n\`\`\`\n${marker}`;
@@ -156,7 +156,7 @@ describe("multi-file coding tasks", () => {
         yield { type: "text", text: "```ts\n" };
         yield { type: "text", text: "export const partial = 1;\n" };
         await gate;
-        const marker = input.system?.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1];
+        const marker = input.system?.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1];
         yield { type: "text", text: `export const done = true;\n\`\`\`\n${marker}` };
       },
     };
@@ -170,7 +170,7 @@ describe("multi-file coding tasks", () => {
     await vi.waitFor(() => expect(onDraft).toHaveBeenCalledWith("export const partial = 1;\n"));
     release();
     await expect(pending).resolves.toContain("export const done = true;");
-    expect(JSON.stringify(onDraft.mock.calls)).not.toContain("PROXIMA_FILE_COMPLETE");
+    expect(JSON.stringify(onDraft.mock.calls)).not.toContain("JIGUAI_FILE_COMPLETE");
   });
 
   it("clears an unverified draft before attempting a format repair", async () => {
@@ -178,7 +178,7 @@ describe("multi-file coding tasks", () => {
     const onDraft = vi.fn();
     const provider = textProvider((input) => {
       calls++;
-      const marker = input.system?.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1];
+      const marker = input.system?.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1];
       return calls === 1 ? "```ts\nconst bad = 1;\n```" : `\`\`\`ts\nconst good = 1;\n\`\`\`\n${marker}`;
     });
     await generateCodingFile(provider, request, {
@@ -229,7 +229,7 @@ describe("multi-file coding tasks", () => {
             yield { type: "activity", text: "" };
           }
           const marker = input.system?.match(
-            /Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/,
+            /Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/,
           )?.[1];
           yield { type: "text", text: `\`\`\`\n${marker}` };
         },
@@ -270,7 +270,7 @@ describe("multi-file coding tasks", () => {
 
   it("generates exactly one file, checks its completion marker, and returns source only", async () => {
     const provider = textProvider((input) => {
-      const marker = input.system?.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1];
+      const marker = input.system?.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1];
       return `\`\`\`typescript\nexport const add = (a: number, b: number) => a + b;\n\`\`\`\n${marker}`;
     });
 
@@ -286,7 +286,7 @@ describe("multi-file coding tasks", () => {
 
   it("accepts complete source without a Markdown fence when the completion marker is present", async () => {
     const provider = textProvider((input) => {
-      const marker = input.system?.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1];
+      const marker = input.system?.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1];
       return `export const subtract = (a: number, b: number) => a - b;\n${marker}`;
     });
 
@@ -319,7 +319,7 @@ describe("multi-file coding tasks", () => {
       calls += 1;
       if (calls === 1) return "```ts\nexport const value = 1;\n```";
       expect(input.message).toContain("export const value = 1;");
-      const marker = input.system?.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1];
+      const marker = input.system?.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1];
       return `\`\`\`ts\nexport const value = 1;\n\`\`\`\n${marker}`;
     });
     const code = await generateCodingFile(provider, request, {
@@ -337,7 +337,7 @@ describe("multi-file coding tasks", () => {
     const provider = textProvider((input) => {
       expect(input.message).toContain("file-one:");
       expect(input.message).toContain("LAST_EXPORT");
-      const marker = input.system?.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1];
+      const marker = input.system?.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1];
       return `export const done = true;\n${marker}`;
     });
     await expect(
@@ -356,7 +356,7 @@ describe("multi-file coding tasks", () => {
       expect(input.message).toContain("Earlier project content omitted");
       expect(input.message).not.toContain("EARLY_SECRET_SECTION");
       expect(input.message).toContain("LAST_EXPORT");
-      const marker = input.system?.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1];
+      const marker = input.system?.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1];
       return `export const done = true;\n${marker}`;
     });
     await generateCodingFile(provider, request, {
@@ -427,7 +427,7 @@ describe("multi-file coding tasks", () => {
     let calls = 0;
     const provider = textProvider((input) => {
       calls++;
-      const marker = input.system?.match(/Required final marker: (<<<PROXIMA_FILE_COMPLETE:[^>]+>>>)/)?.[1];
+      const marker = input.system?.match(/Required final marker: (<<<JIGUAI_FILE_COMPLETE:[^>]+>>>)/)?.[1];
       return calls === 1
         ? `\`\`\`ts\nfirst\n\`\`\`\n\`\`\`ts\nsecond\n\`\`\`\n${marker}`
         : `\`\`\`ts\nexport const valid = true;\n\`\`\`\n${marker}`;

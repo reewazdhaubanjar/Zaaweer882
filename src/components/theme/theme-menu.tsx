@@ -7,7 +7,7 @@ import { getBuiltInTheme, mediaThemesForDevice } from "@/lib/theme/palettes";
 import { useMuffleThemeAudio, useThemeAudio } from "@/lib/theme/use-theme-audio";
 
 const QUICK_CLASSIC = [
-  { id: "proxima", label: "Default", hint: "Quiet dark" },
+  { id: "jiguai", label: "Default", hint: "Quiet dark" },
   { id: "daylight", label: "Light", hint: "Clean daylight" },
   { id: "sky", label: "Sky", hint: "Clouds & sun" },
   { id: "ocean", label: "Ocean", hint: "Waves & glow" },
