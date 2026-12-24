@@ -4,6 +4,7 @@ import {
   DEFAULT_NVIDIA_MODEL,
   DEFAULT_NVIDIA_VISION_MODEL,
   DEFAULT_RENDER_URL,
+  normalizeNvidiaBaseURL,
   resolveAiSettings,
   resolveNvidiaSettings,
 } from "./settings";
@@ -71,6 +72,26 @@ describe("resolveNvidiaSettings", () => {
     for (const off of ["off", "none", "false", "0", " OFF "]) {
       expect(resolveNvidiaSettings({ NVIDIA_VISION_MODEL: off }).visionModel).toBe("");
     }
+  });
+
+  it("normalizes a pasted full endpoint or bare host so requests don't 404", () => {
+    expect(normalizeNvidiaBaseURL("https://integrate.api.nvidia.com/v1/chat/completions")).toBe(
+      "https://integrate.api.nvidia.com/v1",
+    );
+    expect(normalizeNvidiaBaseURL("https://integrate.api.nvidia.com/v1/")).toBe(
+      "https://integrate.api.nvidia.com/v1",
+    );
+    expect(normalizeNvidiaBaseURL("https://integrate.api.nvidia.com")).toBe(
+      "https://integrate.api.nvidia.com/v1",
+    );
+    expect(normalizeNvidiaBaseURL("")).toBe("https://integrate.api.nvidia.com/v1");
+    expect(normalizeNvidiaBaseURL(undefined)).toBe("https://integrate.api.nvidia.com/v1");
+    // Custom/self-hosted bases keep their path.
+    expect(normalizeNvidiaBaseURL("https://example.test/v1")).toBe("https://example.test/v1");
+    expect(
+      resolveNvidiaSettings({ NVIDIA_BASE_URL: "https://integrate.api.nvidia.com/v1/chat/completions" })
+        .baseURL,
+    ).toBe("https://integrate.api.nvidia.com/v1");
   });
 
   it("reads every value from the environment", () => {

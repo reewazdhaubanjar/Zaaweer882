@@ -180,7 +180,7 @@ describe("pictureReaderStatus", () => {
     });
     expect(check.ok).toBe(true);
     expect(check.detail).toContain("nvidia/nemotron-3.5-super-vl-120b-a12b");
-    expect(check.detail).toContain("nvidia/nemotron-3-ultra-550b-a55b");
+    expect(check.detail).toContain("nvidia/nemotron-3.5-lightning-30b-a3b");
     expect(check.detail).toContain("thinking off");
     expect(check.detail).toContain("NVIDIA_API_KEY");
   });

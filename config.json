@@ -31,7 +31,7 @@
     "codingTimeoutMs": 290000,
     "nvidia": {
       "baseUrl": "https://integrate.api.nvidia.com/v1",
-      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
       "visionModel": "nvidia/nemotron-3.5-super-vl-120b-a12b",
       "maxTokens": 16384,
       "enableThinking": true,
