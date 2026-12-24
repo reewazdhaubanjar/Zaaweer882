@@ -205,4 +205,16 @@ describe("OpenRouter coding provider", () => {
     vi.stubEnv("OPENROUTER_API_KEY", "");
     expect(getAiProvider("coding").id).toBe("render");
   });
+
+  it("uses NVIDIA directly with no Render fallback wrapper", () => {
+    vi.stubEnv("AI_PROVIDER", "nvidia");
+    vi.stubEnv("OPENROUTER_API_KEY", "");
+    vi.stubEnv("NVIDIA_API_KEY", "nvapi-test");
+    expect(getAiProvider("thinking").id).toBe("nvidia");
+    // Even without a key the provider stays NVIDIA (it fails fast with a
+    // clear "not set" error) instead of silently routing to Render.
+    vi.stubEnv("NVIDIA_API_KEY", "");
+    resetAiProviderCache();
+    expect(getAiProvider("thinking").id).toBe("nvidia");
+  });
 });

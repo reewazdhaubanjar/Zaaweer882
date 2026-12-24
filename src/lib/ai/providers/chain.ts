@@ -64,8 +64,14 @@ export function createFallbackProvider({
         if (request.signal.aborted) throw error;
         if (emitted) throw error;
         const code = error instanceof AiProviderError ? error.code : "unavailable";
-        onFallback?.(`${primary.id} failed (${code})`);
-        console.warn(`[ai] ${primary.id} failed (${code}); switching to ${fallback.id}`);
+        // Include the HTTP status when there is one: "failed (upstream)" alone
+        // hides whether it was a bad key (401), missing model access (404), a
+        // quota (429) or a provider outage (5xx) — the difference between
+        // "fix your env vars" and "wait a minute".
+        const status = error instanceof AiProviderError ? error.status : undefined;
+        const reason = `${primary.id} failed (${code}${status ? `, HTTP ${status}` : ""})`;
+        onFallback?.(reason);
+        console.warn(`[ai] ${reason}; switching to ${fallback.id}`);
       } finally {
         clearTimeout(timer);
       }

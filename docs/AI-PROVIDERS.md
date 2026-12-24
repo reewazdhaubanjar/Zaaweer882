@@ -1,13 +1,13 @@
-# AI providers: NVIDIA + Render fallback
+# AI providers: NVIDIA NIM
 
-Jigu Ai can answer with **NVIDIA NIM** (default) and quietly falls back to the
-old **Render** API if NVIDIA fails. Everything happens on the server: the
-browser never sees a key, a URL or a model name.
+Jigu Ai answers with **NVIDIA NIM** (default). There is no automatic
+fallback anymore — the old Render service was discontinued — so an NVIDIA
+error surfaces directly (with its HTTP status) instead of being masked by
+a second failure. Everything happens on the server: the browser never
+sees a key, a URL or a model name.
 
 ```
-browser ──POST /api/chat──▶ Next.js route ──▶ NVIDIA (primary)
-                                   └──────▶ Render (fallback, only if NVIDIA fails
-                                             before it has written anything)
+browser ──POST /api/chat──▶ Next.js route ──▶ NVIDIA
 ```
 
 ## 1. Add your key (2 minutes)
@@ -34,7 +34,7 @@ npm run ai:check
 This sends one tiny streamed request through the same code path and prints:
 
 ```
-Model:  nvidia/nemotron-3-ultra-550b-a55b
+Model:  nvidia/nemotron-3.5-lightning-30b-a3b
 Base:   https://integrate.api.nvidia.com/v1
 Sending one streamed test message…
 
@@ -56,7 +56,7 @@ curl -sS https://integrate.api.nvidia.com/v1/chat/completions \
   -H "Authorization: Bearer $NVIDIA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "messages": [{"role":"user","content":"Write a limerick about GPU computing."}],
     "temperature": 1,
     "top_p": 0.95,
@@ -68,6 +68,38 @@ curl -sS https://integrate.api.nvidia.com/v1/chat/completions \
 
 A `401` means the key is wrong; a `404` means the model name is wrong.
 
+### Python / Node quick test — Nemotron 3.5 Super VL (picture reader)
+
+`scripts/nvidia-vision-example.py` and `scripts/nvidia-vision-example.mjs`
+are runnable versions of the snippet on
+the <https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b> page:
+
+```bash
+pip install openai
+export NVIDIA_API_KEY="nvapi-…"   # PowerShell: $env:NVIDIA_API_KEY="nvapi-…"
+python scripts/nvidia-vision-example.py
+# …or, from the repo root (loads .env.local automatically):
+npm run ai:vision
+```
+
+Three mistakes in copied snippets cause most failures here:
+
+- `os.environ[""]` — an empty variable name raises `KeyError: ''` before any
+  request is sent. The name must be `NVIDIA_API_KEY`, set in the same
+  terminal (a key set in another terminal or IDE run config is not visible).
+  In Node, plain `node file.js` also does **not** read `.env.local`, so
+  `process.env.NVIDIA_API_KEY` is undefined and the client throws
+  `Missing credentials` — `npm run ai:vision` loads `.env.local` for you.
+- `parallel_tool_calls=True` with no `tools` defined does nothing; drop it.
+  For image input the model card also recommends `temperature=0.6`
+  (temperature 1 is its text setting).
+
+A `401` means the key is missing/wrong, `403`/`404` means this key/account
+has no access to the model (open the model page with the same account and
+enable the free endpoint), and `429` means the free-endpoint quota — wait
+and retry. Inside this app the same model is only the picture reader: if it
+is unavailable, the chat says so honestly and normal text answers continue.
+
 ## 3. Settings
 
 | Variable                 | Default                                    | What it does                                                |
@@ -76,12 +108,12 @@ A `401` means the key is wrong; a `404` means the model name is wrong.
 | `NVIDIA_API_KEY`         | —                                          | Your key. Server only.                                      |
 | `OPENROUTER_API_KEY`     | —                                          | Enables OpenRouter for Coding mode. Server only.            |
 | `NVIDIA_VISION_API_KEY`  | —                                          | Optional: the picture reader's key on a second account.     |
-| `NVIDIA_MODEL`           | `nvidia/nemotron-3-ultra-550b-a55b`        | Which model answers                                         |
-| `NVIDIA_VISION_MODEL`    | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | Reads attached pictures (OCR, screenshots, charts) for a text-only main model. `off` disables |
+| `NVIDIA_MODEL`           | `nvidia/nemotron-3.5-lightning-30b-a3b`        | Which model answers                                         |
+| `NVIDIA_VISION_MODEL`    | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Reads attached pictures (OCR, screenshots, charts) for a text-only main model. `off` disables |
 | `NVIDIA_MAX_TOKENS`      | `16384`                                    | Ceiling for one answer, including reasoning                 |
 | `NVIDIA_ENABLE_THINKING` | `true`                                     | Let the model reason privately (`chat_template_kwargs`)     |
 | `NVIDIA_TIMEOUT_MS`      | `45000`                                    | Switch to Render if NVIDIA produces no first token in time; a live answer may run on |
-| `AI_API_URL`             | `https://sujancoreapi.onrender.com/chat`   | Render fallback address                                     |
+| `AI_API_URL`             | `https://sujancoreapi.onrender.com/chat`   | Only used when `AI_PROVIDER=render` (legacy explicit choice) |
 | `AI_TIMEOUT_MS`          | `110000`                                   | Total budget for non-coding replies                          |
 | `AI_CODING_TIMEOUT_MS`   | `290000`                                   | Per-request Coding deadline in ms (capped at 295000)         |
 | `AI_CODING_IDLE_TIMEOUT_MS` | `180000`                                | No-output coding timeout in ms (capped at 275000)            |
@@ -146,10 +178,10 @@ Jigu Ai uses two NVIDIA models, automatically:
 
 | Role | Default model | Setting |
 | --- | --- | --- |
-| Normal answers (text, analysis, code without OpenRouter) | `nvidia/nemotron-3-ultra-550b-a55b` | `NVIDIA_MODEL` |
-| Reading attached pictures (OCR, screenshots, charts) | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | `NVIDIA_VISION_MODEL` |
+| Normal answers (text, analysis, code without OpenRouter) | `nvidia/nemotron-3.5-lightning-30b-a3b` | `NVIDIA_MODEL` |
+| Reading attached pictures (OCR, screenshots, charts) | `nvidia/nemotron-3.5-super-vl-120b-a12b` | `NVIDIA_VISION_MODEL` |
 
-A message with a picture calls the Omni reader first (thinking off,
+A message with a picture calls the Super VL reader first (thinking off,
 2048-token observation), then the normal model answers with that observation.
 For follow-ups, the latest image-bearing user turn within the recent history
 window is also sent to the reader, even when the new message has no attachment.
@@ -186,9 +218,12 @@ answers — reasoning is not counted as an answer.
 4. `http://localhost:3000/api/status?setup=1` runs one real test message and
    reports which engine answered — without showing any key.
 
-If NVIDIA is down you will see the reply arrive slightly later (from Render) and
-a single line in the server log:
+If NVIDIA fails, chat shows its HTTP status (e.g. `HTTP 401`) and the
+server log shows the same, e.g.:
 
 ```
-[ai] nvidia failed (unavailable); switching to render
+[chat] nvidia failed (upstream, HTTP 401)
 ```
+
+`401` = check `NVIDIA_API_KEY` on Vercel; `404` = the model is not
+found/enabled for that key; `429` = free-endpoint quota.

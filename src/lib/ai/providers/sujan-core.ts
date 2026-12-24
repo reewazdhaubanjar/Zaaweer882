@@ -8,7 +8,6 @@ import { AiProviderError, type AiProvider, type AiRequest } from "../types";
  *
  * Called ONLY from the server — the browser never sees this URL.
  * Render's free plan sleeps when idle; the first request can take ~30–60s.
- * The chat route shows a "waking up" message during that time.
  */
 import { DEFAULT_SUJAN_CORE_URL } from "../settings";
 

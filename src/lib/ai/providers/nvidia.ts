@@ -186,6 +186,10 @@ export function createNvidiaProvider(options: NvidiaOptions = {}): AiProvider {
     // reasoning over pictures, so it is allowed even in direct-vision mode.
     const thinkingCapable = /(nemotron|omni)/i.test(model);
     const useThinking = settings.enableThinking && tuning.thinking && (!directVision || thinkingCapable);
+    // Send the flag explicitly whenever this request shape accepts it. Omitting
+    // it on the NVIDIA path leaves the model's own default (thinking on) in
+    // charge, which made Fast/Coding quietly reason anyway.
+    const includeThinkingFlag = !directVision || thinkingCapable;
 
     const baseMessages = buildMessages({
       message,
@@ -216,8 +220,8 @@ export function createNvidiaProvider(options: NvidiaOptions = {}): AiProvider {
         // The two APIs use different flags for private reasoning.
         ...(isOpenRouter
           ? { reasoning: { enabled: attemptThinking } }
-          : attemptThinking
-            ? ({ chat_template_kwargs: { enable_thinking: true } } satisfies ChatTemplateKwargs)
+          : includeThinkingFlag
+            ? ({ chat_template_kwargs: { enable_thinking: attemptThinking } } satisfies ChatTemplateKwargs)
             : {}),
       };
 
@@ -526,11 +530,12 @@ async function describeImagesWithModel(
         },
       ],
       temperature: 0.2,
-      // The reader's job is observation, not private reasoning. Omni can
-      // otherwise spend this whole budget thinking and return no content.
+      // The reader's job is observation, not private reasoning. Omni and
+      // Nemotron VL models (e.g. Nemotron 3.5 Super VL) can otherwise spend
+      // this whole budget thinking and return no content at all.
       max_tokens: 2048,
       stream: false,
-      ...(/omni/i.test(model)
+      ...(/omni|nemotron.*vl/i.test(model)
         ? ({ chat_template_kwargs: { enable_thinking: false } } satisfies ChatTemplateKwargs)
         : {}),
     } as never,

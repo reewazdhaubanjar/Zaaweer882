@@ -647,7 +647,7 @@ describe("POST /api/chat — signed in", () => {
     expect(state.calls[0].system).toContain("Name: Jigu Ai");
     expect(state.calls[0].system).toContain("Core version: 1.0.2VBETA");
     expect(state.calls[0].system).toContain("Reewaz Dhaubanjar");
-    expect(state.calls[0].system).toContain("Manjil Shilpakar");
+    expect(state.calls[0].system).toContain("(supporting developer)");
     expect(state.calls[0].system).toMatch(/Current live age: \d+ (months|days)/);
   });
 
@@ -674,7 +674,10 @@ describe("POST /api/chat — signed in", () => {
     const events = await readSse(await send({ message: "Explain Quantum Physics simply" }));
     const error = events.find((e) => e.event === "error")!.data;
     expect(error).toMatchObject({ code: "upstream", retryable: true });
-    expect(String(error.message)).not.toContain("HTTP 500"); // no internal details leaked
+    // The friendly message names the HTTP status on purpose (401/403/404/429/5xx
+    // tell the user what to fix) but never exposes raw internal error text.
+    expect(String(error.message)).toContain("HTTP 500");
+    expect(String(error.message)).toMatch(/^The engine had a problem answering \(HTTP 500\)\. Please try again\.$/);
     expect(events.some((e) => e.event === "done")).toBe(false);
     const id = events.find((e) => e.event === "meta")!.data.conversationId as string;
     expect(await t.prisma.message.count({ where: { conversationId: id } })).toBe(1);

@@ -316,7 +316,7 @@ function ChatScreen({
     });
   }, [paletteId, profile.onboarded, profile.themePalette, theme.mode]);
 
-  // Real engine status (+ wakes the Render server early so your first reply is faster).
+  // Real engine status.
   useEffect(() => {
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout>;
@@ -327,8 +327,7 @@ function ChatScreen({
         const { ai } = await api.status();
         if (cancelled) return;
         setEngine(ai.status);
-        if (ai.status !== "online" && tries < 12)
-          timer = setTimeout(check, ai.status === "waking" ? 5000 : 15000);
+        if (ai.status !== "online" && tries < 12) timer = setTimeout(check, 15000);
       } catch {
         if (!cancelled) setEngine("offline");
       }

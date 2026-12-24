@@ -70,4 +70,4 @@ export type Profile = {
   termsAccepted?: boolean;
 };
 
-export type EngineStatus = "checking" | "online" | "waking" | "offline";
+export type EngineStatus = "checking" | "online" | "offline";

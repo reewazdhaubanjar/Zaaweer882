@@ -40,10 +40,14 @@ describe("answer modes", () => {
   it("gives fast mode less room and no private thinking", () => {
     const fast = modeModelSettings("fast");
     expect(fast.thinking).toBe(false);
-    expect(fast.maxTokens).toBe(1024);
+    expect(fast.maxTokens).toBe(512);
     expect(fast.historyLimit).toBeLessThan(modeModelSettings("thinking").historyLimit);
     expect(modeModelSettings("thinking").thinking).toBe(true);
+    expect(modeModelSettings("thinking").maxTokens).toBeGreaterThan(fast.maxTokens);
     expect(modeModelSettings("coding").thinking).toBe(false);
+    expect(MODE_CONFIG.fast.waiting).toBe("Fast");
+    expect(MODE_GUIDANCE.fast).toContain("shortest correct response");
+    expect(MODE_GUIDANCE.thinking).toContain("reason deeply");
   });
 
   it("reserves coding mode's output budget for complete source files", () => {
@@ -56,7 +60,7 @@ describe("answer modes", () => {
 
   it("never exceeds the environment's token ceiling", () => {
     expect(modeModelSettings("coding", 2048).maxTokens).toBe(2048);
-    expect(modeModelSettings("fast", 8000).maxTokens).toBe(1024);
+    expect(modeModelSettings("fast", 8000).maxTokens).toBe(512);
     // A tiny ceiling still leaves enough for a real answer.
     expect(modeModelSettings("fast", 10).maxTokens).toBe(256);
   });

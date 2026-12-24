@@ -14,9 +14,9 @@
     "bornAtIso": "2026-11-25T00:00:00Z",
     "developers": {
       "lead": "Reewaz Dhaubanjar",
-      "support": "Prasis Kasula",
-      "support": "Tezendra Wagle",
-      "support": "Manjil Shilpakar"
+      "support": "",
+      "support": "",
+      "support": ""
     },
     "links": {
       "facebook": "undefined"
@@ -31,8 +31,8 @@
     "codingTimeoutMs": 290000,
     "nvidia": {
       "baseUrl": "https://integrate.api.nvidia.com/v1",
-      "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "visionModel": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "visionModel": "nvidia/nemotron-3.5-super-vl-120b-a12b",
       "maxTokens": 16384,
       "enableThinking": true,
       "firstTokenTimeoutMs": 45000

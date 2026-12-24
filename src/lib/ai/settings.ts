@@ -112,6 +112,31 @@ export type NvidiaSettings = {
 };
 
 /**
+ * Normalizes NVIDIA_BASE_URL so a copy-paste mistake can't 404 every chat:
+ *   https://integrate.api.nvidia.com/v1/chat/completions  →  …/v1
+ *   https://integrate.api.nvidia.com/v1/                  →  …/v1
+ *   https://integrate.api.nvidia.com                      →  …/v1
+ * (The SDK appends /chat/completions itself; a bare host or a full endpoint
+ * URL pasted into the env var made every request hit a path NVIDIA 404s.)
+ */
+export function normalizeNvidiaBaseURL(raw: string | undefined): string {
+  const trimmed = (raw ?? "").trim();
+  if (!trimmed) return DEFAULT_NVIDIA_BASE_URL;
+  const withoutEndpoint = trimmed
+    .replace(/\/+$/, "")
+    .replace(/\/chat\/completions$/i, "")
+    .replace(/\/+$/, "");
+  if (!withoutEndpoint) return DEFAULT_NVIDIA_BASE_URL;
+  try {
+    const url = new URL(withoutEndpoint);
+    if (url.pathname === "" || url.pathname === "/") url.pathname = "/v1";
+    return url.toString().replace(/\/+$/, "");
+  } catch {
+    return withoutEndpoint;
+  }
+}
+
+/**
  * NVIDIA settings, read fresh on every call so tests (and Vercel env changes)
  * take effect without a rebuild.
  */
@@ -131,7 +156,7 @@ export function resolveNvidiaSettings(env: Record<string, string | undefined> = 
     maxTokens: number(env.NVIDIA_MAX_TOKENS, DEFAULT_NVIDIA_MAX_TOKENS),
     // On by default (configurable in /config.json): the model reasons silently before it answers.
     enableThinking: thinking !== "false" && thinking !== "0" && thinking !== "off",
-    baseURL: (env.NVIDIA_BASE_URL ?? "").trim() || DEFAULT_NVIDIA_BASE_URL,
+    baseURL: normalizeNvidiaBaseURL(env.NVIDIA_BASE_URL),
     firstTokenTimeoutMs: number(env.NVIDIA_TIMEOUT_MS, globalConfig.ai.nvidia.firstTokenTimeoutMs),
   };
 }

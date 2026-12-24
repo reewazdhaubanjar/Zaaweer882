@@ -29,7 +29,7 @@ type DemoMessage = {
   role: "user" | "assistant";
   content: string;
   status?: "streaming" | "error" | "stopped";
-  phase?: "thinking" | "waking";
+  phase?: "thinking";
   error?: { code: string; message: string; retryText?: string };
 };
 
@@ -463,9 +463,7 @@ function DemoReply({
               <span />
               <span />
             </span>
-            {m.phase === "waking"
-              ? "Waking up the engine… the first reply can take up to a minute."
-              : "Thinking…"}
+            Thinking…
           </p>
         ) : null}
 

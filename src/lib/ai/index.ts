@@ -12,8 +12,11 @@ import type { AiProvider } from "./types";
 /**
  * ─── The swappable AI provider ───
  *
- * AI_PROVIDER selects the first provider. NVIDIA (default) automatically falls
- * back to the Render API if it fails before answering — see providers/chain.ts.
+ * AI_PROVIDER selects the provider. NVIDIA (default) answers directly — there
+ * is no automatic fallback anymore (the old Render service was discontinued),
+ * so NVIDIA errors surface as-is instead of being masked by a second failure.
+ * The fallback chain (providers/chain.ts) is still used for Coding mode
+ * (OpenRouter first, then NVIDIA).
  *
  * To add another AI service:
  *   1. Copy providers/nvidia.ts to providers/my-ai.ts and adapt it.
@@ -71,19 +74,11 @@ export function getAiProvider(mode?: ChatMode): AiProvider {
 
   let provider = create[settings.id](settings.url);
 
-  if (settings.id === "nvidia") {
-    const render = create.render(settings.url);
-    if (!nvidiaConfigured()) {
-      // No key yet: behave exactly like before, without a failed request first.
-      console.warn("[jiguai] NVIDIA_API_KEY is not set — using the Render API.");
-      provider = render;
-    } else {
-      provider = createFallbackProvider({
-        primary: createNvidiaProvider(),
-        fallback: render,
-        primaryTimeoutMs: resolveNvidiaSettings().firstTokenTimeoutMs,
-      });
-    }
+  if (settings.id === "nvidia" && !nvidiaConfigured()) {
+    // No fallback anymore: the NVIDIA provider fails fast with a clear
+    // "NVIDIA_API_KEY is not set" error instead of silently calling the
+    // discontinued Render service and masking the real problem.
+    console.warn("[jiguai] NVIDIA_API_KEY is not set — chat cannot answer until it is configured.");
   }
 
   if (mode === "coding" && settings.id !== "mock" && openRouterConfigured()) {

@@ -30,7 +30,7 @@ export default function TermsPage() {
     >
       <h2>1. Agreeing to these terms</h2>
       <p>
-        By using {site.name} (“Jigu Ai”, “we”), including the demo on the home page, you agree to these terms
+        By using {site.name} (“we”), including the demo on the home page, you agree to these terms
         and to our <Link href="/privacy">Privacy Policy</Link>. If you don&apos;t agree, please don&apos;t use
         Jigu Ai.
       </p>
@@ -77,8 +77,7 @@ export default function TermsPage() {
       <h2>6. The service</h2>
       <ul>
         <li>
-          Jigu Ai is provided “as is”. It may sometimes be slow (for example, while the AI engine wakes up),
-          unavailable, or changed.
+          Jigu Ai is provided “as is”. It may sometimes be slow, unavailable, or changed.
         </li>
         <li>We may set usage limits, such as the number of messages per minute.</li>
         <li>We may add, change or remove features, or stop the service.</li>

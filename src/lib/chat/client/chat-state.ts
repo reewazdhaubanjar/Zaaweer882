@@ -8,7 +8,7 @@ import type { ChatMessageDTO, MessagesPage, SessionSummary } from "../types";
  */
 export const DRAFT = "draft"; // the "New Chat" that isn't saved until the first message
 
-export type StreamPhase = "thinking" | "waking" | "streaming";
+export type StreamPhase = "thinking" | "streaming";
 
 export type UiMessage = ChatMessageDTO & {
   /** streaming = reply arriving, error = failed, stopped = user pressed Stop */

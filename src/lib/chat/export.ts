@@ -56,7 +56,7 @@ export function conversationToMarkdown(c: ExportConversation): string {
   for (const m of c.messages) {
     const time = m.createdAt.toISOString().slice(11, 16);
     lines.push(
-      `### ${m.role === "user" ? "🧑 You" : "🪐 Jigu Ai"} · ${time}`,
+      `### ${m.role === "user" ? "🧑 You" : `🪐 ${site.name}`} · ${time}`,
       "",
       m.content + attachmentLine(m.attachments),
       "",

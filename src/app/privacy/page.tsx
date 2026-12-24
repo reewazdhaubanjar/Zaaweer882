@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <ul className="flex list-disc flex-col gap-1.5 pl-5 text-muted">
           <li>We store your Google name, email and picture, the profile you enter, and your chats.</li>
           <li>
-            Your messages are sent to the Jigu Ai AI engine to get a reply. Your name and email are not.
+            Your messages are sent to the Jigu Ai engine to get a reply. Your name and email are not.
           </li>
           <li>No ads, no tracking or analytics cookies, and we never sell your data.</li>
           <li>Memory is off unless you turn it on after seeing a consent card; temporary chats are not saved.</li>
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
     >
       <h2>Who we are</h2>
       <p>
-        {site.name} (“Jigu Ai”, “we”) is an AI assistant made by {site.developer}. Questions about this policy
+        {site.name} (“we”) is an AI assistant made by {site.developer}. Questions about this policy
         or your data? Contact the developer on{" "}
         <a href={site.links.facebook} target="_blank" rel="noopener noreferrer">
           Facebook
@@ -117,7 +117,7 @@ export default function PrivacyPage() {
       <h2>The AI engine</h2>
       <p>
         To create a reply, our server sends your message (with the text of any attached files) and a random
-        chat ID to the Jigu Ai Core AI engine. Your name, email and picture are <strong>not</strong> sent.
+        chat ID to the AI engine. Your name, email and picture are <strong>not</strong> sent.
         Please don&apos;t put passwords or other highly sensitive information in your messages.
       </p>
 
@@ -134,7 +134,7 @@ export default function PrivacyPage() {
           <strong>Neon</strong>: the database where accounts and chats are stored.
         </li>
         <li>
-          <strong>Render</strong>: hosting the Jigu Ai Core AI engine.
+          <strong>NVIDIA</strong>: providing the AI models that answer your messages.
         </li>
       </ul>
       <p>Their servers may be in a different country from you.</p>

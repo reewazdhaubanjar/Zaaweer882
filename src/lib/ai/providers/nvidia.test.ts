@@ -57,6 +57,7 @@ const request = {
 describe("supportsVision", () => {
   it("recognises Omni, vision and VL models, and leaves text models alone", () => {
     expect(supportsVision("nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", {})).toBe(true);
+    expect(supportsVision("nvidia/nemotron-3.5-super-vl-120b-a12b", {})).toBe(true);
     expect(supportsVision("meta/llama-3.2-90b-vision-instruct", {})).toBe(true);
     expect(supportsVision("nvidia/nemotron-3-ultra-550b-a55b", {})).toBe(false);
   });
@@ -134,21 +135,21 @@ describe("NVIDIA provider", () => {
     expect(close).toHaveBeenCalledOnce();
   });
 
-  it("can switch thinking off", async () => {
+  it("can switch thinking off explicitly", async () => {
     const { provider, body } = setup([chunk({ content: "ok" })], { enableThinking: false });
     await collect(provider.stream!(request));
-    expect(body()!.chat_template_kwargs).toBeUndefined();
+    expect(body()!.chat_template_kwargs).toEqual({ enable_thinking: false });
   });
 
-  it("fast mode turns private thinking off and shortens the answer", async () => {
+  it("fast mode explicitly disables private thinking and shortens the answer", async () => {
     const { provider, body } = setup([chunk({ content: "ok" })]);
     await collect(provider.stream!({ ...request, mode: "fast" }));
     const sent = body()!;
-    expect(sent.chat_template_kwargs).toBeUndefined();
-    expect(sent.temperature).toBe(0.4);
-    expect(sent.max_tokens).toBe(1024);
-    // 12 turns of context instead of 20.
-    expect((sent.messages as unknown[]).length).toBeLessThanOrEqual(1 + 12 + 1);
+    expect(sent.chat_template_kwargs).toEqual({ enable_thinking: false });
+    expect(sent.temperature).toBe(0.3);
+    expect(sent.max_tokens).toBe(512);
+    // 8 turns of context instead of 20.
+    expect((sent.messages as unknown[]).length).toBeLessThanOrEqual(1 + 8 + 1);
   });
 
   it("coding reserves its output budget while analyze mode still uses private thinking", async () => {
@@ -159,7 +160,7 @@ describe("NVIDIA provider", () => {
       const { provider, body } = setup([chunk({ content: "ok" })]);
       await collect(provider.stream!({ ...request, mode }));
       const sent = body()!;
-      expect(sent.chat_template_kwargs).toEqual(expectedThinking ? { enable_thinking: true } : undefined);
+      expect(sent.chat_template_kwargs).toEqual({ enable_thinking: expectedThinking });
       // Never above NVIDIA_MAX_TOKENS (2048 in these tests).
       expect(sent.max_tokens).toBe(2048);
     }
@@ -196,7 +197,7 @@ describe("NVIDIA provider", () => {
     expect(deltas.map((delta) => delta.text).join("")).toBe("```ts\nexport function f() {\n}\n```");
     expect(bodies).toHaveLength(2);
     // The follow-up does not think again; its whole budget goes to the rest.
-    expect(bodies[1].chat_template_kwargs).toBeUndefined();
+    expect(bodies[1].chat_template_kwargs).toEqual({ enable_thinking: false });
     const messages = bodies[1].messages as { role: string; content: string }[];
     expect(messages.at(-2)).toEqual({ role: "assistant", content: "```ts\nexport function f() {" });
     expect(messages.at(-1)?.content).toContain("Continue with only the missing suffix");
@@ -643,6 +644,42 @@ describe("NVIDIA provider", () => {
     expect(sent.stream).toBe(false);
     expect(sent.chat_template_kwargs).toEqual({ enable_thinking: false });
     expect(visionOptions.signal.aborted).toBe(false);
+  });
+
+  it("asks the Nemotron 3.5 Super VL reader for observations with thinking off", async () => {
+    const images: AiImage[] = [
+      { dataUrl: "data:image/png;base64,AAAA", mime: "image/png", width: 800, height: 600 },
+    ];
+    const create = vi.fn(async () => ({
+      choices: [{ message: { content: "A red octagon sign reading STOP." } }],
+    }));
+    const fakeClient = { chat: { completions: { create } } } as unknown as OpenAI;
+    const createStream = vi.fn(async () => {
+      return (async function* () {
+        yield chunk({ content: "The sign says STOP and is red." });
+      })();
+    });
+    const provider = createNvidiaProvider({
+      client: fakeClient,
+      createStream: createStream as never,
+      settings: {
+        apiKey: "nvapi-test",
+        model: "nvidia/nemotron-3-ultra-550b-a55b",
+        visionModel: "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        maxTokens: 2048,
+        enableThinking: true,
+        firstTokenTimeoutMs: 1000,
+      },
+    });
+
+    await collect(provider.stream!({ ...request, images }));
+
+    expect(create).toHaveBeenCalledOnce();
+    const [sent] = create.mock.calls[0] as unknown as [Record<string, unknown>, unknown];
+    expect(sent.model).toBe("nvidia/nemotron-3.5-super-vl-120b-a12b");
+    // Without this, Super VL can spend the reader's whole 2048-token budget
+    // reasoning and return no content ("Vision model returned no description").
+    expect(sent.chat_template_kwargs).toEqual({ enable_thinking: false });
   });
 
   it("fails clearly when no key is configured", async () => {

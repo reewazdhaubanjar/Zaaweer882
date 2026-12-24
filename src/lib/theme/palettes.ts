@@ -355,6 +355,56 @@ export const THEME_PALETTES: readonly ThemePalette[] = [
   // framed artwork with zero awkward stretching or edge cropping:
   //   • Portrait (height > width)  → device: "mobile"  (phones)
   //   • Landscape (width > height) → device: "desktop" (PC / desktop)
+  //   • No device                  → both (MP4 on every device; animated WebP on phones when mobileSrc is set)
+  theme(
+    "violet-peek",
+    "Violet Peek",
+    "A violet-haired gaze peeking through torn paper on ink black.",
+    "dark",
+    {
+      bg: "#06040a",
+      fg: "#f5f0ff",
+      accent: "#22d3ee",
+      solid: "#0d0a14",
+    },
+    "blossom-sunbeam",
+    {
+      media: {
+        kind: "video",
+        device: "desktop",
+        src: "/media/themes/violet-peek.mp4",
+        audioSrc: "/media/themes/violet-peek.m4a",
+        poster: "/media/themes/violet-peek.jpg",
+        position: "50% 50%",
+        opacity: 0.5,
+      },
+      display: "geometric",
+    },
+  ),
+  theme(
+    "torii-dusk",
+    "Torii Dusk",
+    "Full anime montage — comet skies, a torii timelapse, city nights & sketchbook scenes.",
+    "dark",
+    {
+      bg: "#050810",
+      fg: "#fdf4ec",
+      accent: "#fb923c",
+      solid: "#0b0f1c",
+    },
+    "azure-daydream",
+    {
+      media: {
+        kind: "video",
+        src: "/media/themes/torii-dusk.mp4",
+        audioSrc: "/media/themes/torii-dusk-full.m4a",
+        poster: "/media/themes/torii-dusk.jpg",
+        position: "50% 50%",
+        opacity: 0.35,
+      },
+      display: "geometric",
+    },
+  ),
   theme(
     "torn-veil",
     "Torn Veil",

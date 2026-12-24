@@ -295,8 +295,8 @@ The landing page is plain, fast HTML. Sections just carry **labels**, and one sm
 
   | Mode | What it does | Private thinking | Token budget |
   | --- | --- | --- | --- |
-  | **Thinking** (default) | Reasons before answering; checks edge cases | On | 4096 |
-  | **Fast** | One to three sentences, no private thinking | Off | 1024 |
+  | **Thinking** (default) | Deep private reasoning before answering; checks edge cases | On | 8192 |
+  | **Fast** | Shortest correct answer, no private thinking | Off | 512 |
   | **Coding** | Complete, runnable code with the right language tag | Off | Up to 65,536 per call with OpenRouter; otherwise 16,384 |
   | **Analyze** | Known vs assumed, a comparison, then a recommendation | On | 6144 |
 
@@ -374,7 +374,7 @@ This was a prior simulated-device snapshot, not a repeatable local Chrome measur
 - [x] **Phase 2 — Database + login:** Prisma 7 + Neon, Auth.js Google login (email magic-link ready
       but off), `/login`, protected `/app` + `/settings`, setup doctor, DB integration tests
 - [x] **Phase 3 — Backend API:** swappable AI provider, identity config, `/api/chat` (SSE streaming,
-      cold-start "waking up" status, Postgres rate limits), sessions, export, profile, status, API tests
+      Postgres rate limits), sessions, export, profile, status, API tests
 - [x] **Phase 4 — `/app` chat:** onboarding, sidebar, streaming markdown + code copy, settings, voice,
       files, export, toasts, virtual scrolling, retry, keyboard shortcuts
 - [x] **Phase 5 — Landing + motion:** cinematic hero, skills, how it works, live demo
@@ -387,7 +387,7 @@ This was a prior simulated-device snapshot, not a repeatable local Chrome measur
 ### Upgrade pass (November 2026)
 
 - [x] **NVIDIA provider:** `openai` client pointed at `https://integrate.api.nvidia.com/v1`, chosen by
-      `AI_PROVIDER=nvidia`; Render stays as an automatic fallback. Check it with `npm run ai:check`.
+      `AI_PROVIDER=nvidia` (no automatic fallback — Render was discontinued). Check it with `npm run ai:check`.
 - [x] **Silent reasoning:** `reasoning_content` is dropped server-side unless you switch it on for
       display, and it is never stored.
 - [x] **Copy cleanup:** generic AI phrasing and emoji removed across landing, chat, errors and share

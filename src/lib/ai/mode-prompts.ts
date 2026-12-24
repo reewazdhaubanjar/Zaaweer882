@@ -5,16 +5,16 @@ import type { ChatMode } from "./modes";
 export const MODE_GUIDANCE: Record<ChatMode, string> = {
   thinking: [
     "Mode: Thinking.",
-    "Work the problem through privately; check assumptions and edge cases only when relevant. Answer the actual question first.",
-    "Keep the working private. The answer itself should be calm, correct and no longer than it needs to be.",
-    "For an easy question, answer in one or two sentences. For a complex task, include only the reasoning and detail needed; do not add generic advice or repeat yourself.",
+    "Take the time to reason deeply and privately before answering. Break the problem into parts, check assumptions and edge cases, compare plausible approaches when needed, and verify the final answer silently. Do not rush to the first plausible answer.",
+    "Keep all reasoning private. The visible answer should be calm, correct and complete.",
+    "For a trivial question, answer briefly in one or two sentences. For a complex task, be thorough: include the detail and caveats that genuinely matter, without generic advice or repetition.",
   ].join("\n"),
 
   fast: [
     "Mode: Fast.",
-    "Answer immediately in one to three sentences. No preamble, no restating the question, no long lists or headings.",
-    "Include code or an example only when the answer would be wrong without it.",
-    "If the request needs a long answer, give the single most useful part and offer to go deeper.",
+    "Answer immediately with the shortest correct response. Prefer one sentence, and use no more than three unless a tiny list or code snippet is essential.",
+    "No preamble, restating the question, explanation, headings, or follow-up offers. Include code or an example only when the answer would be wrong without it.",
+    "If the request truly needs a long answer, give only the core answer and point the user to Thinking mode for depth.",
   ].join("\n"),
 
   coding: [

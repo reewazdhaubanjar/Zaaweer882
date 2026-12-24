@@ -29,8 +29,8 @@ export const FAQS = [
     a: "Yes. Open Voice mode from the speaker button in the chat header, choose a girl or boy voice, and turn on read-aloud. Natural quality uses a realistic neural voice; Device quality works offline. Each finished answer is spoken, or tap the speaker under any reply. Hands-free also opens the mic for your next question.",
   },
   {
-    q: "Why is the first reply sometimes slow?",
-    a: "When nobody has used Jigu Ai for a while, its engine sleeps to save resources. Waking it can take up to a minute; after that, replies are quick. NVIDIA answers first, and a second engine takes over automatically if it fails.",
+    q: "Why do Thinking replies take longer?",
+    a: "Thinking mode reasons privately before it answers, so it trades speed for depth. Fast mode skips that private reasoning and aims for the shortest useful answer instead.",
   },
   {
     q: "Who built Jigu Ai?",
