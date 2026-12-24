@@ -314,7 +314,7 @@ export const Composer = memo(function Composer({
     startListening,
   ]);
 
-  // Never listen while Proxima is speaking (the mic would hear the speakers),
+  // Never listen while Jigu Ai is speaking (the mic would hear the speakers),
   // and close the mic only when voice mode is switched OFF (manual mic use is
   // independent of voice mode).
   const voiceWasEnabled = useRef(voice?.enabled ?? false);
@@ -569,7 +569,7 @@ export const Composer = memo(function Composer({
         )}
 
         <label htmlFor="composer-input" className="sr-only">
-          Message Proxima
+          Message Jigu Ai
         </label>
         <textarea
           id="composer-input"
@@ -586,7 +586,7 @@ export const Composer = memo(function Composer({
           }}
           rows={1}
           placeholder={
-            listening ? "Listening…" : readyImages.length ? "Ask about the picture…" : "Message Proxima…"
+            listening ? "Listening…" : readyImages.length ? "Ask about the picture…" : "Message Jigu Ai…"
           }
           enterKeyHint="send"
           autoComplete="off"

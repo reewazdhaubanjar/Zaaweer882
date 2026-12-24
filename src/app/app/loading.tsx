@@ -4,8 +4,8 @@ import { Spinner } from "@/components/ui/spinner";
 export default function AppLoading() {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-4 text-muted">
-      <Spinner className="size-8" label="Loading PROXIMA" />
-      <p className="text-xs font-bold tracking-[0.3em] uppercase">Preparing Proxima…</p>
+      <Spinner className="size-8" label="Loading JIGU AI" />
+      <p className="text-xs font-bold tracking-[0.3em] uppercase">Preparing Jigu Ai…</p>
     </div>
   );
 }

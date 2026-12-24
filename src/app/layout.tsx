@@ -80,7 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <ThemeProvider>
-          {/* Original Proxima loading splash on load, refresh & tab return. */}
+          {/* Original Jigu Ai loading splash on load, refresh & tab return. */}
           <ProximaSplash />
           {/* Sky / Ocean / Nature paint a slow background behind every page. */}
           <ThemeBackdrop />

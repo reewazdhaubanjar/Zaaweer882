@@ -9,7 +9,7 @@ const STEPS = [
   },
   {
     icon: UserCircle,
-    title: "Tell Proxima about you",
+    title: "Tell Jigu Ai about you",
     text: "Your name and age, so answers fit you. Takes ten seconds.",
   },
   {

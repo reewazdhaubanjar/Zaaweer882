@@ -10,7 +10,7 @@ import { getSelectedSkillSummaries } from "@/lib/skills/catalog";
 export const metadata: Metadata = { title: "Chat", robots: { index: false, follow: false } };
 
 /**
- * /app — the PROXIMA chat.
+ * /app — the JIGU AI chat.
  * Runs on the server first: checks login, then loads your sidebar (and the
  * chat in ?c=… if any) in parallel, so the page arrives ready to use.
  */

@@ -20,7 +20,7 @@ export type ChatStreamEvent =
         resumeText?: string;
       };
     }
-  | { event: "status"; data: { state: "thinking" | "waking"; message?: string } }
+  | { event: "status"; data: { state: "thinking"; message?: string } }
   | { event: "token"; data: { text: string } }
   /** Temporary, unverified file draft. Empty text clears the preview. */
   | { event: "file-preview"; data: { path: string; text: string } }

@@ -63,7 +63,6 @@ Events arrive in this order:
 ```
 event: meta       data: {"mode":"user","answerMode":"coding","conversationId":"cm3…","title":"Write a clean Python scri…","userMessageId":"cm3…"}
 event: status     data: {"state":"thinking"}
-event: status     data: {"state":"waking","message":"Waking up the engine…"}   ← only if the engine is slow to start (>4 s)
 event: reasoning  data: {"text":"The user wants a script…"}                     ← ONLY if showReasoning:true
 event: token      data: {"text":"Here is"}                                       ← many of these
 event: token      data: {"text":" a clean script…"}
@@ -174,12 +173,11 @@ boundaries (900 characters) and caches each returned blob, so replay is instant.
 
 ## Engine status
 
-`GET /api/status` → `{ "ai": { "status": "online" | "waking" | "offline", "latencyMs": 312 }, "version": "V2.81 CORE" }`
+`GET /api/status` → `{ "ai": { "status": "online" | "offline", "latencyMs": 312 }, "version": "V2.81 CORE" }`
 
 `GET /api/status?setup=1` → `{ setup: { ok, checks: [{ name, ok, detail }] } }`: a sign-in doctor. It checks the login keys, asks Google whether the Client ID + secret match, tests the database, and shows the exact Google redirect URI to register. It never shows a key.
 
-This replaces the fake "ENGINE ONLINE / 42ms" label with a real one. Calling it also **wakes the Render
-server**, so `/app` will call it as soon as it opens (Phase 4), and your first message is answered faster.
+This replaces the fake "ENGINE ONLINE / 42ms" label with a real one.
 
 ---
 

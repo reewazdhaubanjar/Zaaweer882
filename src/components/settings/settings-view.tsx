@@ -192,7 +192,7 @@ function ProfileSection({ profile, onSaved }: { profile: Profile; onSaved: (p: P
     <Section
       id="settings-profile"
       title="Profile & appearance"
-      description="How Proxima greets you and how it looks."
+      description="How Jigu Ai greets you and how it looks."
       icon={<UserCircle weight="bold" className="size-5" />}
     >
       <form
@@ -283,7 +283,7 @@ function MemorySection({ profile, onSaved }: { profile: Profile; onSaved: (profi
       title="Memory"
       description={
         enabled
-          ? "PROXIMA remembers durable facts you mention (goals, routines, preferences) so later answers fit you."
+          ? "JIGU AI remembers durable facts you mention (goals, routines, preferences) so later answers fit you."
           : "Off. Nothing is saved or used between chats — each conversation starts fresh."
       }
       icon={<Brain weight="bold" className="size-5" />}
@@ -319,7 +319,7 @@ function MemorySection({ profile, onSaved }: { profile: Profile; onSaved: (profi
       <ConfirmDialog
         open={consentOpen}
         title="Turn memory on?"
-        message="PROXIMA will keep short notes like “going to the gym” or “training for a half marathon”, and use them when they make an answer better. You can see, edit and delete every note in Settings → Memory, and turn this off at any time. Passwords, keys, card numbers, addresses, health details and details about other people are never stored."
+        message="JIGU AI will keep short notes like “going to the gym” or “training for a half marathon”, and use them when they make an answer better. You can see, edit and delete every note in Settings → Memory, and turn this off at any time. Passwords, keys, card numbers, addresses, health details and details about other people are never stored."
         confirmLabel="Turn on memory"
         busy={busy}
         onCancel={() => setConsentOpen(false)}

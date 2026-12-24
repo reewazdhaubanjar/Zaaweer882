@@ -21,7 +21,7 @@ export default function GlobalError({
   return (
     <html lang="en" className="dark">
       <body className="flex min-h-dvh flex-col items-center justify-center gap-5 bg-bg px-6 text-center font-sans text-fg">
-        <h1 className="text-2xl font-black tracking-tight">PROXIMA hit a problem</h1>
+        <h1 className="text-2xl font-black tracking-tight">JIGU AI hit a problem</h1>
         <p className="max-w-sm text-sm text-muted">
           Please try again. If it keeps happening, come back in a minute.
         </p>

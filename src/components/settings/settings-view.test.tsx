@@ -54,7 +54,7 @@ describe("/settings page", () => {
   it("shows your profile, chat count and account", () => {
     renderView();
     expect(screen.getByRole("heading", { level: 1, name: "Settings" })).toBeInTheDocument();
-    const logo = screen.getByRole("link", { name: "PROXIMA home" });
+    const logo = screen.getByRole("link", { name: "Jigu Ai home" });
     expect(logo.querySelector("span")).toHaveClass("hidden", "min-[480px]:inline");
     const skillsLink = screen.getByRole("link", { name: "Open skill settings" });
     expect(skillsLink).toHaveAttribute("href", "/settings#settings-skills");

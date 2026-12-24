@@ -90,7 +90,7 @@ const ImageStudio = dynamic(() => import("@/components/image/image-studio").then
 const Onboarding = dynamic(() => import("./onboarding").then((m) => m.Onboarding));
 const Particles = dynamic(() => import("./particles"), { ssr: false });
 
-const VOICE_SAMPLE = "Hi, I'm Proxima. This is how I'll read your answers aloud.";
+const VOICE_SAMPLE = "Hi, I'm Jigu Ai. This is how I'll read your answers aloud.";
 
 const SIDEBAR_STORAGE_KEY = "proxima-sidebar-collapsed";
 const sidebarListeners = new Set<() => void>();
@@ -217,7 +217,7 @@ function ChatScreen({
     setSpeakingId(null);
   }, [stopSpeech]);
 
-  // Gently duck background theme audio while Proxima reads replies aloud.
+  // Gently duck background theme audio while Jigu Ai reads replies aloud.
   useEffect(() => {
     setThemeAudioDucked(voiceSpeaking);
     return () => setThemeAudioDucked(false);
@@ -316,7 +316,7 @@ function ChatScreen({
     });
   }, [paletteId, profile.onboarded, profile.themePalette, theme.mode]);
 
-  // Real engine status (+ wakes the Render server early so your first reply is faster).
+  // Real engine status.
   useEffect(() => {
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout>;
@@ -327,8 +327,7 @@ function ChatScreen({
         const { ai } = await api.status();
         if (cancelled) return;
         setEngine(ai.status);
-        if (ai.status !== "online" && tries < 12)
-          timer = setTimeout(check, ai.status === "waking" ? 5000 : 15000);
+        if (ai.status !== "online" && tries < 12) timer = setTimeout(check, 15000);
       } catch {
         if (!cancelled) setEngine("offline");
       }
@@ -344,7 +343,7 @@ function ChatScreen({
   const engineShown: EngineStatus = chat.lastLatency != null ? "online" : engine;
 
   // Screen-reader announcements for reply progress (the reply text itself isn't read char by char).
-  const announcement = state.streamingKey ? "Proxima is replying…" : hasSent ? "Reply finished." : "";
+  const announcement = state.streamingKey ? "Jigu Ai is replying…" : hasSent ? "Reply finished." : "";
 
   const newChat = useCallback(() => {
     stopVoice();
@@ -442,7 +441,7 @@ function ChatScreen({
     (image: ImageDTO) => {
       setImages((current) => [...current.slice(0, 3), draftFromImage(image)]);
       setFocusSignal((n) => n + 1);
-      notify("Picture attached — ask Proxima anything about it.", "info");
+      notify("Picture attached — ask Jigu Ai anything about it.", "info");
     },
     [notify],
   );

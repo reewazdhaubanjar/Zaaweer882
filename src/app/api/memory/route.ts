@@ -29,7 +29,7 @@ export const GET = withApi(async (request: Request) => {
       format === "json"
         ? JSON.stringify(
             {
-              app: "PROXIMA",
+              app: "JIGU AI",
               exportedAt: new Date().toISOString(),
               enabled,
               memories: memories.map((memory) => ({
@@ -43,7 +43,7 @@ export const GET = withApi(async (request: Request) => {
             2,
           )
         : [
-            "# What PROXIMA remembers about you",
+            "# What JIGU AI remembers about you",
             "",
             `Exported ${new Date().toISOString().slice(0, 10)} · memory is ${enabled ? "on" : "off"}`,
             "",

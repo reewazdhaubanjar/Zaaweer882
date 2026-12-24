@@ -380,7 +380,7 @@ function MemorySettingsTab({ notify, onClose }: { notify: Notify; onClose: () =>
       <SwitchRow
         id={switchId}
         title="Remember facts between chats"
-        hint="Short notes PROXIMA keeps across conversations — every note is yours to edit or delete."
+        hint="Short notes JIGU AI keeps across conversations — every note is yours to edit or delete."
         checked={enabled}
         disabled={busy}
         onChange={(next) => void toggleMemory(next)}

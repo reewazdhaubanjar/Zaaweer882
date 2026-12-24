@@ -67,7 +67,7 @@ import { chatRequestSchema, LIMITS } from "@/lib/validation";
  *
  * Events sent to the browser, in order:
  *   meta       { mode, answerMode, conversationId, title, userMessageId }
- *   status     { state: "thinking" | "waking", message? }
+ *   status     { state: "thinking", message? }
  *   reasoning  { text }   ← only if the browser asked (Settings → Show reasoning)
  *   file-preview { path, text } ← transient, unverified draft (never persisted)
  *   token      { text }   ← many of these; the answer as it is written
@@ -80,12 +80,11 @@ import { chatRequestSchema, LIMITS } from "@/lib/validation";
  */
 export const maxDuration = 300; // seconds; hosting plans may enforce a lower limit
 
-const WAKING_AFTER_MS = 4_000;
 const HEARTBEAT_MS = 15_000;
 
 const FRIENDLY_ERRORS: Record<AiErrorCode, string> = {
   timeout: "The engine took too long to answer. Please try again.",
-  unavailable: "Couldn't reach the engine. It may be waking up — try again in a few seconds.",
+  unavailable: "Couldn't reach the engine. Try again in a few seconds.",
   upstream: "The engine had a problem answering. Please try again.",
   bad_response: "The engine sent an unexpected answer. Please try again.",
   aborted: "The request was cancelled.",
@@ -363,17 +362,8 @@ export const POST = withApi(async (request: Request) => {
       const started = Date.now();
       let raw = resumedAssistant?.content ?? "";
       let sentText = raw;
-      let receivedAny = Boolean(raw);
       const gate = new LeadingCleanGate();
 
-      const waking = setTimeout(() => {
-        if (!receivedAny) {
-          sse.send("status", {
-            state: "waking",
-            message: "Waking up the engine… the first reply can take up to a minute.",
-          });
-        }
-      }, WAKING_AFTER_MS);
       const heartbeat = setInterval(() => sse.ping(), HEARTBEAT_MS);
 
       let assistantMessageId = resumedAssistant?.id ?? null;
@@ -434,7 +424,6 @@ export const POST = withApi(async (request: Request) => {
 
       try {
         if (directSlashCommand) {
-          receivedAny = true;
           sse.send("status", { state: "thinking", message: `$ ${directSlashCommand}` });
           const workspaceFiles = extractWorkspaceFilesFromHistory(history);
           const { runs } = await executeChatCommands([directSlashCommand], workspaceFiles);
@@ -457,7 +446,6 @@ export const POST = withApi(async (request: Request) => {
             ),
           };
           if (!codingProgress) {
-            receivedAny = true;
             sse.send("status", { state: "thinking", message: "Planning the project files…" });
             const files = await planCodingTask(provider, codingRequest);
             codingProgress = {
@@ -483,7 +471,6 @@ export const POST = withApi(async (request: Request) => {
           for (const [index, file] of codingProgress.files.entries()) {
             if (codingProgress.completedFiles.includes(file.path)) continue;
             if (signal.aborted) throw interruptedError();
-            receivedAny = true;
             codingProgress = { ...codingProgress, state: "in-progress", currentFile: file.path };
             await saveIncomplete(raw, codingProgress as unknown as Prisma.InputJsonValue);
             sse.send("status", {
@@ -558,7 +545,6 @@ export const POST = withApi(async (request: Request) => {
           };
 
           if (!agentCheckpoint) {
-            receivedAny = true;
             sse.send("status", { state: "thinking", message: "Planning task steps…" });
             const steps = await planAgentSteps(provider, agentRequest, registry);
             agentCheckpoint = createAgentCheckpoint(stripAgentPrefix(input.message), steps);
@@ -567,7 +553,6 @@ export const POST = withApi(async (request: Request) => {
 
           while (agentCheckpoint.phase !== "done" && agentCheckpoint.phase !== "failed") {
             if (signal.aborted) throw interruptedError();
-            receivedAny = true;
 
             if (agentCheckpoint.phase === "verify") {
               agentCheckpoint = await executeNextAgentStep({
@@ -716,7 +701,6 @@ export const POST = withApi(async (request: Request) => {
                 if (showReasoning && delta.text) sse.send("reasoning", { text: delta.text });
                 continue;
               }
-              receivedAny = true;
               const visible = tagFilter.push(delta.text);
               if (!visible) continue;
               roundProse += visible;
@@ -919,7 +903,6 @@ export const POST = withApi(async (request: Request) => {
               : FRIENDLY_ERRORS[code];
         sse.send("error", { code, message, retryable: code !== "aborted" });
       } finally {
-        clearTimeout(waking);
         clearInterval(heartbeat);
       }
     },
