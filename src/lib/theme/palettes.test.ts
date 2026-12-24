@@ -103,8 +103,8 @@ describe("built-in themes", () => {
   });
 
   it("splits landscape themes for PC/desktop and portrait themes for mobile", () => {
-    // violet-peek and torii-dusk are device-agnostic (MP4 on desktop,
-    // animated WebP on phones), so they appear on both devices.
+    // torii-dusk is device-agnostic (MP4 on desktop, animated WebP on
+    // phones) so it appears on both; violet-peek is desktop-only.
     expect(mediaThemesForDevice("desktop").map((t) => t.id)).toEqual([
       "violet-peek",
       "torii-dusk",
@@ -115,7 +115,6 @@ describe("built-in themes", () => {
       "rose-gaze",
     ]);
     expect(mediaThemesForDevice("mobile").map((t) => t.id)).toEqual([
-      "violet-peek",
       "torii-dusk",
       "torn-veil",
       "cobalt-encore",
@@ -130,9 +129,10 @@ describe("built-in themes", () => {
     expect(resolveTheme("torn-veil", "dark", [], "mobile").id).toBe("torn-veil");
     expect(resolveTheme("torn-veil", "dark", [], "desktop").id).toBe(DEFAULT_THEME_FOR_MODE.dark);
 
-    // The user's Drive-video themes work on desktop AND mobile.
+    // The user's Drive-video themes: torii-dusk works on desktop AND
+    // mobile; violet-peek is desktop-only and falls back on phones.
     expect(resolveTheme("violet-peek", "dark", [], "desktop").id).toBe("violet-peek");
-    expect(resolveTheme("violet-peek", "dark", [], "mobile").id).toBe("violet-peek");
+    expect(resolveTheme("violet-peek", "dark", [], "mobile").id).toBe(DEFAULT_THEME_FOR_MODE.dark);
     expect(resolveTheme("torii-dusk", "dark", [], "desktop").id).toBe("torii-dusk");
     expect(resolveTheme("torii-dusk", "dark", [], "mobile").id).toBe("torii-dusk");
   });

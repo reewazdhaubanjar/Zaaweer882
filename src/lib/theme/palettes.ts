@@ -371,8 +371,8 @@ export const THEME_PALETTES: readonly ThemePalette[] = [
     {
       media: {
         kind: "video",
+        device: "desktop",
         src: "/media/themes/violet-peek.mp4",
-        mobileSrc: "/media/themes/violet-peek-mobile.webp",
         audioSrc: "/media/themes/violet-peek.m4a",
         poster: "/media/themes/violet-peek.jpg",
         position: "50% 50%",
