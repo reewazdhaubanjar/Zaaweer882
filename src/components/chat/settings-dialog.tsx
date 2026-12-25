@@ -25,6 +25,7 @@ import type { Profile } from "@/lib/chat/types";
 import { cn } from "@/lib/cn";
 import { NameAgeFields, SwitchRow, validateProfile } from "@/components/settings/fields";
 import { ThemePicker } from "@/components/theme/theme-picker";
+import { FontPicker } from "@/components/theme/font-picker";
 import { MAX_SELECTED_SKILLS } from "@/lib/skills/constants";
 import type { SkillState } from "@/lib/skills/catalog";
 import { customThemePayload } from "@/lib/theme/palettes";
@@ -224,6 +225,8 @@ function GeneralSettingsTab({
       <NameAgeFields ids={ids} name={name} age={age} errors={errors} onName={setName} onAge={setAge} />
 
       <ThemePicker notify={notify} />
+
+      <FontPicker />
 
       <SwitchRow
         id={ids.memes}

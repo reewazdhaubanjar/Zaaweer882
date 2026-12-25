@@ -650,7 +650,7 @@ html.dark .jiguai-logo-glow {
 /* "Thought for 4s" */
 .thought-line {
   margin-bottom: 0.35rem;
-  font-family: var(--font-montserrat), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-user, var(--font-montserrat), var(--font-sans), ui-sans-serif, system-ui, sans-serif);
   font-size: 11.5px;
   font-weight: 900;
   letter-spacing: 0.08em;
@@ -703,18 +703,18 @@ html.dark .jiguai-logo-glow {
 /* ---------- Chat messages & Markdown replies (exact super-fat Montserrat 900 matching top-left Jigu Ai) ---------- */
 .message-text,
 .chat-composer-input {
-  font-family: var(--font-montserrat), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-user, var(--font-montserrat), var(--font-sans), ui-sans-serif, system-ui, sans-serif);
   font-weight: 900;
   letter-spacing: -0.025em;
 }
 .chat-composer-input::placeholder {
-  font-family: var(--font-montserrat), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-user, var(--font-montserrat), var(--font-sans), ui-sans-serif, system-ui, sans-serif);
   font-weight: 900;
   letter-spacing: -0.02em;
 }
 
 .markdown {
-  font-family: var(--font-montserrat), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-user, var(--font-montserrat), var(--font-sans), ui-sans-serif, system-ui, sans-serif);
   font-size: 15.5px;
   font-weight: 900;
   line-height: 1.66;
@@ -740,7 +740,7 @@ html.dark .jiguai-logo-glow {
 .markdown h3,
 .markdown h4 {
   margin: 1.4em 0 0.5em;
-  font-family: var(--font-montserrat), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-user, var(--font-montserrat), var(--font-sans), ui-sans-serif, system-ui, sans-serif);
   font-weight: 900;
   line-height: 1.25;
   letter-spacing: -0.025em;
@@ -1798,4 +1798,16 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display, var(--font-sans));
+}
+
+/* User-chosen app font (Settings → Font). Unset = the theme's own voice.
+   Every text rule above reads --font-user first, so one value changes the whole app. */
+html[data-font="times"] {
+  --font-user: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+}
+html[data-font="comic"] {
+  --font-user: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
+}
+html[data-font="technical"] {
+  --font-user: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
