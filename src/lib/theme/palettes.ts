@@ -605,6 +605,29 @@ export const THEME_PALETTES: readonly ThemePalette[] = [
     },
   ),
   theme(
+    "spiderman",
+    "Spider City",
+    "Neon night skyline with a red-and-black web-slinger in flight.",
+    "dark",
+    {
+      bg: "#07080d",
+      fg: "#f5f3f0",
+      accent: "#e11d2e",
+      solid: "#11131b",
+    },
+    undefined,
+    {
+      media: {
+        kind: "video",
+        src: "/media/themes/spiderman.mp4",
+        poster: "/media/themes/spiderman.jpg",
+        position: "50% 40%",
+        opacity: 0.4,
+      },
+      display: "geometric",
+    },
+  ),
+  theme(
     "night-drive",
     "Night Drive",
     "Late-night street glow, vintage teal steel and soft grain.",

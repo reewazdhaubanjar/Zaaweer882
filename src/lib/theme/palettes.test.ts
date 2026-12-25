@@ -68,7 +68,7 @@ describe("built-in themes", () => {
     expect(themesForMode("dark").length + themesForMode("light").length).toBe(THEME_PALETTES.length);
   });
 
-  it("includes all thirteen aesthetic media themes with scene='media'", () => {
+  it("includes all fourteen aesthetic media themes with scene='media'", () => {
     const ids = MEDIA_THEMES.map((theme) => theme.id);
     expect(ids).toEqual([
       "violet-peek",
@@ -81,6 +81,7 @@ describe("built-in themes", () => {
       "cobalt-encore",
       "rose-gaze",
       "graphite-silk",
+      "spiderman",
       "night-drive",
       "azure-daydream",
       "blossom-sunbeam",
@@ -95,7 +96,8 @@ describe("built-in themes", () => {
         expect(["mobile", "desktop"]).toContain(theme.media.device);
       }
       if (theme.media?.kind === "video") {
-        expect(theme.media.audioSrc).toMatch(/^\/media\/themes\/.*\.m4a$/);
+        // Soundtrack is optional: silent loops (e.g. spiderman) omit audioSrc.
+        if (theme.media.audioSrc) expect(theme.media.audioSrc).toMatch(/^\/media\/themes\/.*\.m4a$/);
         // Mobile-only themes must ship a WebP loop; device-agnostic themes
         // may omit it (phones then play the MP4 — torii-dusk does this so
         // the full-length video also runs on mobile).
@@ -118,12 +120,14 @@ describe("built-in themes", () => {
       "sapphire-stage",
       "rose-gaze",
       "graphite-silk",
+      "spiderman",
     ]);
     expect(mediaThemesForDevice("mobile").map((t) => t.id)).toEqual([
       "torii-dusk",
       "torn-veil",
       "cobalt-encore",
       "graphite-silk",
+      "spiderman",
       "night-drive",
       "azure-daydream",
       "blossom-sunbeam",
