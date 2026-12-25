@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme/theme-provider";
 import { site } from "@/lib/site";
 import { THEME_COLORS, THEME_STYLE_ID, themeInitScript, themeStyleSheet } from "@/lib/theme";
 import { jetbrainsMono, montserrat } from "./fonts";
+import { fontInitScript } from "@/lib/font";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Every built-in theme's colours, generated from one source of truth. */}
         <style id={THEME_STYLE_ID} dangerouslySetInnerHTML={{ __html: themeStyleSheet }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: fontInitScript }} />
       </head>
       <body className="min-h-dvh">
         <a

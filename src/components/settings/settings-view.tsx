@@ -29,6 +29,7 @@ import type { Profile } from "@/lib/chat/types";
 import type { SkillState } from "@/lib/skills/catalog";
 import { site } from "@/lib/site";
 import { ThemePicker } from "@/components/theme/theme-picker";
+import { FontPicker } from "@/components/theme/font-picker";
 import { customThemePayload } from "@/lib/theme/palettes";
 import { useMuffleThemeAudio } from "@/lib/theme/use-theme-audio";
 import { NameAgeFields, SwitchRow, validateProfile } from "./fields";
@@ -205,6 +206,7 @@ function ProfileSection({ profile, onSaved }: { profile: Profile; onSaved: (p: P
       >
         <NameAgeFields ids={ids} name={name} age={age} errors={errors} onName={setName} onAge={setAge} />
         <ThemePicker notify={notify} />
+        <FontPicker />
         <SwitchRow
           id={ids.memes}
           title="Typing-box memes"
