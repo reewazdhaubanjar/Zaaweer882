@@ -648,7 +648,9 @@ describe("POST /api/chat — signed in", () => {
     expect(state.calls[0].system).toContain("Core version: 1.0.2VBETA");
     expect(state.calls[0].system).toContain("Reewaz Dhaubanjar");
     expect(state.calls[0].system).toContain("(supporting developer)");
-    expect(state.calls[0].system).toMatch(/Current live age: \d+ (months|days)/);
+    // Format is "N months, N days, Nh Nm" but drops the day count when it is 0
+    // (e.g. on the anniversary day), so only require the hours/minutes tail.
+    expect(state.calls[0].system).toMatch(/Current live age: .*\d+h \d+m/);
   });
 
   it("handles normal conversations cleanly in coding mode without forcing file-plan JSON", async () => {
