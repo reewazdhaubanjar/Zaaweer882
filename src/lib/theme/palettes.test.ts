@@ -68,7 +68,7 @@ describe("built-in themes", () => {
     expect(themesForMode("dark").length + themesForMode("light").length).toBe(THEME_PALETTES.length);
   });
 
-  it("includes all fourteen aesthetic media themes with scene='media'", () => {
+  it("includes all seventeen aesthetic media themes with scene='media'", () => {
     const ids = MEDIA_THEMES.map((theme) => theme.id);
     expect(ids).toEqual([
       "violet-peek",
@@ -82,6 +82,9 @@ describe("built-in themes", () => {
       "rose-gaze",
       "graphite-silk",
       "spiderman",
+      "ronaldo",
+      "messi",
+      "moving-car",
       "night-drive",
       "azure-daydream",
       "blossom-sunbeam",
@@ -121,6 +124,9 @@ describe("built-in themes", () => {
       "rose-gaze",
       "graphite-silk",
       "spiderman",
+      "ronaldo",
+      "messi",
+      "moving-car",
     ]);
     expect(mediaThemesForDevice("mobile").map((t) => t.id)).toEqual([
       "torii-dusk",
@@ -128,6 +134,9 @@ describe("built-in themes", () => {
       "cobalt-encore",
       "graphite-silk",
       "spiderman",
+      "ronaldo",
+      "messi",
+      "moving-car",
       "night-drive",
       "azure-daydream",
       "blossom-sunbeam",
