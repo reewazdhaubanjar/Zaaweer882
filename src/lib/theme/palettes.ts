@@ -582,6 +582,29 @@ export const THEME_PALETTES: readonly ThemePalette[] = [
     },
   ),
   theme(
+    "graphite-silk",
+    "Graphite Silk",
+    "Charcoal folded silk in soft studio light — quiet and minimal.",
+    "dark",
+    {
+      bg: "#0c0d0c",
+      fg: "#f2f2f0",
+      accent: "#b4b9ae",
+      solid: "#151715",
+    },
+    undefined,
+    {
+      media: {
+        kind: "image",
+        src: "/media/themes/graphite-silk.jpg",
+        poster: "/media/themes/graphite-silk.jpg",
+        position: "50% 50%",
+        opacity: 0.5,
+      },
+      display: "site",
+    },
+  ),
+  theme(
     "night-drive",
     "Night Drive",
     "Late-night street glow, vintage teal steel and soft grain.",

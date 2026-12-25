@@ -68,7 +68,7 @@ describe("built-in themes", () => {
     expect(themesForMode("dark").length + themesForMode("light").length).toBe(THEME_PALETTES.length);
   });
 
-  it("includes all twelve aesthetic media themes with scene='media'", () => {
+  it("includes all thirteen aesthetic media themes with scene='media'", () => {
     const ids = MEDIA_THEMES.map((theme) => theme.id);
     expect(ids).toEqual([
       "violet-peek",
@@ -80,6 +80,7 @@ describe("built-in themes", () => {
       "sapphire-stage",
       "cobalt-encore",
       "rose-gaze",
+      "graphite-silk",
       "night-drive",
       "azure-daydream",
       "blossom-sunbeam",
@@ -116,11 +117,13 @@ describe("built-in themes", () => {
       "emerald-mirage",
       "sapphire-stage",
       "rose-gaze",
+      "graphite-silk",
     ]);
     expect(mediaThemesForDevice("mobile").map((t) => t.id)).toEqual([
       "torii-dusk",
       "torn-veil",
       "cobalt-encore",
+      "graphite-silk",
       "night-drive",
       "azure-daydream",
       "blossom-sunbeam",
