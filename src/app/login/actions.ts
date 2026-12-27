@@ -1,16 +1,25 @@
 "use server";
 
 import { AuthError } from "next-auth";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { signIn } from "@/auth";
 import { safeCallbackUrl } from "@/lib/auth/redirect";
-import { isEmailLoginEnabled } from "@/lib/env";
+import { isEmailLoginEnabled, isGithubLoginEnabled } from "@/lib/env";
 
 /** "Continue with Google" button. */
 export async function signInWithGoogle(formData: FormData) {
   const redirectTo = safeCallbackUrl(formData.get("callbackUrl"));
   // Throws a redirect to Google — that's normal, Next.js handles it.
   await signIn("google", { redirectTo });
+}
+
+/** "Continue with GitHub" button. Shown only when AUTH_GITHUB_ID + AUTH_GITHUB_SECRET are set. */
+export async function signInWithGithub(formData: FormData) {
+  if (!isGithubLoginEnabled()) redirect("/login?error=Configuration");
+  const redirectTo = safeCallbackUrl(formData.get("callbackUrl"));
+  // Throws a redirect to GitHub — that's normal, Next.js handles it.
+  await signIn("github", { redirectTo });
 }
 
 export type EmailFormState = { status: "idle" | "error"; message?: string };

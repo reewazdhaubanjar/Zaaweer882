@@ -133,6 +133,44 @@ you land on `/app` and see your name and photo. 🎉
 
 ---
 
+## B2. GitHub login (optional) — ~5 minutes
+
+Adds a **Continue with GitHub** button next to Google. It switches on only when both values below are set.
+It needs **two** GitHub OAuth Apps, one for your computer and one for the live site, because GitHub allows
+only **one** callback URL per app.
+
+1. Go to **https://github.com/settings/developers** → **OAuth Apps** → **New OAuth App**.
+2. Create the local app:
+   - **Application name:** `Jigu Ai (local)`
+   - **Homepage URL:** `http://localhost:3000`
+   - **Authorization callback URL:** `http://localhost:3000/api/auth/callback/github`
+   - Click **Register application**.
+3. Copy the **Client ID**. Click **Generate a new client secret** and copy it right away (GitHub shows it only once).
+4. In `.env.local` add (no quotes needed for plain values):
+   ```
+   AUTH_GITHUB_ID=your-client-id
+   AUTH_GITHUB_SECRET=your-client-secret
+   ```
+5. Create a second app for the live site the same way, named `Jigu Ai (production)`, with:
+   - **Homepage URL:** `https://YOUR-SITE.vercel.app`
+   - **Authorization callback URL:** `https://YOUR-SITE.vercel.app/api/auth/callback/github`
+   (If you use your own domain, e.g. `jiguai.com`, use that domain in both fields.)
+   Its Client ID and secret go into Vercel (see section C and docs/DEPLOY.md).
+6. Restart `npm run dev`, open `http://localhost:3000/login` → **Continue with GitHub**.
+
+Accounts: a GitHub user is recognised by its GitHub id, so returning users get their old chats back. If the email
+on your GitHub account already belongs to a Google account, Jigu Ai does **not** merge them automatically. The login
+page then says the email is already used with another sign-in method. This protects your account from being taken over
+through a matching email address.
+
+| What you see | Fix |
+| ------------ | --- |
+| GitHub page: _“The redirect_uri MUST match the registered callback URL”_ | The callback URL in the OAuth App must match exactly (`http://localhost:3000/api/auth/callback/github` for local). Use `localhost`, not `127.0.0.1`. |
+| Jigu Ai login page: _“This email is already connected to a different sign-in method…”_ | Expected for an email that belongs to a Google account. Sign in with Google instead. |
+| The GitHub button doesn't appear | Both `AUTH_GITHUB_ID` and `AUTH_GITHUB_SECRET` must be set (no empty values), then restart / redeploy. |
+
+---
+
 ## C. Vercel (hosting)
 
 Click-by-click guide: **[docs/DEPLOY.md](./DEPLOY.md)**. It covers creating the project, the environment

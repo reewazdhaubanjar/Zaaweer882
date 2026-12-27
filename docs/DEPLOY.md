@@ -45,6 +45,8 @@ personal, non-commercial projects; switch to Pro if you start making money from 
    | `AUTH_SECRET`        | a **new** random string. Run the command below and paste the result. |
    | `AUTH_GOOGLE_ID`     | copy from `.env.local`                                               |
    | `AUTH_GOOGLE_SECRET` | copy from `.env.local`                                               |
+   | `AUTH_GITHUB_ID`     | optional: the **production** GitHub OAuth App's Client ID (docs/ACCOUNTS.md → B2) |
+   | `AUTH_GITHUB_SECRET` | optional: that app's Client secret (server only, never shown in the browser)      |
    | `AI_PROVIDER`        | `nvidia` (the engine; no fallback — Render was discontinued)         |
    | `NVIDIA_API_KEY`     | your key from https://build.nvidia.com (server only)                 |
    | `NVIDIA_VISION_API_KEY` | optional: the picture reader's key if it is a second NVIDIA account |
@@ -200,6 +202,20 @@ Open your address and go through this list:
    origins** and `https://jiguai.com/api/auth/callback/google` to **Authorized redirect URIs** → **Save**.
    Update the three **Branding** links too.
 5. Vercel → **Deployments** → newest → **⋯** → **Redeploy** (needed so the new address is built in).
+
+---
+
+## Step 4b (optional): GitHub login on the live site
+
+1. Create the **production** GitHub OAuth App (docs/ACCOUNTS.md → B2, step 5). Its callback URL is
+   `https://YOUR-SITE.vercel.app/api/auth/callback/github`.
+2. Vercel → **Settings → Environment Variables** → add `AUTH_GITHUB_ID` and `AUTH_GITHUB_SECRET` for
+   **Production** → **Save**.
+3. **Deployments** → newest → **⋯** → **Redeploy**.
+4. Open `https://YOUR-SITE.vercel.app/login` → **Continue with GitHub**.
+
+GitHub OAuth Apps have a single callback URL. If you add your own domain (Step 5), create another
+GitHub app or change this one's callback to the new domain.
 
 ---
 
