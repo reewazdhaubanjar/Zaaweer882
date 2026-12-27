@@ -4,9 +4,9 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { safeCallbackUrl } from "@/lib/auth/redirect";
-import { isEmailLoginEnabled } from "@/lib/env";
+import { isEmailLoginEnabled, isGithubLoginEnabled } from "@/lib/env";
 import { site } from "@/lib/site";
-import { EmailSignIn, GoogleSignIn } from "./login-buttons";
+import { EmailSignIn, GitHubSignIn, GoogleSignIn } from "./login-buttons";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -23,8 +23,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   Verification: "That sign-in link has expired or was already used. Request a new one.",
   Configuration:
     "Sign-in isn't set up correctly on the server yet. Open /api/status?setup=1 on this site to see what to fix.",
-  OAuthSignin: "Couldn't start Google sign-in. Please try again.",
-  OAuthCallbackError: "Google sign-in was cancelled or failed. Please try again.",
+  OAuthSignin: "Couldn't start sign-in with that provider. Please try again.",
+  OAuthCallbackError: "Sign-in was cancelled or failed. Please try again.",
 };
 const DEFAULT_ERROR = "Something went wrong while signing in. Please try again.";
 
@@ -34,6 +34,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const errorCode = typeof params.error === "string" ? params.error : undefined;
   const errorMessage = errorCode ? (ERROR_MESSAGES[errorCode] ?? DEFAULT_ERROR) : undefined;
   const emailEnabled = isEmailLoginEnabled();
+  const githubEnabled = isGithubLoginEnabled();
 
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden pt-safe pr-safe pb-safe pl-safe">
@@ -81,6 +82,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
             <div className="mt-7 flex flex-col gap-4">
               <GoogleSignIn callbackUrl={callbackUrl} />
+
+              {githubEnabled && <GitHubSignIn callbackUrl={callbackUrl} />}
 
               {emailEnabled && (
                 <>

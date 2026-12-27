@@ -18,6 +18,9 @@ const serverSchema = z.object({
     .string()
     .endsWith(".apps.googleusercontent.com", "should end with .apps.googleusercontent.com"),
   AUTH_GOOGLE_SECRET: z.string().min(10, "copy the Client secret from Google Cloud → Clients"),
+  // Optional: "Continue with GitHub". Works only when BOTH are set (see isGithubLoginEnabled).
+  AUTH_GITHUB_ID: z.string().min(1).optional(),
+  AUTH_GITHUB_SECRET: z.string().min(10, "copy the Client secret from GitHub → Settings → Developer settings → OAuth Apps").optional(),
   // Optional: email magic-link login. Leave empty to keep it switched off.
   AUTH_RESEND_KEY: z.string().optional(),
   AUTH_EMAIL_FROM: z.string().optional(),
@@ -70,6 +73,11 @@ export function reportEnv(): boolean {
     ].join("\n"),
   );
   return false;
+}
+
+/** True when both GitHub settings exist → the "Continue with GitHub" button appears. */
+export function isGithubLoginEnabled(): boolean {
+  return Boolean(process.env.AUTH_GITHUB_ID && process.env.AUTH_GITHUB_SECRET);
 }
 
 /** True when both Resend settings exist → the email login form appears. */
